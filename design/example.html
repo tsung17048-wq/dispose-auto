@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-style="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面板設計庫 範例頁</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="p-top">
+  <span class="t">處置雷達</span>
+  <span class="meta">資料日 2026-12-21（一）· 來源 證交所／櫃買中心 · <span class="warn" style="color:var(--warn)">本頁為設計範例，數字是假資料</span></span>
+  <span class="sp"></span>
+  <span class="meta">版型</span><select id="st" class="btn" style="padding:0 4px"></select>
+</div>
+
+<div class="tabs" id="tabs">
+  <button data-tab="next" class="on">明日可能進處置<span class="cnt">12</span></button>
+  <button data-tab="in">處置中<span class="cnt">8</span></button>
+  <button data-tab="cal">日曆熱度</button>
+  <button data-tab="kit">元件一覽</button>
+</div>
+
+<div class="p-wrap">
+
+<!-- 分頁 1：主表＋右側細節 -->
+<section data-page="next">
+  <div class="stat">今日注意<b>37</b> 連 2 日第一款<b>9</b> 明日門檻內<b>12</b> 處置中<b>8</b> 明日出關<b>2</b></div>
+  <div class="p-row">
+    <div class="box grow">
+      <div class="box-h">明日可能進處置 <span class="meta">依「需再漲%」由小到大；點列看細節</span><span class="sp"></span>
+        <div class="bar" style="padding:0">
+          <label><input type="checkbox" checked> 上市</label>
+          <label><input type="checkbox" checked> 上櫃</label>
+          <input type="text" placeholder="代號／名稱">
+        </div>
+      </div>
+      <div class="scroll" style="max-height:440px" id="tNext"></div>
+    </div>
+    <div class="box detail">
+      <div class="box-h" id="dTitle">細節</div>
+      <div class="box-b" id="dBody"><div class="empty">點左邊任一列</div></div>
+    </div>
+  </div>
+  <div class="foot">需再漲% = 第一款門檻 − 近 5 日漲跌%加總，受 10% 漲停限制。第三、四款（量、週轉率）盤後才知道，只記錄不預測。</div>
+</section>
+
+<!-- 分頁 2：處置中 -->
+<section data-page="in" hidden>
+  <div class="box">
+    <div class="box-h">處置中 <span class="meta">撮合間隔、出關日、處置以來漲跌</span></div>
+    <div class="scroll" id="tIn"></div>
+  </div>
+</section>
+
+<!-- 分頁 3：日曆熱度（振幅日曆風格） -->
+<section data-page="cal" hidden>
+  <div class="box" style="max-width:520px">
+    <div class="box-h">每日振幅 <span class="meta">高於 20 日均上色；點格子看倍數與差距</span></div>
+    <div class="box-b"><div class="cal" id="cal"></div></div>
+  </div>
+</section>
+
+<!-- 分頁 4：元件一覽 -->
+<section data-page="kit" hidden>
+  <div class="p-row">
+    <div class="box grow">
+      <div class="box-h">顏色只表示意思</div>
+      <div class="box-b">
+        <table class="t" style="width:auto">
+          <tr><td>上漲</td><td class="n up">+3.25%</td><td class="n bg-up">高於平均</td><td class="n bg-up2">遠高於平均</td><td class="c lim-up">漲停</td></tr>
+          <tr><td>下跌</td><td class="n dn">−2.10%</td><td class="n bg-dn">低於平均</td><td class="n bg-dn2">遠低於</td><td class="c lim-dn">跌停</td></tr>
+          <tr><td>警示</td><td class="n" style="color:var(--warn)">注意</td><td class="bg-warn">待確認</td><td class="dim">無資料 —</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="box grow">
+      <div class="box-h">標記</div>
+      <div class="box-b" style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="tag">上市</span><span class="tag">上櫃</span>
+        <span class="tag warn">注意 2/3</span><span class="tag up">第一款</span>
+        <span class="tag solid-warn">明日處置</span><span class="tag solid-up">再次處置</span>
+        <span class="tag dn">出關</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script src="panel.js"></script>
+<script>
+P.stylePicker(document.getElementById('st'));
+
+// ---- 分頁 ----
+P.tabs(document.getElementById('tabs'), k => {
+  document.querySelectorAll('section[data-page]').forEach(s => s.hidden = s.dataset.page !== k);
+});
+
+// ---- 假資料（設計範例用） ----
+const names = ['甲電子','乙光電','丙半導','丁生技','戊精密','己材料','庚通訊','辛航運','壬能源','癸軟體','子電機','丑化工'];
+let seed = 7; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
+const next = names.map((n,i)=>{
+  const s5 = +(18+rnd()*16).toFixed(2), d = +((rnd()-.35)*10).toFixed(2), px = +(30+rnd()*400).toFixed(1);
+  const need = Math.max(0, +(35 - s5).toFixed(2));
+  return {code:String(3000+i*37), name:n, mkt: i%3?'上櫃':'上市', px, chg:d, s5,
+    need, can: need<=10, cnt: 1+Math.floor(rnd()*3), vol:+(rnd()*6).toFixed(1),
+    tprice: need<=10 ? +(px*(1+need/100)).toFixed(1) : null};
+}).sort((a,b)=>a.need-b.need);
+
+const cNext = [
+  {k:'code',t:'代號',cls:'code'},
+  {k:'name',t:'名稱',cls:'name'},
+  {k:'mkt',t:'市場',f:v=>`<span class="tag">${v}</span>`},
+  {k:'px',t:'收盤',n:1,f:v=>P.num(v,1)},
+  {k:'chg',t:'漲跌%',n:1,f:v=>P.pct(v),td:v=>P.cls(v)},
+  {k:'s5',t:'近5日%加總',n:1,f:v=>P.num(v),td:v=>v>=30?'bg-up2':v>=25?'bg-up':'',tip:'每日漲跌%相加（非複利）'},
+  {k:'need',t:'需再漲%',n:1,f:(v,r)=>r.can?P.num(v):'<span class="dim">>10</span>',td:(v,r)=>r.can&&v<=5?'up':''},
+  {k:'tprice',t:'進處置價',n:1,f:v=>v==null?'<span class="dim">—</span>':P.num(v,1)},
+  {k:'cnt',t:'連續注意',n:1,f:v=>`${v} / 3`,td:v=>v>=2?'bg-warn':''},
+  {k:'vol',t:'量比',n:1,f:v=>P.num(v,1),td:v=>v>=5?'up':''},
+];
+P.table(document.getElementById('tNext'), cNext, next, {sort:'need', dir:1, onRow:r=>{
+  document.getElementById('dTitle').textContent = `${r.code} ${r.name}`;
+  document.getElementById('dBody').innerHTML = `<dl class="kv">
+    <dt>市場</dt><dd>${r.mkt}</dd>
+    <dt>收盤</dt><dd>${P.num(r.px,1)}</dd>
+    <dt>今日漲跌</dt><dd class="${P.cls(r.chg)}">${P.pct(r.chg)}</dd>
+    <dt>近5日加總</dt><dd>${P.num(r.s5)}%</dd>
+    <dt>第一款門檻</dt><dd>35.00%</dd>
+    <dt>需再漲</dt><dd>${r.can?P.num(r.need)+'%':'超過漲停'}</dd>
+    <dt>進處置價</dt><dd>${r.tprice?P.num(r.tprice,1):'—'}</dd>
+    <dt>連續注意</dt><dd>${r.cnt} / 3 日</dd>
+  </dl>`;
+}});
+
+const inRows = names.slice(0,8).map((n,i)=>({code:String(6100+i*11),name:n,mkt:i%2?'上櫃':'上市',
+  kind:i%4===0?'再次':'第一次', mm:i%4===0?'20分':'2分', start:'12/'+(15+i%4), end:'12/'+(22+i%4),
+  left:1+i%5, since:+((rnd()-.5)*24).toFixed(2), today:+((rnd()-.5)*12).toFixed(2)}));
+P.table(document.getElementById('tIn'), [
+  {k:'code',t:'代號',cls:'code'},{k:'name',t:'名稱',cls:'name'},
+  {k:'mkt',t:'市場',f:v=>`<span class="tag">${v}</span>`},
+  {k:'kind',t:'次別',f:v=>v==='再次'?'<span class="tag solid-up">再次</span>':'<span class="tag">第一次</span>'},
+  {k:'mm',t:'撮合',cls:'c'},{k:'start',t:'起',cls:'num'},{k:'end',t:'迄',cls:'num'},
+  {k:'left',t:'剩餘日',n:1,td:v=>v<=1?'bg-warn':''},
+  {k:'today',t:'今日%',n:1,f:v=>P.pct(v),td:v=>P.cls(v)+(Math.abs(v)>=9.5?(v>0?' lim-up':' lim-dn'):'')},
+  {k:'since',t:'處置以來%',n:1,f:v=>P.pct(v),td:v=>P.cls(v)},
+], inRows, {sort:'left', dir:1});
+
+// ---- 日曆熱度 ----
+const cal = document.getElementById('cal');
+cal.innerHTML = ['一','二','三','四','五'].map(d=>`<div class="h">${d}</div>`).join('');
+const avg = 300;
+for (let i=0;i<20;i++){
+  const v = Math.round(150+rnd()*330), prev = i? null : null;
+  const el = document.createElement('div');
+  el.className = 'd ' + P.heat(v, avg, 1.3); el.dataset.pop = 1;
+  el.innerHTML = `<div class="dt">12/${String(1+i+Math.floor(i/5)*2).padStart(2,'0')}</div><div class="v">${v}</div>`;
+  el.addEventListener('click', e => P.pop(e, `<dl class="kv"><dt>振幅</dt><dd>${v}</dd><dt>20 日均</dt><dd>${avg}</dd>
+    <dt>倍數</dt><dd>${(v/avg).toFixed(2)}×</dd><dt>差距</dt><dd class="${P.cls(v-avg)}">${P.sgn(v-avg,0)}</dd></dl>`));
+  cal.appendChild(el);
+}
+</script>
+</body>
+</html>

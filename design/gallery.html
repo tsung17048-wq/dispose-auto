@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-style="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的面板設計庫：版型總覽</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+  body{background:#d9dbdf}
+  .g-head{padding:10px 12px 4px;font-size:13px}
+  .g-head b{font-size:14px}
+  .g-head p{margin:4px 0 0;color:#4b5563;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(600px,1fr));gap:12px;padding:12px}
+  .card{background:var(--bg);border:1px solid #9aa0a8;min-width:0}
+  .lab{display:flex;gap:8px;align-items:baseline;padding:6px 8px;background:#2b2f36;color:#fff;font:12px "Segoe UI","Microsoft JhengHei",sans-serif}
+  .lab b{font-size:14px} .lab span{color:#c3c8cf}
+  .inner{padding:6px;display:flex;flex-direction:column;gap:6px}
+  .inner .p-top{position:static}
+  .cal5{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .cal5 .d{min-height:34px}
+  @media (max-width:1250px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="g-head">
+  <b>我的面板設計庫：6 種版型</b>
+  <p>同一份內容用 6 種版型呈現（數字是假資料）。之後做新 App 時告訴我「用 B」或「表格用 E、標題用 D」就行。點列看選取效果，點日曆格看浮窗。</p>
+</div>
+<div class="grid" id="grid"></div>
+
+<script src="panel.js"></script>
+<script>
+const FIT = {
+  A:'白天看、要印出來或截圖分享。最中性。',
+  B:'盤中看盤、長時間開著。和 XQ 一樣的感覺。',
+  C:'資訊最密，一頁塞最多檔。適合掃描清單。',
+  D:'研究報告、統計結果、每週檢討。有「報紙行情版」的質感。',
+  E:'要對數字、拿去和 Excel 對照。格線最清楚。',
+  F:'晚上看盤後統計，對比柔和不刺眼，字稍大。'
+};
+const names=['甲電子','乙光電','丙半導','丁生技','戊精密','己材料','庚通訊','辛航運'];
+let seed=11; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const rows=names.map((n,i)=>{const s5=+(20+rnd()*15).toFixed(2),px=+(30+rnd()*400).toFixed(1),need=Math.max(0,+(35-s5).toFixed(2));
+  return {code:String(3000+i*37),name:n,mkt:i%3?'上櫃':'上市',px,chg:+((rnd()-.35)*10).toFixed(2),s5,need,can:need<=10,cnt:1+Math.floor(rnd()*3),tprice:need<=10?+(px*(1+need/100)).toFixed(1):null};
+}).sort((a,b)=>a.need-b.need);
+rows[0].chg=10; // 一檔漲停
+const cols=[
+  {k:'code',t:'代號',cls:'code'},{k:'name',t:'名稱',cls:'name'},
+  {k:'mkt',t:'市場',f:v=>`<span class="tag">${v}</span>`},
+  {k:'px',t:'收盤',n:1,f:v=>P.num(v,1)},
+  {k:'chg',t:'漲跌%',n:1,f:v=>P.pct(v),td:v=>v>=9.9?'lim-up':P.cls(v)},
+  {k:'s5',t:'近5日%',n:1,f:v=>P.num(v),td:v=>v>=30?'bg-up2':v>=25?'bg-up':''},
+  {k:'need',t:'需再漲%',n:1,f:(v,r)=>r.can?P.num(v):'<span class="dim">&gt;10</span>',td:(v,r)=>r.can&&v<=5?'up':''},
+  {k:'tprice',t:'進處置價',n:1,f:v=>v==null?'<span class="dim">—</span>':P.num(v,1)},
+  {k:'cnt',t:'注意',n:1,f:v=>`${v}/3`,td:v=>v>=2?'bg-warn':''},
+];
+const amp=[180,420,260,310,150,520,290,380,240,330];
+const grid=document.getElementById('grid');
+Object.entries(P.STYLES).forEach(([k,label])=>{
+  const c=document.createElement('div'); c.className='card'; c.dataset.style=k;
+  c.innerHTML=`<div class="lab"><b>${k}</b> ${label} <span>${FIT[k]}</span></div>
+  <div class="inner">
+    <div class="p-top box"><span class="t">處置雷達</span><span class="meta">資料日 2026-12-21（一）· 證交所／櫃買</span></div>
+    <div class="tabs"><button class="on">明日可能進處置<span class="cnt">8</span></button><button>處置中<span class="cnt">5</span></button><button>統計</button></div>
+    <div class="stat">今日注意<b>37</b> 連2日第一款<b>9</b> 處置中<b>5</b> 明日出關<b>2</b></div>
+    <div class="box"><div class="box-h">明日可能進處置 <span class="meta">點列選取</span></div><div class="scroll t-here"></div></div>
+    <div class="box"><div class="box-h">振幅（高於均值上色） <span class="meta">20 日均 300</span></div>
+      <div class="box-b"><div class="cal cal5"></div></div></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;padding:0 2px">
+      <span class="tag">上市</span><span class="tag warn">注意 2/3</span><span class="tag up">第一款</span>
+      <span class="tag solid-warn">明日處置</span><span class="tag solid-up">再次處置</span><span class="tag dn">出關</span>
+      <span class="up num">+3.25%</span><span class="dn num">−2.10%</span><span class="btn">按鈕</span>
+    </div>
+  </div>`;
+  grid.appendChild(c);
+  P.table(c.querySelector('.t-here'), cols, rows, {sort:'need',dir:1,onRow:()=>{}});
+  const cal=c.querySelector('.cal5');
+  amp.forEach((v,i)=>{const d=document.createElement('div'); d.className='d '+P.heat(v,300,1.3); d.dataset.pop=1;
+    d.innerHTML=`<div class="dt">12/${String(8+i).padStart(2,'0')}</div><div class="v">${v}</div>`;
+    d.addEventListener('click',e=>{ const pop=P.pop(e,`<dl class="kv"><dt>倍數</dt><dd>${(v/300).toFixed(2)}×</dd><dt>差距</dt><dd class="${P.cls(v-300)}">${P.sgn(v-300,0)}</dd></dl>`);
+      document.querySelector('.pop').dataset.style=k; });
+    cal.appendChild(d);});
+});
+</script>
+</body>
+</html>
