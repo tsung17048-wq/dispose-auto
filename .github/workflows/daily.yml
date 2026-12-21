@@ -1,0 +1,56 @@
+name: 每日更新處置資料
+on:
+  schedule:
+    - cron: '13 12 * * 1-5'   # 台北 20:13（GitHub 排程可能延遲 5~30 分鐘）
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+env:
+  TZ: Asia/Taipei
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      publish: ${{ steps.run.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: 對應原本的資料夾路徑
+        run: |
+          sudo mkdir -p /mnt/project-files
+          sudo ln -sfn "$GITHUB_WORKSPACE/dispose" /mnt/project-files/dispose
+          sudo ln -sfn "$GITHUB_WORKSPACE/dispose_pairs" /mnt/project-files/dispose_pairs
+      - name: 抓官方資料並產生兩個 App 的資料
+        id: run
+        run: bash ci/run_all.sh
+      - name: 把新資料存回 repo
+        if: always()
+        run: |
+          git config user.name "dispose-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dispose dispose_pairs
+          git diff --cached --quiet || git commit -q -m "每日資料 $(date +%F)"
+          git push || (git pull --rebase -q && git push)
+      - name: 準備網頁
+        if: steps.run.outputs.publish == 'yes'
+        run: bash ci/build_site.sh
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.run.outputs.publish == 'yes'
+        with: { path: _site }
+  deploy:
+    needs: update
+    if: needs.update.outputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

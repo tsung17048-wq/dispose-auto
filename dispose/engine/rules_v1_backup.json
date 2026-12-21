@@ -1,0 +1,104 @@
+{
+ "_note": "注意交易資訊異常標準（第一～四款可算價；第五～七款需盤後資料，只提醒）。每列有生效期間 [from, to)；查詢時依日期取當時版本。出處：證交所 twse-regulation FL007226（115/12/17 版）、櫃買中心 115/12 修正；新規生效日 2026-12-18 以官方注意公告實證（12/17 上櫃仍有 31.2% 列第一款，12/18 起第一款最低 38%）。",
+ "rules": [
+  {
+   "market": "TWSE",
+   "from": "2000-01-01",
+   "to": "2026-12-18",
+   "c1": {
+    "cum": 0.32,
+    "diff": 0.2,
+    "alt_cum": 0.25,
+    "alt_spread": 50
+   }
+  },
+  {
+   "market": "TPEx",
+   "from": "2000-01-01",
+   "to": "2026-12-18",
+   "c1": {
+    "cum": 0.3,
+    "diff": 0.2,
+    "alt_cum": 0.23,
+    "alt_spread": 40
+   }
+  },
+  {
+   "market": "TWSE",
+   "from": "2026-12-18",
+   "to": "9999-12-31",
+   "c1": {
+    "cum": 0.35,
+    "diff": 0.3,
+    "alt_cum": null,
+    "alt_spread": null
+   }
+  },
+  {
+   "market": "TPEx",
+   "from": "2026-12-18",
+   "to": "9999-12-31",
+   "c1": {
+    "cum": 0.35,
+    "diff": 0.3,
+    "alt_cum": null,
+    "alt_spread": null
+   }
+  }
+ ],
+ "common": {
+  "c1_pe_market_only": 60,
+  "min_industry_peers": 5,
+  "min_price": 5,
+  "c2": [
+   [
+    30,
+    1.0,
+    0.85
+   ],
+   [
+    60,
+    1.3,
+    1.1
+   ],
+   [
+    90,
+    1.6,
+    1.35
+   ]
+  ],
+  "c2_pe_market_only": 65,
+  "c2_exempt_c1_days": 30,
+  "c2_exempt_cum": 0.25,
+  "c2_exempt_diff": 0.2,
+  "c34_cum": 0.25,
+  "c34_diff": 0.2,
+  "c3_mult": 5.0,
+  "c3_mult_vs_mkt": 4.0,
+  "c3_min_turnover": 0.001,
+  "c3_min_lots": 500,
+  "c4_turnover": 0.1,
+  "c4_vs_mkt": 0.05,
+  "c6_pe": 60,
+  "c6_pb": 6,
+  "c6_turnover": 0.05,
+  "c6_lots": 3000
+ },
+ "dispose": {
+  "c1_run": 3,
+  "any_run": 5,
+  "in10": 6,
+  "in30": 12,
+  "_note": "連 3 日第一款／連 5 日第一～八款／10 日內 6 次／30 日內 12 次；公告處置後重新計數；第十三款同時成立時處置 7 天"
+ },
+ "market_overrides": {
+  "TPEx": {
+   "c4_turnover": 0.05,
+   "turnover_denominator_adj": 0.985,
+   "_note": "上櫃第四款週轉率門檻 5%（8/10 起官方公告最低 5.02%）；官方週轉率比「成交量÷發行股數」高約 1.5%，推測分母扣除庫藏股等，校準係數 0.985",
+   "c3_min_turnover": 0.01,
+   "c3_min_lots": 0,
+   "_note3": "上櫃第三款另需週轉率 1% 以上（官方公告最低 1.06%，沒有 500 張下限）"
+  }
+ }
+}

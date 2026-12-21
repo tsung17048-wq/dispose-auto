@@ -1,0 +1,289 @@
+{
+ "calendar": {
+  "first": "2026-08-10",
+  "last": "2026-12-21",
+  "trading_days": 91,
+  "weekday_no_trading": [
+   "09/25",
+   "09/28",
+   "10/09",
+   "10/23",
+   "10/26"
+  ]
+ },
+ "tpex_quotes": {
+  "days": 91,
+  "missing": [],
+  "min_rows": 857,
+  "low_days": []
+ },
+ "twse_quotes": {
+  "days": 91,
+  "missing": [],
+  "partial_days": 0,
+  "note": "上市行情：證交所官方 MI_INDEX 全市場日行情（4/1 起，雲端每日抓）；FinMind 只比對不入庫"
+ },
+ "tpex_attention": {
+  "first": "2026-08-10",
+  "days_with_notice": 91,
+  "trading_days_without_notice": [],
+  "rows": 1608
+ },
+ "tpex_disposal": {
+  "rows": 162,
+  "manual": 0,
+  "by_month": {
+   "2026-08": 30,
+   "2026-09": 32,
+   "2026-10": 43,
+   "2026-11": 32,
+   "2026-12": 25
+  },
+  "announce_on_non_trading": []
+ },
+ "twse_attention": {
+  "first": "2026-08-10",
+  "days_with_notice": 91,
+  "trading_days_without_notice": [],
+  "rows": 1451
+ },
+ "twse_disposal": {
+  "rows": 104,
+  "manual": 7,
+  "by_month": {
+   "2026-08": 21,
+   "2026-09": 21,
+   "2026-10": 25,
+   "2026-11": 23,
+   "2026-12": 14
+  },
+  "announce_on_non_trading": []
+ },
+ "clause_parse": {
+  "same_day_multi_rows": 0,
+  "c1_recovered_by_merge": 0,
+  "spot_check": [
+   {
+    "id": "5340",
+    "date": "2026-11-12",
+    "text_clauses": [
+     13
+    ],
+    "parsed": [
+     13
+    ],
+    "ok": true
+   },
+   {
+    "id": "8358",
+    "date": "2026-10-19",
+    "text_clauses": [
+     6
+    ],
+    "parsed": [
+     6
+    ],
+    "ok": true
+   },
+   {
+    "id": "8358",
+    "date": "2026-10-20",
+    "text_clauses": [
+     6
+    ],
+    "parsed": [
+     6
+    ],
+    "ok": true
+   },
+   {
+    "id": "69571",
+    "date": "2026-12-09",
+    "text_clauses": [
+     1
+    ],
+    "parsed": [],
+    "ok": false
+   },
+   {
+    "id": "6925",
+    "date": "2026-10-20",
+    "text_clauses": [
+     2,
+     3,
+     4
+    ],
+    "parsed": [
+     2,
+     3,
+     4
+    ],
+    "ok": true
+   },
+   {
+    "id": "3374",
+    "date": "2026-09-01",
+    "text_clauses": [
+     1,
+     4,
+     6
+    ],
+    "parsed": [
+     1,
+     4,
+     6
+    ],
+    "ok": true
+   },
+   {
+    "id": "5314",
+    "date": "2026-08-24",
+    "text_clauses": [
+     1,
+     5
+    ],
+    "parsed": [
+     1,
+     5
+    ],
+    "ok": true
+   },
+   {
+    "id": "7584",
+    "date": "2026-11-20",
+    "text_clauses": [
+     1,
+     3
+    ],
+    "parsed": [
+     1,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "id": "4924",
+    "date": "2026-09-08",
+    "text_clauses": [
+     3
+    ],
+    "parsed": [
+     3
+    ],
+    "ok": true
+   },
+   {
+    "id": "3081",
+    "date": "2026-08-19",
+    "text_clauses": [
+     6
+    ],
+    "parsed": [
+     6
+    ],
+    "ok": true
+   },
+   {
+    "id": "6103",
+    "date": "2026-09-01",
+    "text_clauses": [
+     1
+    ],
+    "parsed": [
+     1
+    ],
+    "ok": true
+   },
+   {
+    "id": "6163",
+    "date": "2026-12-16",
+    "text_clauses": [
+     13
+    ],
+    "parsed": [
+     13
+    ],
+    "ok": true
+   }
+  ],
+  "spot_ok": 11
+ },
+ "flags": {
+  "exdiv_days_tpex": 199,
+  "exdiv_sample": [
+   "1259 2026-09-17",
+   "2067 2026-10-19",
+   "2073 2026-10-29",
+   "2073 2026-12-16",
+   "2235 2026-09-11",
+   "2235 2026-09-24",
+   "2235 2026-09-30",
+   "2235 2026-10-02"
+  ],
+  "halt_gaps_tpex": 1350,
+  "halt_sample": [
+   "1240 2026-08-26→+2日",
+   "1240 2026-09-17→+3日",
+   "1240 2026-11-17→+2日",
+   "1259 2026-08-17→+3日",
+   "1259 2026-08-24→+3日",
+   "1259 2026-09-14→+3日",
+   "1259 2026-09-22→+2日",
+   "1259 2026-10-02→+2日"
+  ],
+  "full_delivery": [
+   "TWSE 2424 隴華 2026-10-16~2026-10-22",
+   "TWSE 2424 隴華 2026-10-21~2026-10-28",
+   "TWSE 3593 力銘 2026-11-26~2026-12-02",
+   "TWSE 6225 天瀚 2026-08-17~2026-08-21",
+   "TWSE 6225 天瀚 2026-08-20~2026-08-26",
+   "TWSE 6225 天瀚 2026-08-25~2026-08-31",
+   "TWSE 6225 天瀚 2026-12-02~2026-12-08"
+  ]
+ },
+ "rule_effective": {
+  "by_day": {
+   "2026-12-10": {
+    "n": 17,
+    "min_pct": 31.55,
+    "with_spread_leg": 0
+   },
+   "2026-12-11": {
+    "n": 16,
+    "min_pct": 28.35,
+    "with_spread_leg": 1
+   },
+   "2026-12-14": {
+    "n": 17,
+    "min_pct": 27.36,
+    "with_spread_leg": 3
+   },
+   "2026-12-15": {
+    "n": 13,
+    "min_pct": 24.41,
+    "with_spread_leg": 4
+   },
+   "2026-12-16": {
+    "n": 11,
+    "min_pct": 25.08,
+    "with_spread_leg": 1
+   },
+   "2026-12-17": {
+    "n": 8,
+    "min_pct": 31.2,
+    "with_spread_leg": 0
+   },
+   "2026-12-18": {
+    "n": 3,
+    "min_pct": 38.43,
+    "with_spread_leg": 0
+   },
+   "2026-12-21": {
+    "n": 7,
+    "min_pct": 37.31,
+    "with_spread_leg": 0
+   }
+  },
+  "conclusion": "12/17 上櫃仍有 31.2% 與「價差」條款列第一款；12/18 起第一款最低 38%、沒有價差條款 → 新門檻 2026-12-18 生效（以官方公告實證）"
+ }
+}

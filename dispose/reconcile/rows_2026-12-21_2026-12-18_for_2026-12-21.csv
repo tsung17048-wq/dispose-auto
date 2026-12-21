@@ -1,0 +1,91 @@
+id,name,market,close,lots,dispose_price,listed,reached,pred_clauses,off_clauses,clause_match,pred_dispose,actual_dispose,official_list,status
+6590,普鴻,TPEx,224.0,550.0,214.0,True,True,2,2,True,True,True,True,命中
+2033,佳大,TWSE,68.8,387.0,69.2,True,False,,,True,False,False,False,價格沒到（正常）
+2221,大甲,TPEx,122.5,2207.0,128.0,True,False,,,True,False,False,True,價格沒到（正常）
+6241,鑫永洋,TPEx,28.6,1469.0,,False,False,1 3,1 3,True,False,False,False,沒事
+4198,欣大健康,TPEx,92.6,378.0,,False,False,1 2,1 2,True,False,False,False,沒事
+7767,仁大資訊,TPEx,96.0,10334.0,,False,False,4,4,True,False,False,False,沒事
+1795,美時,TWSE,172.0,2590.0,,False,False,,,True,False,False,False,沒事
+6231,系微,TPEx,260.5,2344.0,,False,False,1,1,True,False,False,False,沒事
+7819,精誠金融,TPEx,48.75,2721.0,,False,False,1 3 4,1 3 4,True,False,False,False,沒事
+6614,資拓宏宇,TWSE,83.9,3274.0,,False,False,1 2,1 2 13,True,False,False,False,沒事
+3147,大綜,TPEx,390.0,4802.0,,False,False,4,4,True,False,False,False,沒事
+2939,永邑-KY,TWSE,31.35,225.0,,False,False,1,1,True,False,False,False,沒事
+8272,全景軟體,TPEx,182.5,273.0,,False,False,2,2,True,False,False,False,沒事
+6166,凌華,TWSE,139.5,14051.0,,False,False,1 3,3,False,False,False,False,沒事
+6215,和椿,TWSE,88.7,7745.0,,False,False,3,3,True,False,False,False,沒事
+6416,瑞祺電通,TWSE,170.0,9301.0,,False,False,4,4,True,False,False,False,沒事
+7750,新代,TWSE,1630.0,2415.0,,False,False,,,True,False,False,False,沒事
+3259,鑫創,TPEx,9.17,34.0,,False,False,1,1,True,False,False,False,沒事
+6697,東捷資訊,TPEx,74.3,4194.0,,False,False,4,4,True,False,False,False,沒事
+1519,華城,TWSE,619.0,2723.0,,False,False,,,True,False,False,False,沒事
+4510,高鋒,TPEx,40.05,2940.0,,False,False,,,True,False,False,False,沒事
+6285,啟碁,TWSE,277.0,47756.0,,False,False,,4,False,False,False,False,沒事
+6142,友勁,TWSE,8.96,956.0,,False,False,,,True,False,False,False,沒事
+5212,凌網,TPEx,64.0,1041.0,,False,False,3,3,True,False,False,False,沒事
+2471,資通,TWSE,98.3,23295.0,,False,False,,,True,False,False,False,沒事
+6245,立端,TPEx,154.0,1943.0,,False,False,,5,True,False,False,False,沒事
+4576,大銀微系統,TWSE,311.0,17160.0,,False,False,3 4,3 4 6,True,False,False,False,沒事
+3533,嘉澤,TWSE,1805.0,1314.0,,False,False,,,True,False,False,False,沒事
+8050,廣積,TPEx,69.6,21560.0,,False,False,3 4,3 4,True,False,False,False,沒事
+6205,詮欣,TWSE,61.0,1475.0,,False,False,,,True,False,False,False,沒事
+2365,昆盈,TWSE,24.45,6727.0,,False,False,,,True,False,False,False,沒事
+7777,能率亞洲,TPEx,29.15,5092.0,,False,False,,,True,False,False,False,沒事
+6910,德鴻,TPEx,27.15,179.0,,False,False,,,True,False,False,False,沒事
+2233,宇隆,TWSE,112.0,2233.0,,False,False,,,True,False,False,False,沒事
+7765,中華資安,TWSE,567.0,5735.0,,False,False,4,2 4,False,False,False,False,沒事
+3260,威剛,TPEx,329.5,15365.0,,False,False,,,True,False,False,False,沒事
+6206,飛捷,TWSE,129.0,3727.0,,False,False,,,True,False,False,False,沒事
+8234,新漢,TPEx,82.8,31056.0,,False,False,3 4,3 4,True,False,False,False,沒事
+8071,能率網通,TPEx,16.7,1552.0,,False,False,,,True,False,False,False,沒事
+7823,奧義賽博-KY創,TWSE,110.0,236.0,,False,False,,,True,False,False,False,沒事
+6550,北極星藥業-KY,TWSE,17.3,1802.0,,False,False,,,True,False,False,False,沒事
+4571,鈞興-KY,TWSE,200.5,3550.0,,False,False,,,True,False,False,False,沒事
+3661,世芯-KY,TWSE,4695.0,3840.0,,False,False,,,True,False,False,False,沒事
+2049,上銀,TWSE,382.5,24350.0,,False,False,,3,False,False,False,False,沒事
+3594,磐儀,TPEx,51.2,3207.0,,False,False,,,True,False,False,False,沒事
+4540,全球傳動,TWSE,66.7,27233.0,,False,False,,,True,False,False,False,沒事
+4430,耀億,TPEx,25.05,1185.0,,False,False,,,True,False,False,False,沒事
+3558,神準,TPEx,119.0,1309.0,,False,False,3,3,True,False,False,False,沒事
+5258,虹堡,TWSE,56.9,6318.0,,False,False,,,True,False,False,False,沒事
+6949,沛爾*-創,TWSE,42.5,7077.0,,False,False,,,True,False,False,False,沒事
+8374,羅昇,TWSE,71.0,3892.0,,False,False,,,True,False,False,False,沒事
+4561,健椿,TPEx,48.6,5208.0,,False,False,,,True,False,False,False,沒事
+5490,同亨,TPEx,53.0,17116.0,,False,False,,,True,False,False,False,沒事
+6874,倍力,TPEx,92.0,2128.0,,False,False,,,True,False,False,False,沒事
+5392,能率,TPEx,34.9,5655.0,,False,False,,,True,False,False,False,沒事
+2345,智邦,TWSE,1840.0,5793.0,,False,False,,,True,False,False,False,沒事
+3563,牧德,TWSE,604.0,727.0,,False,False,,,True,False,False,False,沒事
+2464,盟立,TWSE,195.5,74985.0,,False,False,,,True,False,False,False,沒事
+1591,駿吉-KY,TPEx,48.0,2575.0,,False,False,,,True,False,False,False,沒事
+3088,艾訊,TPEx,120.0,2643.0,,False,False,,,True,False,False,False,沒事
+6907,雅特力-KY,TPEx,117.0,2602.0,,False,False,,,True,False,False,False,沒事
+9921,巨大,TWSE,91.1,5767.0,,False,False,,,True,False,False,False,沒事
+3149,正達,TWSE,63.1,5009.0,,False,False,,,True,False,False,False,沒事
+2395,研華,TWSE,853.0,10540.0,,False,False,,,True,False,False,False,沒事
+2451,創見,TWSE,280.5,13705.0,,False,False,,,True,False,False,False,沒事
+3022,威強電,TWSE,95.9,7714.0,,False,False,,,True,False,False,False,沒事
+7710,東擎科技,TWSE,133.0,1181.0,,False,False,,,True,False,False,False,沒事
+3051,力特,TWSE,28.95,22992.0,,False,False,,,True,False,False,False,沒事
+3552,同致,TPEx,31.5,604.0,,False,False,,,True,False,False,False,沒事
+2465,麗臺,TWSE,109.0,11956.0,,False,False,,,True,False,False,False,沒事
+6277,宏正,TWSE,85.3,1868.0,,False,False,,,True,False,False,False,沒事
+1597,直得,TWSE,125.0,9196.0,,False,False,,,True,False,False,False,沒事
+6533,晶心科,TWSE,249.5,3684.0,,False,False,,,True,False,False,False,沒事
+4585,達明,TWSE,250.0,2159.0,,False,False,,,True,False,False,False,沒事
+2849,安泰銀,TWSE,19.95,1734.0,,False,False,,,True,False,False,False,沒事
+6708,天擎,TPEx,55.0,682.0,,False,False,,,True,False,False,False,沒事
+3036,文曄,TWSE,188.5,25851.0,,False,False,,,True,False,False,False,沒事
+8033,雷虎,TWSE,131.5,7172.0,,False,False,,,True,False,False,False,沒事
+5269,祥碩,TWSE,1290.0,1383.0,,False,False,,,True,False,False,False,沒事
+7547,碩網,TPEx,61.8,234.0,,False,False,,,True,False,False,False,沒事
+4566,時碩工業,TWSE,73.8,6952.0,,False,False,,,True,False,False,False,沒事
+4526,東台,TWSE,36.65,22238.0,,False,False,,,True,False,False,False,沒事
+1536,和大,TWSE,40.3,3841.0,,False,False,,,True,False,False,False,沒事
+3297,杭特,TPEx,28.0,353.0,,False,False,,,True,False,False,False,沒事
+2314,台揚,TWSE,,,,,,,,,,,,沒有收盤（停牌或資料缺）
+8114,振樺電,TWSE,169.0,597.0,,False,False,,,True,False,False,False,沒事
+5274,信驊,TPEx,11885.0,391.0,,False,False,,,True,False,False,False,沒事
+4562,穎漢,TWSE,28.0,2330.0,,False,False,,,True,False,False,False,沒事
+5203,訊連,TWSE,67.0,1489.0,,False,False,,,True,False,False,False,沒事
+6423,億而得,TPEx,105.5,638.0,,False,False,,,True,False,False,False,沒事

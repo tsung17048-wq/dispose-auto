@@ -1,0 +1,20 @@
+{
+ "official_rows": 195500,
+ "official_days": 179,
+ "official_from": "2026-04-01",
+ "official_to": "2026-12-21",
+ "finmind_rows": 34077,
+ "overlap": 8412,
+ "close_match": 100.0,
+ "close_examples": [],
+ "open_match": 100.0,
+ "open_examples": [],
+ "high_match": 100.0,
+ "high_examples": [],
+ "low_match": 100.0,
+ "low_examples": [],
+ "volume_match": 100.0,
+ "volume_examples": [],
+ "chg_match": 100.0,
+ "chg_examples": []
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>處置雷達</title>
+<meta name="claude:search" content="台股處置股工具，上市與上櫃。每天盤後更新，列出下個交易日可能進處置的股票和門檻價、處置中與出關日、新制處置逐日漲跌與上漲機率、規則重播測試，並可輸入假設收盤價試算。紅漲綠跌的看盤版面。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#271e1a);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#6b5e58,#b8a9a1);--teal:light-dark(#0d7680,#4fb3bc);--up:light-dark(#c4102f,#ff5a6e);--dn:light-dark(#0a7a3d,#3ccf7c);--line:light-dark(#efc9bf,#3a2d27);--claret:#990f3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin","Noto Sans TC",sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+header{background:var(--claret);color:#fff}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:16px 0 8px}
+.top h1{font:900 30px/1.05 "Noto Sans TC",sans-serif;margin:0}
+.top span{opacity:.88;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;color:#fff;font:600 15px "Noto Sans TC",sans-serif;padding:12px 14px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer;opacity:.8}
+nav button[aria-selected=true]{opacity:1;border-color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{padding:22px 0 40px}
+h2{font:800 32px/1.08 "Noto Sans TC",sans-serif;margin:0 0 6px}
+h3{font:700 19px/1.2 "Noto Sans TC",sans-serif;margin:22px 0 8px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border-radius:10px;padding:14px 16px}
+.kpi{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.kpi div{background:var(--card);border-radius:10px;padding:10px 16px;flex:1 1 140px}
+.kpi b{display:block;font:800 30px/1.1 "Libre Franklin",sans-serif}
+.kpi small{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.mute{color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--line);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.hot{background:var(--up);color:#fff}.tag.t{background:var(--teal);color:#fff}.tag.g{background:var(--dn);color:#fff}
+.lane{display:grid;grid-template-columns:130px repeat(6,minmax(0,1fr));gap:4px;font-size:14px}
+.lane .h{color:var(--mute);font-size:13px;text-align:center;padding:4px 0}
+.lane .s{font-weight:700;align-self:center;font-size:14px;cursor:pointer}
+.cell{height:32px;border-radius:6px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:13px}
+.cell.p{background:var(--up);color:#fff}.cell.o{background:var(--teal);color:#fff}.cell.f{outline:2px dashed var(--up);outline-offset:-2px;background:transparent;color:var(--up);font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bar i{display:block;height:14px;border-radius:3px}
+.bar span{width:84px;flex:none}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:8px 0 12px}
+label{font-size:13px;color:var(--mute);display:block}
+input,select{width:100%;font:16px "Libre Franklin",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.verdict{font:800 21px/1.35 "Noto Sans TC",sans-serif;padding:12px 16px;border-radius:10px;background:var(--bg);border-left:6px solid var(--up)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font:600 14px "Noto Sans TC",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;margin-top:10px;font-size:14px}
+.st div{background:var(--bg);border-radius:8px;padding:6px 10px}
+.st b{display:block;font-size:20px}
+.warn{background:var(--card);border-left:6px solid var(--teal);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14px}
+section[hidden]{display:none}
+@media(max-width:600px){h2{font-size:25px}.lane{grid-template-columns:84px repeat(6,minmax(0,1fr))}.cell{font-size:11px}.lane .s{font-size:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>
+.ht{font-size:14px}.ht th,.ht td{text-align:center;padding:5px 6px;white-space:nowrap}.ht th:first-child,.ht td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.ht .zP{background:light-dark(#fde7c8,#3a2a14)}.ht .zX{background:light-dark(#dcecf7,#14283a)}.ht th.zP{color:light-dark(#8a4b00,#ffc074)}.ht th.zX{color:light-dark(#0b4f80,#7cc4ff)}.ht .zX1{border-left:3px solid light-dark(#0b4f80,#7cc4ff)}.ht td.U{background:var(--up);color:#fff;font-weight:700}.ht td.D{background:var(--dn);color:#fff;font-weight:700}.ht td.na{background:var(--bg)}
+.pt td.g{color:var(--mute);opacity:.55}.pt td b{font-size:16px}
+.fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-right:14px}.fg>span{font-size:13px;color:var(--mute)}
+.ok{color:var(--dn);font-weight:700}.bad{color:var(--up);font-weight:700}
+</style></head>
+<body>
+<header><div class="wrap"><div class="top"><button id="back" type="button" hidden style="border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px 'Noto Sans TC',sans-serif;padding:8px 14px;min-height:44px;border-radius:8px;cursor:pointer">← 上一頁</button><h1>處置雷達</h1><span id="asof">載入中…</span></div><nav role="tablist" id="tabs"></nav></div></header>
+<main class="wrap">
+<div id="stale"></div>
+<section id="axis"><h2 id="axisH">處置名單</h2><p class="lede" id="axisL"></p>
+<div class="kpi" id="kpi"></div><div class="card scroll"><div class="lane" id="lane"></div></div></section>
+
+<section id="risk" hidden><h2>風險股：收多少會進處置</h2><p class="lede" id="riskL"></p>
+<div class="filters" id="rf"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>股票</th><th>注意進度</th><th class="n">收盤</th><th class="n">近5日加總</th><th class="n">進處置價</th><th class="n">注意價</th><th class="n">爆量路徑<br>價／量(張)</th><th>判斷</th></tr></thead><tbody id="riskT"></tbody></table></div>
+<p class="note" id="ruleNote"></p></section>
+
+<section id="stock" hidden><h2 id="stockH">個股試算</h2><p class="lede">選一檔，輸入假設的收盤價和成交量，用和風險股表同一套規則算會不會列注意、會不會處置。</p>
+<div class="card"><div class="calc">
+<div><label for="cs">股票</label><select id="cs"></select></div>
+<div><label for="cp" id="cpL">假設收盤</label><input id="cp" type="number" step="0.05" inputmode="decimal"></div>
+<div><label for="cv" id="cvL">假設成交量（張）</label><input id="cv" type="number" step="100" inputmode="numeric"></div></div>
+<div class="verdict" id="cverdict"></div><div class="st" id="cfacts"></div>
+<h3 id="cpathH">會列注意／進處置的每一條路</h3><div class="scroll"><table class="stack"><thead><tr><th>條款</th><th class="n">收盤要到</th><th>還要什麼條件</th><th>成立的話</th></tr></thead><tbody id="cpaths"></tbody></table></div><h3>注意紀錄（上次處置後）</h3><div id="chist"></div><h3>如果被關：時程</h3><div id="ctime"></div>
+<p class="note" id="cnote"></p></div></section>
+
+<section id="jail" hidden><h2>處置中與出關</h2><p class="lede">新制處置 5 個營業日（第十三款當沖條件也成立時 7 天），約每 2 分鐘撮合；處置中再被關會疊加，出關日以最晚的迄日為準。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>股票</th><th>犯次</th><th>處置期間</th><th>第幾天</th><th class="n">公告以來</th><th>出關日</th><th>備註</th></tr></thead><tbody id="jailT"></tbody></table></div></section>
+
+<section id="stats" hidden><h2>新制處置：每天收盤漲跌</h2><p class="lede" id="statL"></p>
+<div class="warn">這是每天的收盤漲跌，沒扣手續費和稅，不是交易績效。</div>
+<div class="filters" id="sf"></div>
+<h3>上漲機率（收盤高於前一天收盤）</h3><p class="note" style="margin-top:0">格子寫法：上漲比例（上漲次數／有資料的次數）。離 50% 不到 10 個百分點的格子變淡，代表看不出方向。平盤另計，不算上漲。</p>
+<div class="card scroll"><table class="ht pt" id="upT"></table></div>
+<h3>每次處置逐日漲跌（%）</h3><p class="note" style="margin-top:0">每格＝當天收盤對前一天收盤，四捨五入到整數。紅底＝漲停、綠底＝跌停；空白＝還沒到或沒有第 6、7 天；「—」＝停牌沒成交。「公告日漲跌」＝公告處置那天的收盤漲跌（處置還沒開始）。「被關原因」＝官方處置條件（連 3 日、連 5 日、10 日 6 次…，＋當沖＝同時達當沖標準），下面是那幾天列注意的款別；▲漲／▼跌看注意公告寫的是漲幅還是跌幅（上市公告沒寫就看那幾天股價方向）。最後一欄＝公告日收盤到最後一格的累計。最新的公告排最上面；處置中又被關的合併成一列算再犯。</p>
+<p class="note" style="margin-top:0"><span style="background:light-dark(#fde7c8,#3a2a14);padding:1px 8px;border-radius:4px">橘底＝處置期間</span> <span style="background:light-dark(#dcecf7,#14283a);padding:1px 8px;border-radius:4px">藍底＝出關後</span></p><div class="card scroll"><table class="ht" id="evT"></table></div></section>
+
+<section id="recon" hidden><h2>每日對帳：昨晚的預測，今天對不對</h2><p class="lede">每晚更新時先把預測存證（SHA-256＋OpenTimestamps），隔天收盤、官方公告後，用實際收盤價與成交量自動對帳。紀錄只加不改，錯的也留著。評分方式在開始記錄前就寫好並存證。</p><div id="rc"></div></section>
+
+<section id="rules" hidden><h2>規則測試</h2><p class="lede">每天更新前，先用同一套規則把 2026/8/10 以來每天的官方注意和處置公告重播一次；沒通過就不更新這個頁面。</p><div id="rep"></div></section>
+
+<section id="broker" hidden><h2>隔日衝分點</h2><p class="lede">判斷方式：不只看名單，用實際進出算每個分點「今天買超、隔天賣超」的比例和平均持有天數。</p><div class="card" id="brk"></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(x,d=2)=>x==null||isNaN(x)?'—':(+x).toLocaleString('zh-TW',{maximumFractionDigits:d});
+const pc=(x,d=1)=>x==null?'—':`<span class="${x>0?'up':x<0?'dn':''}">${x>0?'+':''}${(x*100).toFixed(d)}%</span>`;
+const md=s=>s?s.slice(5).replace('-','/'):'—';
+const pct=x=>(x*100).toFixed(1)+'%';
+const mkt=m=>m==='TWSE'?'上市':'上櫃';
+const tabs=[['axis','處置軸'],['risk','風險股'],['stock','個股試算'],['jail','處置中/出關'],['stats','新制統計'],['recon','對帳'],['rules','規則測試'],['broker','隔日衝分點']];
+const nav=$('tabs');nav.innerHTML=tabs.map(([id,t])=>`<button role="tab" data-id="${id}">${t}</button>`).join('');
+const visited=[];let goingBack=false;
+function show(id){if(!tabs.some(t=>t[0]===id))id='axis';if(goingBack)goingBack=false;else if(visited.length>1&&visited[visited.length-2]===id)visited.pop();else if(visited[visited.length-1]!==id)visited.push(id);$('back').hidden=visited.length<2;for(const[k]of tabs)$(k).hidden=k!==id;for(const b of nav.children)b.setAttribute('aria-selected',b.dataset.id===id);}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id;});
+$('back').addEventListener('click',()=>{if(visited.length<2)return;visited.pop();const p=visited[visited.length-1];goingBack=true;if(location.hash.slice(1)===p){show(p);}else location.hash=p;});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(e=>{$('asof').textContent='資料載入失敗';console.error(e);});
+
+function render(D){
+ const N=md(D.next_day),N2=md(D.next_days[1]);
+ $('asof').textContent=`資料日 ${D.asof} 收盤 · 預測 ${D.next_day}（${N}）收盤 · 上市＋上櫃 · 每個交易日晚上更新`;
+ // 資料過期警告
+ const W=[];const SN={TWSE_quotes:'上市行情',TWSE_attention:'上市注意',TWSE_disposal:'上市處置',TPEx_quotes:'上櫃行情',TPEx_attention:'上櫃注意',TPEx_disposal:'上櫃處置'};
+ for(const[k,v]of Object.entries(D.src_dates||{}))if(!v||v<D.asof)W.push(`${SN[k]||k} 停在 ${v||'沒有資料'}`);
+ const tp=new Date(Date.now()+8*3600e3).toISOString(),today=tp.slice(0,10),hr=+tp.slice(11,13);
+ if(today>D.next_day||(today===D.next_day&&hr>=22))W.push(`預測的 ${N} 已經收盤，但資料還停在 ${md(D.asof)}，今晚的更新可能失敗了，價位不要直接用`);
+ if(W.length)$('stale').innerHTML=`<div class="warn" style="border-color:var(--up)"><b>資料可能過期：</b>${esc(W.join('；'))}。</div>`;
+ const K=D.kpi;
+ $('axisH').textContent=`${N} 的處置名單`;
+ $('axisL').textContent=`每檔股票接下來 6 個交易日：紅色＝處置中，綠藍＝出關日，虛線＝那天收盤到這個價就會公告處置，之後是可能的處置期。點股票名稱看試算。`;
+ $('kpi').innerHTML=[[K.next_dispose,`${N} 收到價位就進處置`],[K.new_today,`${md(D.asof)} 公告處置`],[K.in_jail,`${N} 仍在處置中`],[K.exit_next,`${N} 出關`]].map(([v,l])=>`<div><b>${v}</b><small>${esc(l)}</small></div>`).join('');
+ $('ruleNote').textContent='門檻依 '+D.rule+'。所有價位假設大盤和同業當天持平；第五款（單一分點）、第七款（券資比）、第十三款（當沖）收盤後才知道，沒有價位。';
+ $('riskL').innerHTML=`排序依「離處置最近」。<b>進處置價</b>＝${N} 收盤到這個價，當晚就會公告處置（只靠價格：第一款或第二款）。<b>注意價</b>＝到這個價會列注意、累積一次。<b>爆量路徑</b>＝第三、四款：漲幅到這個價，加上成交量到這個張數。灰字＝超過漲停，${N} 做不到。`;
+ const isNow=r=>r.dispose_price!=null||r.dispose_dn!=null||(r.trig18&&(r.c34_up!=null||r.c34_dn!=null||r.always));
+ // 處置軸
+ const days=D.next_days.slice(0,6);
+ const hot=D.risk.filter(r=>isNow(r)||r.plan2).slice(0,12);
+ const rows=[];
+ for(const r of hot){let c;
+  if(isNow(r)){const lab=r.dispose_price!=null?'≥'+f(r.dispose_price):r.dispose_dn!=null?'≤'+f(r.dispose_dn):'爆量就關';c=days.map((d,i)=>i===0?['f',lab]:(i<=r.days_if?['p','可能處置']:['','']));}
+  else{const p=r.plan2;c=days.map((d,i)=>i===0?['f',r.always?'必列注意':'≥'+f(p.p1)]:i===1?['f','≥'+f(p.p2)]:(i<=1+r.days_if?['p','可能處置']:['','']));}
+  rows.push([r,c]);}
+ for(const j of D.jail){const c=days.map(d=>d===j.exit?['o','出關']:(d>=j.start&&d<=j.end?['p','處置']:['','']));rows.push([j,c]);}
+ $('lane').innerHTML='<div></div>'+days.map(d=>`<div class="h">${md(d)}</div>`).join('')+rows.map(([s,c])=>`<div class="s" data-id="${esc(s.id)}">${esc(s.id)} ${esc(s.name)}</div>`+c.map(([k,t])=>`<div class="cell ${k}">${esc(t)}</div>`).join('')).join('');
+ $('lane').addEventListener('click',e=>{const s=e.target.closest('.s');if(s&&byId[s.dataset.id]){pick(s.dataset.id);location.hash='stock';}});
+ // 風險股
+ const RF=[['all','全部'],['now',`${N} 就可能處置`],['two','兩天路線'],['TWSE','上市'],['TPEx','上櫃'],['jail','處置中又被盯']];let rf='all';
+ $('rf').innerHTML=RF.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===rf}">${esc(t)}</button>`).join('');
+ function drawRisk(){const L=D.risk.filter(r=>rf==='all'||(rf==='now'&&isNow(r))||(rf==='two'&&r.plan2)||r.market===rf||(rf==='jail'&&r.in_jail));
+  $('riskT').innerHTML=L.map(r=>`<tr><td><a href="#stock" data-pick="${esc(r.id)}"><b>${esc(r.id)}</b></a> ${esc(r.name)}<br><span class="mute">${mkt(r.market)}${r.in_jail?' · 處置中':''} · 若處置是${esc(r.offense_if)}</span></td><td>${prog(r)}</td><td class="n">${f(r.close)}<br>${pc(r.chg)}</td><td class="n">${pc(r.s5)}</td><td class="n">${r.dispose_price!=null?pxc(r.dispose_price,r.dispose_ret,r.limit_up):r.dispose_dn!=null?'≤'+pxc(r.dispose_dn,r.dispose_dn/r.close-1,Infinity):'—'}</td><td class="n">${pxc(r.notice_price,r.notice_ret,r.limit_up)}</td><td class="n">${r.c34_up!=null?pxc(r.c34_up,r.c34_up/r.close-1,r.limit_up)+`<br><span class="mute">${f(r.vol3,0)}／${f(r.vol4,0)} 張</span>`:'—'}</td><td>${esc(r.verdict)}${r.c6_risk?'<br><span class="tag">第六款風險</span>':''}</td></tr>`).join('')||'<tr><td colspan="8" class="mute">沒有符合的股票</td></tr>';}
+ $('rf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rf=b.dataset.k;for(const x of $('rf').children)x.setAttribute('aria-pressed',x.dataset.k===rf);drawRisk();});drawRisk();
+ // 個股試算：直接查規則引擎算好的價位表
+ const cs=$('cs'),cp=$('cp'),cv=$('cv');
+ $('stockH').textContent=`個股試算：${N} 收多少會被關`;$('cpL').textContent=`假設 ${N} 收盤`;$('cvL').textContent=`假設 ${N} 成交量（張）`;$('cpathH').textContent=`${N} 會列注意／進處置的每一條路`;
+ cs.innerHTML=D.risk.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} ${esc(r.name)}</option>`).join('');
+ const byId=Object.fromEntries(D.risk.map(r=>[r.id,r]));
+ function pick(id){if(!byId[id])return;cs.value=id;const r=byId[id];cp.value=r.dispose_price??r.notice_price??r.close;cv.value=r.vol||0;calc();}
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)pick(a.dataset.pick);});
+ function clausesAt(r,p,v){let seg=null;for(const s of r.table)if(p>=s[0]-1e-9)seg=s;if(!seg||p>r.limit_up+1e-9||p<r.limit_dn-1e-9)return null;const c=new Set(seg[2]);if(seg[3]){if(r.vol3!=null&&v>=r.vol3)c.add(3);if(r.vol4!=null&&v>=r.vol4)c.add(4);}return c;}
+ const CN={1:'第一款',2:'第二款',3:'第三款',4:'第四款',9:'第九款',10:'第十款',11:'第十一款'};
+ function calc(){const r=byId[cs.value];if(!r)return;const p=+cp.value,v=+cv.value;const c=clausesAt(r,p,v);let t;
+  if(c==null)t=`${f(p)} 超出 ${N} 的漲跌停範圍（${f(r.limit_dn)}～${f(r.limit_up)}）`;
+  else if(c.size){const why=[...c].sort().map(k=>CN[k]).join('、');const disp=(r.trig18)||(r.trig1&&c.has(1));t=disp?`${N} 收 ${f(p)}、量 ${f(v,0)} 張：會列${why}注意 → 湊滿處置條件，${N} 晚上公告處置`:`${N} 收 ${f(p)}：會列${why}注意，但還沒湊滿處置（最快再 ${r.min_days} 天）`;}
+  else t=r.trig18?`${N} 收 ${f(p)} 不會因價量列注意；但第五、七、十三款等收盤後才知道的條件任一成立，也會處置`:`${N} 收 ${f(p)}、量 ${f(v,0)} 張：不會列注意（6 日加總約 ${pct(r.s5+(p/r.close-1))}）`;
+  $('cverdict').textContent=t;
+  const eff=k=>(r.trig18||(r.trig1&&k===1))?'<b class="up">進處置</b>':'列注意（累積一次）';
+  const px=(x,side)=>x==null?'到不了':(side==='up'&&x<=r.limit_dn+1e-9)||(side==='dn'&&x>=r.limit_up-1e-9)?'任何收盤都成立':(side==='dn'?'≤ ':'≥ ')+pxc(x,x/r.close-1,side==='dn'?Infinity:r.limit_up);
+  const P=[['第一款（漲）',px(r.c1_up,'up'),'6 日漲跌加總超過門檻，且比大盤、同業多（本益比負或 ≥60 只比大盤）',eff(1)],
+   ['第一款（跌）',px(r.c1_dn,'dn'),'6 日跌幅加總超過門檻',eff(1)],
+   ['第二款',px(r.c2_up,'up'),'30／60／90 日漲幅超過 100／130／160%，且比大盤、同業多',eff(2)],
+   ['第三款（爆量）',px(r.c34_up,'up'),`6 日漲 25% 以上，且成交量 ≥ ${f(r.vol3,0)} 張（60 日均量 5 倍）`,eff(3)],
+   ['第四款（週轉率）',px(r.c34_up,'up'),`6 日漲 25% 以上，且成交量 ≥ ${f(r.vol4,0)} 張（週轉率門檻）`,eff(4)]];
+  if(r.c34_dn!=null)P.push(['第三、四款（跌）',px(r.c34_dn,'dn'),`跌幅 25% 以上加爆量（${f(r.vol3,0)}／${f(r.vol4,0)} 張）`,eff(3)]);
+  if(r.c6_risk)P.push(['第六款','沒有價位','本益比或股價淨值比偏高，加週轉率 5%、3000 張',eff(6)]);
+  P.push(['第五、七、八、十三款','沒有價位','單一分點買賣、券資比、存託憑證、當沖比例：收盤後才知道',eff(5)]);
+  $('cpaths').innerHTML=P.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td><td class="mute">${esc(x[2])}</td><td>${x[3]}</td></tr>`).join('')+(r.plan2?`<tr><td colspan="4"><b>兩天路線：</b>${esc(r.verdict)}</td></tr>`:'');
+  $('cfacts').innerHTML=[[`${md(D.asof)} 收盤`,f(r.close)],[`${N} 漲停`,f(r.limit_up)],['近 5 日加總',pc(r.s5)],['連續第一款',r.c1_streak+' 天'],['連續注意',r.c18_streak+' 天'],['近 10／30 日注意',r.in10+'／'+r.in30+' 次']].map(([a,b])=>`<div>${esc(a)}<b>${b}</b></div>`).join('');
+  $('chist').innerHTML=r.recent.length?r.recent.map(d=>`<span class="tag ${r.recent_c1.includes(d)?'hot':''}">${d}${r.recent_c1.includes(d)?' 第一款':' 注意'}</span>`).join(''):'<span class="mute">上次處置後沒有注意紀錄</span>';
+  const nd=D.next_days;$('ctime').innerHTML=`<div class="bar"><span>公告</span>${N} 盤後</div><div class="bar"><span>處置期間</span>${md(nd[1])} 起 ${r.days_if} 個營業日（約到 ${md(nd[r.days_if])}），約每 2 分鐘撮合</div><div class="bar"><span>犯次</span>${r.offense_if==='再犯'?'再次處置':'第一次處置'}</div>`;}
+ cs.addEventListener('change',()=>pick(cs.value));cp.addEventListener('input',calc);cv.addEventListener('input',calc);if(D.risk.length)pick(D.risk[0].id);
+ const R=D.replay||{},RC=(R.clauses_tpex||{}).c1,RD=(R.dispose||{}).TPEx;
+ $('cnote').innerHTML=`6 日累積漲跌幅＝最近 6 天每日漲跌 % 相加（除權息日用交易所的漲跌價差）。${RC&&RD?`新規則重播（上櫃 ${esc(RD.start)}～${esc(RD.end)}，每天用當天實際收盤）：第一款精準 ${pct(RC.precision)}、抓到 ${pct(RC.recall)}；處置 ${RD.actual} 次抓到 ${RD.hit} 次。`:''}以前寫的 92%、97.8% 是舊規則下的成績，已不適用。`;
+ // 處置中
+ $('jailT').innerHTML=D.jail.map(j=>{const n=[];if(j.maybe_extend&&j.n<7)n.push('若第十三款（當沖）也成立，會延長到 7 天');if(j.manual)n.push('人工管制撮合（不列入統計）');return`<tr><td><b>${esc(j.id)}</b> ${esc(j.name)}<br><span class="mute">${mkt(j.market)}</span></td><td><span class="tag ${j.offense==='再犯'?'hot':''}">${esc(j.offense)}</span></td><td>${md(j.start)}–${md(j.end)}${j.minutes?`<br><span class="mute">約每 ${f(j.minutes,0)} 分鐘</span>`:''}</td><td>${j.day>0?`第 ${j.day}/${j.n} 天`:`${md(j.start)} 開始`}</td><td class="n">${pc(j.ret)}</td><td><b>${md(j.exit)}</b></td><td class="mute">${esc(n.join('；'))}</td></tr>`}).join('');
+ // 統計
+ const S=D.sample;$('statL').textContent=`${S.since} 新制以來 ${S.events} 次處置（第一次 ${S.first}、再犯 ${S.second}；上櫃 ${S.markets.TPEx||0}、上市 ${S.markets.TWSE||0}）。5 天和 7 天的處置放在同一張表，處置中又被關的合併成一筆再犯。`;
+ const FG=[['off','犯次',[['all','全部'],['初犯','初犯'],['再犯','再犯']]],['mk','市場',[['all','全部'],['TWSE','上市'],['TPEx','上櫃']]],['pd','公告日',[['all','全部'],['pre','12/18 前'],['post','12/18 起']]]];
+ const sel={off:'all',mk:'all',pd:'all',ssf:'all'};
+ $('sf').innerHTML=FG.map(([g,t,o])=>`<div class="fg"><span>${t}</span>${o.map(([k,l])=>`<button data-g="${g}" data-k="${k}" aria-pressed="${sel[g]===k}">${l}</button>`).join('')}</div>`).join('');
+ const LB=['公告日','處置第 1 天','處置第 2 天','處置第 3 天','處置第 4 天','處置第 5 天','處置第 6 天','處置第 7 天','出關當天','出關第 2 天','出關第 3 天'];
+ const cellsOf=e=>[e.a,...Array.from({length:7},(_,i)=>i<e.d.length?e.d[i]:'x'),...Array.from({length:3},(_,i)=>e.x[i]??null)];
+ function drawStats(){const E=D.events.filter(e=>(sel.mk==='all'||e.market===sel.mk)&&(sel.pd==='all'||(sel.pd==='post')===e.post1218)&&(sel.ssf==='all'||(sel.ssf==='yes')===!!e.ssf));
+  const offs=sel.off==='all'?['初犯','再犯']:[sel.off];
+  const cnt=off=>{const L=E.filter(e=>e.offense===off).map(cellsOf);return LB.map((_,i)=>{let u=0,d=0,z=0;for(const c of L){const v=c[i];if(Array.isArray(v)){if(v[2]>0)u++;else if(v[2]<0)d++;else z++;}}return{u,d,z,n:u+d+z};});};
+  const T=Object.fromEntries(offs.map(o=>[o,cnt(o)]));
+  $('upT').innerHTML=`<thead><tr><th></th>${offs.map(o=>`<th>${o}</th><th class="mute">平盤</th>`).join('')}</tr></thead><tbody>`+LB.map((l,i)=>`<tr><td>${l}</td>${offs.map(o=>{const x=T[o][i];if(!x.n)return'<td class="g">沒有資料</td><td></td>';const p=x.u/x.n;return`<td class="${Math.abs(p-.5)<.1?'g':''}"><b class="${p>=.6?'up':p<=.4?'dn':''}">${Math.round(p*100)}%</b>（${x.u}/${x.n}）</td><td class="mute">${x.z||''}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+  const EV=E.filter(e=>sel.off==='all'||e.offense===sel.off);
+  const zc=i=>i>=1&&i<=7?'zP':i>=8?('zX'+(i===8?' zX1':'')):'';
+  const td=(v,i)=>{const z=zc(i);return v==='x'?'<td class="na"></td>':v==null?`<td class="${z}"></td>`:v==='—'?`<td class="mute ${z}">—</td>`:`<td class="${z} ${v[1]||(v[0]>0?'up':v[0]<0?'dn':'')}">${v[0]>0?'+':''}${v[0]}</td>`;};
+  $('evT').innerHTML=`<thead><tr><th>股票</th><th>犯次</th><th>被關原因</th><th>公告日</th><th>公告日漲跌</th>${[1,2,3,4,5,6,7].map(i=>`<th class="zP">處置${i}</th>`).join('')}<th class="zX zX1">出關</th><th class="zX">出關2</th><th class="zX">出關3</th><th>累計</th></tr></thead><tbody>`+EV.map(e=>`<tr><td><b>${esc(e.id)}</b> ${esc(e.name)} <span class="mute">${mkt(e.market)}</span>${e.ssf?' <span class="tag">股期</span>':''}</td><td>${esc(e.offense)}</td><td style="text-align:left">${e.why?`<b class="${e.why.dir==='漲'?'up':e.why.dir==='跌'?'dn':''}">${e.why.dir==='漲'?'▲漲':e.why.dir==='跌'?'▼跌':''}</b> ${esc(e.why.rule)}<br><span class="mute">${esc(e.why.clauses)}</span>`:''}</td><td>${md(e.announce)}</td>${cellsOf(e).map(td).join('')}<td class="${e.cum>0?'up':e.cum<0?'dn':''}"><b>${e.cum==null?'':(e.cum>0?'+':'')+e.cum}</b></td></tr>`).join('')+'</tbody>';}
+ const onF=e=>{const b=e.target.closest('button');if(!b)return;sel[b.dataset.g]=b.dataset.k;for(const x of document.querySelectorAll(`#sf [data-g="${b.dataset.g}"],#sf2 [data-g="${b.dataset.g}"]`))x.setAttribute('aria-pressed',x.dataset.k===sel[b.dataset.g]);drawStats();};
+ $('sf').insertAdjacentHTML('beforeend','<div class="fg"><button id="ssfBtn" aria-pressed="false">有股票期貨</button></div>');$('ssfBtn').addEventListener('click',e=>{e.stopPropagation();sel.ssf=sel.ssf==='yes'?'all':'yes';$('ssfBtn').setAttribute('aria-pressed',sel.ssf==='yes');drawStats();});
+ $('sf').addEventListener('click',onF);drawStats();
+ // 對帳
+ const RX=D.recon;
+ if(!RX){$('rc').innerHTML='<div class="card mute">對帳資料還沒產生。</div>';}
+ else{const T=RX.total||{},P=RX.predictions||[];
+  const ST={'命中':'up','規則錯：算會處置、官方沒關':'bad','規則錯：漏算處置':'bad','規則外：官方因盤後條款處置':'mute','漏列：不在風險名單':'bad','價格沒到（正常）':'mute'};
+  let h='';
+  if(!RX.days)h+=`<div class="warn">第一筆對帳在 ${md(D.next_day)} 收盤、官方晚上公告後產生（每晚自動更新時）。</div>`;
+  else h+=`<div class="kpi">${[[RX.days,'已對帳交易日'],[`${T.hit}/${T.actual}`,'處置抓到（命中／官方處置）'],[`${T.hit}/${T.hit+T.rule_fp}`,'喊處置的命中（命中／喊的）'],[T.not_listed+T.rule_fn,'漏掉（漏列＋漏算）'],[T.clause_rows?pct(T.clause_match/T.clause_rows):'—','第一～四款吻合'],[`${T.official_list_disposed}/${T.official_list}`,'官方候選名單隔天被關']].map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</div>`;
+  if(RX.rows&&RX.rows.length)h+=`<div class="card scroll"><h3 style="margin-top:0">每日紀錄</h3><table><thead><tr><th>預測日</th><th class="n">官方處置</th><th class="n">我們喊</th><th class="n">命中</th><th class="n">多喊</th><th class="n">漏算</th><th class="n">漏列</th><th class="n">盤後條款</th><th class="n">名單收到價</th><th class="n">款別吻合</th><th class="n">官方名單</th><th>引擎版本</th></tr></thead><tbody>${RX.rows.slice().reverse().map(r=>`<tr><td>${md(r.target)}</td><td class="n">${r.actual}</td><td class="n">${r.predicted}</td><td class="n">${r.hit}</td><td class="n">${r.rule_fp}</td><td class="n">${r.rule_fn}</td><td class="n">${r.not_listed}</td><td class="n">${r.off_rule}</td><td class="n">${r.listed_reached}/${r.listed}</td><td class="n">${r.clause_match}/${r.clause_rows}</td><td class="n">${r.official_list_disposed}/${r.official_list}</td><td class="mute">${esc(r.engine)}</td></tr>`).join('')}</tbody></table></div>`;
+  if(RX.latest&&RX.latest.length)h+=`<div class="card scroll" style="margin-top:14px"><h3 style="margin-top:0">最近一天逐檔（不含沒事的）</h3><table class="stack"><thead><tr><th>股票</th><th>結果</th><th class="n">收盤</th><th class="n">進處置價</th><th>規則算的款別</th><th>官方款別</th></tr></thead><tbody>${RX.latest.map(r=>`<tr><td><b>${esc(r.id)}</b> ${esc(r.name)}</td><td class="${ST[r.status]==='bad'?'bad':ST[r.status]||''}">${esc(r.status)}</td><td class="n">${f(r.close)}</td><td class="n">${f(r.dispose_price)}</td><td>${esc(r.pred_clauses||'')}</td><td>${esc(r.off_clauses||'')}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<div class="card scroll" style="margin-top:14px"><h3 style="margin-top:0">預測存證</h3><table><thead><tr><th>資料日 → 預測日</th><th>存證時間</th><th>SHA-256</th><th>時間戳記</th></tr></thead><tbody>${P.slice().reverse().map(p=>`<tr><td>${md(p.asof)} → ${md(p.target)}</td><td>${esc(p.created)}</td><td style="font-family:monospace;font-size:12px;word-break:break-all">${esc(p.sha256)}</td><td>${esc(p.ots)}</td></tr>`).join('')}</tbody></table>
+  <p class="note">判定：命中＝規則說會處置、官方也處置；多喊／漏算＝規則錯，當天要修；盤後條款＝第五款以後（分點、券資比、當沖）造成的處置，價格本來就預測不到；漏列＝處置股不在當晚風險名單；價格沒到＝預測「收到 X 就處置」但沒收到，不算錯。評分方式 SHA-256：<span style="font-family:monospace">${esc((RX.scoring_sha256||'').slice(0,16))}…</span>。第一份（12/18→12/21）是開盤後才補存檔，但內容和 12/21 凌晨 4:21 已上線的 App 版本雜湊相同。</p></div>`;
+  $('rc').innerHTML=h;}
+ // 規則測試
+ const A=D.audit||{},CT=R.clauses_tpex||{};
+ $('rep').innerHTML=`<div class="card"><h3 style="margin-top:0">最近一次重播：<span class="${R.passed?'ok':'bad'}">${R.passed?'通過':'沒通過'}</span> <span class="mute" style="font-size:14px">${esc(R.run||'')}</span></h3>
+ <div class="scroll"><table><thead><tr><th>注意款別</th><th>市場</th><th class="n">對</th><th class="n">多喊</th><th class="n">漏掉</th><th class="n">精準</th><th class="n">抓到</th></tr></thead><tbody>${[['TPEx',CT],['TWSE',R.clauses_twse||{}]].flatMap(([m,T])=>['c1','c2','c3','c4','c9','c10','c11'].filter(k=>T[k]).map(k=>{const x=T[k];return`<tr><td>${CN[k.slice(1)]}</td><td>${mkt(m)}</td><td class="n">${x.tp}</td><td class="n">${x.fp}</td><td class="n">${x.fn}</td><td class="n">${pct(x.precision)}</td><td class="n">${pct(x.recall)}</td></tr>`})).join('')}</tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>處置重播</th><th>期間</th><th class="n">實際</th><th class="n">預測</th><th class="n">抓到</th><th class="n">精準</th><th class="n">抓到率</th></tr></thead><tbody>${Object.entries(R.dispose||{}).map(([m,x])=>`<tr><td>${mkt(m)}</td><td>${md(x.start)}～${md(x.end)}</td><td class="n">${x.actual}</td><td class="n">${x.predicted}</td><td class="n">${x.hit}</td><td class="n">${pct(x.precision)}</td><td class="n">${pct(x.recall)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">通過標準：第一款抓到 ≥ ${pct((R.thresholds||{}).c1_recall||0)}、精準 ≥ ${pct((R.thresholds||{}).c1_precision||0)}；處置抓到 ≥ ${pct((R.thresholds||{}).dispose_recall||0)}、精準 ≥ ${pct((R.thresholds||{}).dispose_precision||0)}。${esc(R.note||'')}</p>
+ <p class="note">以前寫的 92%（第一款）、97.8%（只差 1 天喊到價）是 12/18 前舊規則下的成績。</p></div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">原始資料稽核</h3><p>交易日 ${esc((A.calendar||{}).first)}～${esc((A.calendar||{}).last)} 共 ${(A.calendar||{}).trading_days} 天；平日休市：${esc(((A.calendar||{}).weekday_no_trading||[]).join('、'))}。</p><p>${esc(A.rule_effective||'')}</p><p class="mute">${esc(A.twse_quotes||'')}</p>
+ <p class="note">各資料最新日期：${Object.entries(D.src_dates||{}).map(([k,v])=>`${esc(SN[k]||k)} ${esc(v)}`).join('、')}；頁面產生於 ${esc(D.built)}。</p></div>`;
+ // 規則表目錄
+ const RCAT=D.rules_catalog;
+ if(RCAT){const PR={price:'能（價位）','price+volume':'能（價位＋張數）',previous_day:'前一天就知道（還沒接資料）',partial:'部分（只標風險）',record_only:'只記錄、不能預測'};
+  const ver=(RCAT.c1||[]).map(v=>`<tr><td>第一款</td><td>${mkt(v.market)}</td><td>${esc(v.from)}～${v.to>'9000'?'現在':esc(v.to)}</td><td>6 日 &gt; ${pct(v.cum)}、差幅 ${pct(v.diff)}${v.alt_cum?`；或 ${pct(v.alt_cum)}＋價差 ${v.alt_spread} 元`:''}</td></tr>`).join('')+(RCAT.versions||[]).filter(v=>Object.keys(v.params).length).map(v=>`<tr><td>第二～四款</td><td>${mkt(v.market)}</td><td>${esc(v.from)}～${v.to>'9000'?'現在':esc(v.to)}</td><td>第二款 ${v.params.c2.map(x=>`${x[0]}日 ${Math.round(x[1]*100)}%／差 ${Math.round(x[2]*100)}%`).join('、')}；三四款 6 日 ${pct(v.params.c34_cum)}；第三款週轉 ${pct(v.params.c3_min_turnover)}、${v.params.c3_min_lots} 張起；第四款週轉 ${pct(v.params.c4_turnover)}（比大盤多 ${pct(v.params.c4_vs_mkt)}）；本益比 ≥${v.params.c1_pe_market_only} 只比大盤</td></tr>`).join('')+(RCAT.dispose||[]).map(v=>`<tr><td>處置</td><td>上市＋上櫃</td><td>${esc(v.from)}～${v.to>'9000'?'現在':esc(v.to)}</td><td>${esc(v.note)}：第一次 ${v.days_first} 天約 ${v.minutes_first} 分鐘撮合、再次 ${v.days_second} 天約 ${v.minutes_second} 分鐘${v.days_if_c13?`；第十三款同時成立 ${v.days_if_c13} 天`:''}</td></tr>`).join('');
+  $('rep').insertAdjacentHTML('beforeend',`<div class="card scroll" style="margin-top:14px"><h3 style="margin-top:0">規則表：每一款與生效日</h3><table class="stack"><thead><tr><th>款</th><th>內容</th><th>能不能預測</th><th>缺什麼</th></tr></thead><tbody>${RCAT.clauses.map(c=>`<tr><td>第 ${c.no} 款</td><td>${esc(c.name)}</td><td>${esc(PR[c.predict]||c.predict)}</td><td class="mute">${esc(c.need||c.gap||'')}</td></tr>`).join('')}</tbody></table><h3>版本（依生效日）</h3><table class="stack"><thead><tr><th>項目</th><th>市場</th><th>生效期間</th><th>門檻</th></tr></thead><tbody>${ver}</tbody></table><p class="note">出處：證交所 FL007226（115/12/17 版）、櫃買中心 115/12 修正對照表（金管會 115/12/17 核備）。上市 12/18 只改第一款。${RCAT.note_twse?'<br>'+esc(RCAT.note_twse):''}第九～十一款只是注意，處置只算第一～八款。</p></div>`);}
+ // 分點
+ $('brk').innerHTML=D.brokers&&D.brokers.status==='ready'?brkHtml(D.brokers):'<span class="mute">分點資料回補中</span>';
+ function prog(r){const t=[];if(r.c1_streak)t.push(`連 ${r.c1_streak} 日第一款`);if(r.c18_streak>1)t.push(`連 ${r.c18_streak} 日注意`);if(r.in10)t.push(`10 日 ${r.in10} 次`);if(r.in30>=8)t.push(`30 日 ${r.in30} 次`);return t.length?t.map(x=>`<span class="tag ${x.includes('第一款')?'hot':''}">${x}</span>`).join(''):'<span class="mute">漲幅接近門檻</span>';}
+}
+function brkHtml(B){const F=B.findings||[];const L=B.brokers||[];return `<div class="note"><b>結論：</b>${esc(B.conclusion)}</div>
+<h3>新制處置：公布日後隔天的表現（放空角度，跌＝正）</h3><div class="scroll"><table><thead><tr><th>情境</th><th>樣本</th><th>平均</th><th>勝率</th><th>備註</th></tr></thead><tbody>${F.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><b>${esc(r[2])}</b></td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('')}</tbody></table></div>
+<h3>隔天最常賣掉的分點（${esc(B.period[0])}～${esc(B.period[1])}，全部分點平均 ${B.base_exit_rate}%）</h3><div class="scroll"><table><thead><tr><th>#</th><th>分點</th><th>買超次數</th><th>隔天賣出率</th><th>平均持有天數</th></tr></thead><tbody>${L.map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b>${r[7]?' <span class="tag hot">隔日衝</span>':''}</td><td>${r[3]}</td><td>${r[4]}%</td><td>${r[6]}</td></tr>`).join('')}</tbody></table></div>
+<p class="mute">${esc(B.caveats)}</p>`;}
+function pxc(p,ret,lim){if(p==null)return'—';const over=p>lim+1e-9;return`<span class="${over?'mute':'up'}">${f(p)}</span>${ret!=null?`<br><span class="mute">${ret>0?'+':''}${(ret*100).toFixed(1)}%${over?' 超過漲停':''}</span>`:''}`;}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

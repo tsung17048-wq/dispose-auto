@@ -1,0 +1,308 @@
+{
+ "_note": "注意交易資訊異常標準（第一～四款可算價；第五～七款需盤後資料，只提醒）。每列有生效期間 [from, to)；查詢時依日期取當時版本。出處：證交所 twse-regulation FL007226（115/12/17 版）、櫃買中心 115/12 修正；新規生效日 2026-12-18 以官方注意公告實證（12/17 上櫃仍有 31.2% 列第一款，12/18 起第一款最低 38%）。 12/21 起：第二～四款與處置條件也依生效日分版本（versions），第五～十三款列在 clauses 目錄，標明能否預測。上櫃新舊條文出處：櫃買中心 115/12 修正對照表 https://www.tpex.org.tw/storage/eb_data/11512/115120665511-1.pdf（金管會 115/12/17 核備）。",
+ "rules": [
+  {
+   "market": "TWSE",
+   "from": "2000-01-01",
+   "to": "2026-12-18",
+   "c1": {
+    "cum": 0.32,
+    "diff": 0.2,
+    "alt_cum": 0.25,
+    "alt_spread": 50
+   }
+  },
+  {
+   "market": "TPEx",
+   "from": "2000-01-01",
+   "to": "2026-12-18",
+   "c1": {
+    "cum": 0.3,
+    "diff": 0.2,
+    "alt_cum": 0.23,
+    "alt_spread": 40
+   }
+  },
+  {
+   "market": "TWSE",
+   "from": "2026-12-18",
+   "to": "9999-12-31",
+   "c1": {
+    "cum": 0.35,
+    "diff": 0.3,
+    "alt_cum": null,
+    "alt_spread": null
+   }
+  },
+  {
+   "market": "TPEx",
+   "from": "2026-12-18",
+   "to": "9999-12-31",
+   "c1": {
+    "cum": 0.35,
+    "diff": 0.3,
+    "alt_cum": null,
+    "alt_spread": null
+   }
+  }
+ ],
+ "common": {
+  "c1_pe_market_only": 60,
+  "min_industry_peers": 5,
+  "min_price": 5,
+  "c2": [
+   [
+    30,
+    1.0,
+    0.85
+   ],
+   [
+    60,
+    1.3,
+    1.1
+   ],
+   [
+    90,
+    1.6,
+    1.35
+   ]
+  ],
+  "c2_pe_market_only": 65,
+  "c2_exempt_c1_days": 30,
+  "c2_exempt_cum": 0.25,
+  "c2_exempt_diff": 0.2,
+  "c34_cum": 0.25,
+  "c34_diff": 0.2,
+  "c3_mult": 5.0,
+  "c3_mult_vs_mkt": 4.0,
+  "c3_min_turnover": 0.001,
+  "c3_min_lots": 500,
+  "c4_turnover": 0.1,
+  "c4_vs_mkt": 0.05,
+  "c6_pe": 60,
+  "c6_pb": 6,
+  "c6_turnover": 0.05,
+  "c6_lots": 3000,
+  "c2_disp_exempt": true,
+  "c2_disp_exempt_cum": 0.1,
+  "c2_disp_exempt_diff": 0.05,
+  "c9_mult": 5.0,
+  "c9_vs_mkt": 4.0,
+  "c9_min_turnover": 0.001,
+  "c9_min_lots": 500,
+  "c9_min_value": 30000000.0,
+  "c10_turn6": 0.5,
+  "c10_turn6_vs_mkt": 0.4,
+  "c10_turn": 0.1,
+  "c10_turn_vs_mkt": 0.05,
+  "c10_min_value": 500000000.0,
+  "_extra_note": "第九～十一款（櫃買 115/12 條文；上市假設相同，用重播驗證）。第十一款：1000~2000 元價差 300 元，之後每 1000 元加 150 元"
+ },
+ "dispose": {
+  "c1_run": 3,
+  "any_run": 5,
+  "in10": 6,
+  "in30": 12,
+  "_note": "連 3 日第一款／連 5 日第一～八款／10 日內 6 次／30 日內 12 次；公告處置後重新計數；第十三款同時成立時處置 7 天"
+ },
+ "market_overrides": {
+  "TPEx": {
+   "turnover_denominator_adj": 0.985,
+   "_note": "上櫃官方週轉率比「成交量÷發行股數」高約 1.5%，推測分母扣除庫藏股等，校準係數 0.985（重播校準）"
+  }
+ },
+ "versions": [
+  {
+   "market": "TPEx",
+   "from": "2000-01-01",
+   "to": "2026-12-18",
+   "source": "櫃買 115/12 對照表「現行條文」欄",
+   "params": {
+    "c1_pe_market_only": 65,
+    "c2": [
+     [
+      30,
+      1.0,
+      0.8
+     ],
+     [
+      60,
+      1.4,
+      0.8
+     ],
+     [
+      90,
+      1.6,
+      0.8
+     ]
+    ],
+    "c2_pe_market_only": 65,
+    "c2_exempt_cum": 0.27,
+    "c2_exempt_diff": 0.15,
+    "c34_cum": 0.27,
+    "c34_diff": 0.2,
+    "c3_min_turnover": 0.01,
+    "c3_min_lots": 300,
+    "c4_turnover": 0.05,
+    "c4_vs_mkt": 0.03,
+    "c2_disp_exempt": false,
+    "c9_min_turnover": 0.01,
+    "c9_min_lots": 300,
+    "c9_min_value": 20000000.0,
+    "c10_turn6": 0.8,
+    "c10_turn6_vs_mkt": 0.5,
+    "c10_turn": 0.05,
+    "c10_turn_vs_mkt": 0.03,
+    "c10_min_value": 200000000.0
+   }
+  },
+  {
+   "market": "TPEx",
+   "from": "2026-12-18",
+   "to": "9999-12-31",
+   "source": "櫃買 115/12 對照表「修正條文」欄",
+   "params": {
+    "c1_pe_market_only": 60,
+    "c2": [
+     [
+      30,
+      1.0,
+      0.85
+     ],
+     [
+      60,
+      1.3,
+      1.1
+     ],
+     [
+      90,
+      1.6,
+      1.35
+     ]
+    ],
+    "c2_pe_market_only": 60,
+    "c2_exempt_cum": 0.25,
+    "c2_exempt_diff": 0.2,
+    "c34_cum": 0.25,
+    "c34_diff": 0.2,
+    "c3_min_turnover": 0.001,
+    "c3_min_lots": 500,
+    "c4_turnover": 0.1,
+    "c4_vs_mkt": 0.05
+   }
+  },
+  {
+   "market": "TWSE",
+   "from": "2000-01-01",
+   "to": "9999-12-31",
+   "source": "證交所 FL007226（115/12/17 版）；12/18 只改第一款，其餘沿用",
+   "params": {}
+  }
+ ],
+ "dispose_versions": [
+  {
+   "from": "2000-01-01",
+   "to": "2026-08-10",
+   "days_first": 10,
+   "days_second": 10,
+   "minutes_first": 5,
+   "minutes_second": 20,
+   "note": "舊制"
+  },
+  {
+   "from": "2026-08-10",
+   "to": "9999-12-31",
+   "days_first": 5,
+   "days_second": 5,
+   "days_if_c13": 7,
+   "minutes_first": 2,
+   "minutes_second": 2,
+   "note": "新制（8/10 起，上市上櫃同步）"
+  }
+ ],
+ "clauses": [
+  {
+   "no": 1,
+   "name": "6 日累積漲跌幅異常",
+   "predict": "price",
+   "in_engine": true
+  },
+  {
+   "no": 2,
+   "name": "30／60／90 日起迄漲跌幅異常",
+   "predict": "price",
+   "in_engine": true,
+   "gap": "60 日內最近一次處置只因第二款時的除外（6 日漲跌 ≤10% 或差 <5%）已實作；條文沒有「5 元以下門檻提高」，之前寫錯已刪"
+  },
+  {
+   "no": 3,
+   "name": "25%＋成交量放大 5 倍",
+   "predict": "price+volume",
+   "in_engine": true
+  },
+  {
+   "no": 4,
+   "name": "25%＋週轉率 10%",
+   "predict": "price+volume",
+   "in_engine": true
+  },
+  {
+   "no": 5,
+   "name": "25%＋單一證券商買賣占比 25%（分支機構每家加 1%，上限 35%）且逾 500 張",
+   "predict": "record_only",
+   "need": "分點成交（收盤後才公布）；門檻 25%＋單一券商 25%（分支每家加 1%，上限 35%）且 500 張以上"
+  },
+  {
+   "no": 6,
+   "name": "本益比、股價淨值比異常＋週轉率 5%、3000 張＋淨值比 4 倍產業或單一券商／投資人占 10% 且 1 億",
+   "predict": "partial",
+   "need": "每日本益比／淨值比（官方有）；單一券商／投資人金額占比沒有公開資料"
+  },
+  {
+   "no": 7,
+   "name": "25%＋前一日券資比 20%、融資使用率 25%、融券使用率 15%、券資比放大 4 倍",
+   "predict": "previous_day",
+   "need": "前一天融資券（上櫃已抓、上市還沒接）"
+  },
+  {
+   "no": 8,
+   "name": "存託憑證溢折價 30%／80%",
+   "predict": "record_only",
+   "need": "只適用存託憑證（DR）"
+  },
+  {
+   "no": 9,
+   "name": "6 日均量與當日量都放大 5 倍",
+   "predict": "price+volume",
+   "in_engine": true,
+   "gap": "重播精準約 72~75%、抓到 80~97%；重複注意的除外要當沖比例，只做到「當日量沒超過前 5 日各日量」。不影響處置計數（處置只算一～八款）"
+  },
+  {
+   "no": 10,
+   "name": "6 日累積週轉率 50%＋當日週轉率 10%，成交額 5 億以上",
+   "predict": "price+volume",
+   "in_engine": true,
+   "gap": "重播精準約 68~70%、抓到 97~100%；上櫃 12/18 前是 80%/5%/2 億，之後 50%/10%/5 億；上市已是新門檻。不影響處置計數"
+  },
+  {
+   "no": 11,
+   "name": "起迄價差異常（千元以上股價，6 日價差 300 元起）",
+   "predict": "price",
+   "in_engine": true,
+   "gap": "重播精準 95~98%、抓到 100%。不影響處置計數"
+  },
+  {
+   "no": 12,
+   "name": "借券賣出占比 12%＋放大 5 倍（看前一日）",
+   "predict": "previous_day",
+   "need": "前一天借券賣出（官方有，還沒接）"
+  },
+  {
+   "no": 13,
+   "name": "當沖占比：6 日與前一日都超過 60%，週轉率 5%、成交額 5 億、當沖 5000 張（看前一日）",
+   "predict": "previous_day",
+   "need": "前一天當沖成交量（官方有，還沒接）；同時成立處置延長到 7 天"
+  }
+ ],
+ "_note_twse": "上市第二～四、九～十一款：證交所法規網站無法自動讀取，用重播驗證——上市 9/1~12/18 用這套門檻（12/18 前就用）精準 95~98%；改用櫃買舊門檻反而變差 → 上市 12/18 只改第一款"
+}

@@ -1,0 +1,2 @@
+target,asof,file,sha256,engine,reconciled,actual,predicted,hit,rule_fp,rule_fn,off_rule,not_listed,listed,listed_reached,listed_disposed,clause_rows,clause_match,official_list,official_list_disposed
+2026-12-21,2026-12-18,2026-12-18_for_2026-12-21.json,dd61d2995960ab4001e43d09652fdb1199145996b793adb77ca5b72ed5083e87,32f9e667c795,2026-12-21 12:46:35 UTC,1,1,1,0,0,0,0,3,1,1,89,85,2,1

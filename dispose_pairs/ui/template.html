@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>處置配對儀表板</title>
+<meta name="claude:search" content="台股處置股配對統計儀表板：輸入一檔股票，列出相關性最高、有股票期貨的對手股，顯示兩者現在是發散還是收斂，並列出過去每次處置的分段統計（相關性、累積價差、跟漲比、收斂比例）。另有全市場新制處置事件彙總、股票期貨資料表和統計邏輯說明。深綠底色的數據儀表板。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1714);--ink:light-dark(#14201d,#e8efe9);--mut:light-dark(#5b6b66,#9fb0aa);--hd:#00463c;--lime:#e6f5c8;--cor:#ff6f59;--line:light-dark(#dfe6e3,#24332e);--pan:light-dark(#f4f8f6,#14211d);--up:light-dark(#c62828,#ff7b6b);--dn:light-dark(#1b7a3d,#6fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+header{background:var(--hd);color:#fff;padding:18px 16px 0}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font:700 clamp(26px,4vw,40px)/1.05 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 6px}
+h2{font:700 24px/1.2 "Inter Tight","Noto Sans TC",sans-serif;margin:28px 0 10px}
+h3{font-size:17px;margin:20px 0 8px}
+.sub{color:var(--lime);font-size:14px;margin:0 0 12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#cfe3dc;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600}
+nav a.on{background:var(--bg);color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+label.ck{flex-direction:row;align-items:center;font-size:15px;color:var(--ink);min-height:44px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{min-height:auto;width:20px;height:20px}
+button{background:var(--hd);color:#fff;border:0;font-weight:600;cursor:pointer;padding:6px 18px}
+.hero button{background:var(--lime);color:#00463c}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.hero{background:var(--hd);color:#fff;padding:20px 16px 24px}
+.hero .w{padding:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(44px,8vw,76px)/1 "Inter Tight","Noto Sans TC",sans-serif}
+.big.div{color:var(--cor)}.big.conv{color:var(--lime)}.big.norm{color:#fff}.big.stall{color:#ffd28a}
+.kv{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;font-size:14px;color:#cfe3dc}.kv b{display:block;font:700 24px "Inter Tight",sans-serif;color:#fff}
+.meter{position:relative;height:40px;background:rgba(255,255,255,.1);border-radius:8px;margin-top:8px}
+.meter i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.35)}
+.meter s{position:absolute;top:6px;bottom:6px;width:14px;margin-left:-7px;border-radius:4px;background:var(--cor)}
+.meter span{position:absolute;bottom:-18px;font-size:12px;transform:translateX(-50%);color:#cfe3dc}
+.rule{font-size:13px;color:#cfe3dc;margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--bg)}
+td.l,th.l{text-align:left}
+tr.sel td{background:var(--pan)}
+tbody tr{cursor:default}
+.pk tbody tr{cursor:pointer}
+.n{color:var(--mut);font-size:11px;margin-left:3px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;background:var(--pan);border:1px solid var(--line)}
+.tag.div{background:var(--cor);color:#fff;border:0}.tag.conv{background:#00463c;color:#fff;border:0}
+.note{font-size:13px;color:var(--mut)}
+.box{background:var(--pan);border-radius:10px;padding:12px 14px;margin:10px 0}
+.figs{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--ink);margin-top:14px}
+.figs div{flex:1 1 150px;padding:10px 12px 10px 0}.figs b{display:block;font:700 28px "Inter Tight",sans-serif}
+.figs small{color:var(--mut);font-size:13px}
+.logic dt{font-weight:700;margin-top:14px}.logic dd{margin:4px 0 0 0}
+.hide{display:none}
+footer{margin:40px 0 30px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>處置配對儀表板</h1>
+<p class="sub" id="asof">載入資料中…</p>
+<nav id="nav"><a href="#pair">配對查詢</a><a href="#market">全市場事件統計</a><a href="#table">股票期貨資料表</a><a href="#logic">統計邏輯</a></nav>
+</div></header>
+
+<section id="v-pair">
+<div class="hero"><div class="w">
+<div>
+<div class="ctl" style="margin-top:0">
+<label style="color:#cfe3dc">股票代號或名稱<input id="q" list="dl" placeholder="例如 6285" style="width:200px"></label>
+<label style="color:#cfe3dc">期貨日均量 ≥（標準口）<input id="mv" type="number" value="100" min="0" step="50" style="width:110px"></label>
+<label class="ck" style="color:#fff"><input id="si" type="checkbox"> 只看同產業</label>
+<button id="go">查詢</button>
+</div>
+<div id="hname" style="font-size:18px;color:#cfe3dc">—</div>
+<div class="big norm" id="hlab">—</div>
+<div class="kv" id="hkv"></div>
+</div>
+<div>
+<div style="font-size:14px;color:#cfe3dc">近 6 日累積價差在平常期分布的位置（標準差倍數）</div>
+<div class="meter" id="meter"></div>
+<p class="rule">判斷：偏離不到 1 倍標準差＝正常；超過 1 倍時，近 3 天價差往同方向擴大 1% 以上＝發散，往回縮 1% 以上＝收斂，其餘＝偏離・停滯。2 倍以上標「強」。只是統計描述，不是進出場訊號。</p>
+</div>
+</div></div>
+<div class="w">
+<div id="stinfo" class="box note"></div>
+<h2>相關性最高的股期對手</h2>
+<p class="note">相關＝今天往前的平常期（第 −242 到 −3 個交易日，共 240 日）每日漲跌幅相關係數，以百分比顯示。點一列切換下方的歷史事件。</p>
+<div class="scroll"><table class="pk" id="tp"></table></div>
+<h2 id="evh">過去新制處置事件</h2>
+<p class="note" id="evn"></p>
+<div class="scroll"><table id="te"></table></div>
+<h3>同類事件彙總（全市場，每次處置配最相關的股期對手）</h3>
+<div id="grp"></div>
+</div>
+</section>
+
+<section id="v-market" class="hide"><div class="w">
+<h2 id="mh">新制處置事件分段統計</h2>
+<div class="ctl">
+<label>市場<select id="mm"><option>全部</option><option>上市</option><option>上櫃</option></select></label>
+<label>犯次<select id="mo"><option>全部</option><option>初犯</option><option>再犯</option></select></label>
+<label>對手平常期相關 ≥<select id="mr"><option value="0">不限</option><option value="0.5" selected>50%</option><option value="0.7">70%</option></select></label>
+</div>
+<div class="figs" id="mf"></div>
+<div class="scroll"><table id="ms"></table></div>
+<h3>每筆事件</h3>
+<p class="note">價差單位為 %，公告日收盤＝0，正數代表處置股比對手多漲。「前3天起點」是平常期最後一天的價差，負數代表進處置前 3 天處置股多漲了這麼多。</p>
+<div class="scroll"><table id="ml"></table></div>
+</div></section>
+
+<section id="v-table" class="hide"><div class="w">
+<h2>股票與股票期貨資料表</h2>
+<div class="ctl">
+<label>搜尋<input id="tq" placeholder="代號、名稱、產業"></label>
+<label class="ck"><input id="ta" type="checkbox"> 顯示沒有股期的股票</label>
+<label class="ck"><input id="tf" type="checkbox"> 只看注意/處置/停券中</label>
+</div>
+<p class="note" id="tn"></p>
+<div class="scroll"><table id="tt"></table></div>
+<div class="ctl"><button id="tmore">再顯示 100 筆</button></div>
+</div></section>
+
+<section id="v-logic" class="hide"><div class="w logic">
+<h2>統計邏輯</h2>
+<div id="lg"></div>
+</div></section>
+
+<div class="w"><footer id="ft"></footer></div>
+<datalist id="dl"></datalist>
+
+<script>/*CORE*/</script>
+<script>
+{
+const IND={'01':'水泥','02':'食品','03':'塑膠','04':'紡織','05':'電機機械','06':'電器電纜','08':'玻璃陶瓷','09':'造紙','10':'鋼鐵','11':'橡膠','12':'汽車','14':'建材營造','15':'航運','16':'觀光餐旅','17':'金融保險','18':'貿易百貨','19':'綜合','20':'其他','21':'化學','22':'生技醫療','23':'油電燃氣','24':'半導體','25':'電腦週邊','26':'光電','27':'通信網路','28':'電子零組件','29':'電子通路','30':'資訊服務','31':'其他電子','32':'文化創意','33':'農業科技','34':'電子商務','35':'綠能環保','36':'數位雲端','37':'運動休閒','38':'居家生活','80':'管理股票','91':'存託憑證'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=r=>r==null?'—':Math.round(r*100)+'%';
+const sg=v=>v==null?'—':`<span class="${v>0.5?'up':v<-0.5?'dn':''}">${v>0?'+':''}${Math.round(v)}</span>`;
+const f2=v=>v==null?'—':v.toFixed(2);
+const nn=n=>`<span class="n">n${n}</span>`;
+let D,cur=null,peer=null,FULL=null;
+function full(){if(FULL)return FULL;FULL=[];for(const ev of D.events){const iT=D.idx[ev.ann];if(iT==null||iT<PC.NORMAL+PC.PRE||!D.R[ev.code])continue;const p=PC.peers(D,ev.code,iT,{top:1})[0];if(!p)continue;const o=PC.eventStats(D,ev,p.code);if(o){o.pr0=p.r;FULL.push(o)}}return FULL}
+function grp(m,o,minR){const L=full().filter(x=>(m==='全部'||x.mkt===m)&&(o==='全部'||x.off===o)&&x.pr0>=minR);return{g:PC.pool(D,L),L}}
+const nm=c=>D.stocks[c]?D.stocks[c].n:c;
+const ind=c=>D.stocks[c]?IND[D.stocks[c].ind]||D.stocks[c].ind:'';
+const cls=l=>l==='發散'?'div':l==='收斂'?'conv':l==='正常'?'norm':'stall';
+const lastI=()=>D.dates.length-1;
+
+function find(q){q=(q||'').trim();if(!q)return null;if(D.R[q])return q;const m=q.match(/^\d{4}/);if(m&&D.R[m[0]])return m[0];for(const c in D.stocks)if(D.stocks[c].n===q)return c;for(const c in D.stocks)if(D.stocks[c].n.includes(q))return c;return null}
+
+function run(){
+  const c=find($('q').value);
+  if(!c){$('hname').textContent='找不到這檔股票（只收上市櫃普通股，且需有 20 天以上行情）';return}
+  cur=c;try{localStorage.setItem('pd_q',c)}catch(e){}
+  const opt={minVol:+$('mv').value||0,sameInd:$('si').checked,top:8};
+  const ps=PC.peers(D,c,lastI(),opt);
+  ps.forEach(p=>p.st=PC.state(D,c,p.code));
+  peer=ps[0]?ps[0].code:null;
+  drawHero(c,ps);drawPeers(c,ps);drawInfo(c);drawEvents();drawGroup(c);
+}
+function drawHero(c,ps){
+  $('hname').textContent=`${c} ${nm(c)}（${D.stocks[c].m}・${ind(c)}）${peer?' vs '+peer+' '+nm(peer):''}`;
+  const p=ps.find(x=>x.code===peer);
+  if(!p){$('hlab').textContent='沒有符合條件的對手';$('hlab').className='big norm';$('hkv').innerHTML='';$('meter').innerHTML='';return}
+  const s=p.st;
+  $('hlab').textContent=s.label+(s.strong&&s.label!=='正常'?'（強）':'');$('hlab').className='big '+cls(s.label);
+  $('hkv').innerHTML=`<div><b>${(s.z>0?'+':'')+s.z.toFixed(1)}σ</b>偏離</div><div><b>${s.cur>0?'+':''}${Math.round(s.cur)}%</b>近 6 日價差</div><div><b>${s.d3>0?'+':''}${Math.round(s.d3)}%</b>近 3 日變化</div><div><b>${pct(p.r)}</b>平常期相關</div>`;
+  const x=v=>Math.max(2,Math.min(98,50+v/4*48));
+  $('meter').innerHTML=[-3,-2,-1,0,1,2,3].map(v=>`<i style="left:${x(v)}%"></i><span style="left:${x(v)}%">${v}</span>`).join('')+`<s style="left:${x(s.z)}%"></s>`;
+}
+function ssfTxt(c){const s=D.ssf[c];if(!s)return'—';return[s.std&&`${s.std.k} ${s.std.sh}股`,s.small&&`小${s.small.k} ${s.small.sh}股`].filter(Boolean).join('、')}
+function drawPeers(c,ps){
+  $('tp').innerHTML=`<thead><tr><th class="l">對手</th><th class="l">產業</th><th>相關</th><th>跟漲比</th><th class="l">現在</th><th>偏離</th><th>近6日價差</th><th class="l">股期</th><th>期貨日均量</th><th>未平倉</th></tr></thead><tbody>`+
+  ps.map(p=>{const s=D.ssf[p.code],v=PC.volEq(s),oi=(s.std?s.std.oi:0)+(s.small?s.small.oi/20:0);return`<tr data-c="${esc(p.code)}" class="${p.code===peer?'sel':''}"><td class="l">${esc(p.code)} ${esc(nm(p.code))}</td><td class="l">${esc(ind(p.code))}${ind(p.code)===ind(c)?' ●':''}</td><td>${pct(p.r)}${nn(p.n)}</td><td>${f2(p.b)}</td><td class="l"><span class="tag ${cls(p.st.label)}">${p.st.label}</span></td><td>${p.st.z.toFixed(1)}σ</td><td>${sg(p.st.cur)}</td><td class="l">${esc(ssfTxt(p.code))}</td><td>${Math.round(v)}</td><td>${Math.round(oi)}</td></tr>`}).join('')+'</tbody>';
+  $('tp').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{peer=tr.dataset.c;drawHero(c,ps);drawPeers(c,ps);drawEvents()});
+}
+function drawInfo(c){
+  const a=[];
+  if(D.disp[c])a.push(`處置中/將處置：${esc(D.disp[c])}`);
+  if(D.att[c])a.push(`近兩週注意日：${esc(D.att[c].join('、'))}`);
+  if(D.stop[c])a.push(`停券：${esc(D.stop[c])}`);
+  if(D.evday[c])a.push(`除權息：${esc(D.evday[c].join('、'))}`);
+  if(D.ssf[c])a.push(`本身股期：${esc(ssfTxt(c))}`);
+  const n=D.events.filter(e=>e.code===c).length;
+  a.push(`新制處置 ${n} 次`);
+  $('stinfo').innerHTML=`${esc(c)} ${esc(nm(c))} 收盤 ${D.close[c]??'—'}｜`+a.join('｜');
+}
+function evTable(rows,withPeer){
+  const nd=Math.max(5,...rows.map(o=>o.days.length));
+  const dh=[...Array(nd)].map((_,k)=>`<th>處置${k+1}</th>`).join('');
+  return`<thead><tr><th class="l">公告日</th>${withPeer?'<th class="l">處置股</th><th class="l">對手</th>':''}<th class="l">犯次</th><th>平常期相關</th><th>前3天相關</th><th>前3天起點</th>${dh}<th>處置期相關</th><th>跟漲比</th><th>出關+3</th><th class="l">收斂</th></tr></thead><tbody>`+
+  rows.map(o=>{const days=o.days.map(d=>d.s);return`<tr><td class="l">${esc(o.ann)}</td>${withPeer?`<td class="l">${esc(o.code)} ${esc(nm(o.code))}</td><td class="l">${esc(o.peer)} ${esc(nm(o.peer))}</td>`:''}<td class="l">${esc(o.off)}</td><td>${pct(o.normal.r)}</td><td>${pct(o.pre.n>=3?o.pre.r:null)}</td><td>${sg(o.preS)}</td>${[...Array(nd)].map((_,k)=>`<td>${days[k]==null?'':sg(days[k])}</td>`).join('')}<td>${o.disp.n>=3?pct(o.disp.r):'—'}${nn(o.disp.n)}</td><td>${o.disp.n>=3?f2(o.disp.b):'—'}</td><td>${o.done?sg(o.postS):'未到'}</td><td class="l">${o.done?(o.conv?'<span class="tag conv">收斂</span>':'<span class="tag">未收斂</span>'):''}</td></tr>`}).join('')+'</tbody>';
+}
+function drawEvents(){
+  const evs=D.events.filter(e=>e.code===cur);
+  $('evh').textContent=`過去新制處置事件：${cur} ${nm(cur)} vs ${peer||'—'} ${peer?nm(peer):''}`;
+  if(!peer||!evs.length){$('te').innerHTML='';$('evn').textContent=evs.length?'沒有對手':'8/10 新制以來這檔沒有處置紀錄，可看下方同類事件彙總。';return}
+  const rows=evs.map(e=>PC.eventStats(D,e,peer)).filter(Boolean);
+  const done=rows.filter(o=>o.done),k=done.filter(o=>o.conv).length;
+  $('evn').innerHTML=`共 ${rows.length} 次，出關後 3 天已走完 ${done.length} 次，其中收斂 ${k} 次。價差單位 %，公告日收盤＝0，正數＝${esc(nm(cur))}比對手多漲。`;
+  $('te').innerHTML=evTable(rows,false);
+}
+function groupTable(g){
+  const seg=(t,s,sp,ns)=>`<tr><td class="l">${t}</td><td>${pct(s.r)}${nn(s.n)}</td><td>${f2(s.b)}</td><td>${sp==null?'—':sg(sp)}${ns!=null?nn(ns):''}</td></tr>`;
+  return`<table><thead><tr><th class="l">時段</th><th>相關</th><th>跟漲比</th><th>平均累積價差</th></tr></thead><tbody>`+
+  seg('平常期（公告前 −242~−3 日）',g.seg.normal,g.preS.v,g.preS.n)+seg('進處置前 3 天（公告日歸零）',g.seg.pre,0,null)+
+  g.days.map((d,k)=>seg(`處置第 ${k+1} 天`,{r:d.r,b:d.b,n:d.n},d.s,d.ns)).join('')+
+  seg('出關後 3 天',g.seg.post,g.postS.v,g.postS.n)+`</tbody></table>`;
+}
+function figs(g){return`<div><b>${g.n}</b><small>事件數</small></div><div><b>${g.conv}／${g.nconv}</b><small>出關後 3 天收斂次數</small></div><div><b>${pct(g.seg.normal.r)}</b><small>平常期相關</small></div><div><b>${pct(g.seg.disp.r)}</b><small>處置期間相關</small></div><div><b>${f2(g.seg.disp.b)}</b><small>處置期間跟漲比</small></div>`}
+function drawGroup(c){
+  const e=D.events.filter(x=>x.code===c).slice(-1)[0];
+  const m=D.stocks[c].m,o=e?e.off:'初犯',g=grp(m,o,0.5).g;
+  $('grp').innerHTML=`<p class="note">${esc(m)}・${esc(o)}（${e?'依這檔最近一次犯次':'沒有處置紀錄，先看初犯'}），只算對手平常期相關 ≥ 50% 的事件。每格右下小字是樣本數。</p><div class="figs">${figs(g)}</div><div class="scroll">${groupTable(g)}</div>`;
+}
+function drawMarket(){
+  const m=$('mm').value,o=$('mo').value,{g,L:L0}=grp(m,o,+$('mr').value);
+  $('mf').innerHTML=figs(g);$('ms').innerHTML=groupTable(g).replace(/^<table>|<\/table>$/g,'');
+  const L=L0.slice().reverse();
+  $('ml').innerHTML=evTable(L,true);
+}
+let tlim=100;
+function drawTable(){
+  const q=$('tq').value.trim(),all=$('ta').checked,fl=$('tf').checked;
+  let L=Object.keys(D.stocks).filter(c=>all||D.ssf[c]);
+  if(q)L=L.filter(c=>(c+nm(c)+ind(c)).includes(q));
+  if(fl)L=L.filter(c=>D.att[c]||D.disp[c]||D.stop[c]);
+  L.sort((a,b)=>PC.volEq(D.ssf[b])-PC.volEq(D.ssf[a])||a.localeCompare(b));
+  $('tn').textContent=`${L.length} 檔｜行情 ${D.asof}、期貨量與保證金 ${D.fut_asof}（日均量＝近 ${D.fut_days} 個交易日，所有月份合計含夜盤；一口保證金＝收盤×股數×原始保證金率，約略值）`;
+  const m=(x,c)=>x?`${Math.round((D.close[c]||0)*x.sh*x.im/100).toLocaleString()}`:'—';
+  $('tt').innerHTML=`<thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th class="l">產業</th><th>收盤</th><th class="l">股期</th><th>一口股數</th><th class="l">小型股期</th><th>原始保證金率</th><th>一口保證金</th><th>小型一口保證金</th><th>期貨日均量</th><th>未平倉</th><th class="l">注意</th><th class="l">處置</th><th class="l">停券</th><th class="l">除權息</th></tr></thead><tbody>`+
+  L.slice(0,tlim).map(c=>{const s=D.ssf[c]||{},a=s.std,b=s.small;return`<tr><td class="l">${esc(c)}</td><td class="l">${esc(nm(c))}</td><td class="l">${esc(D.stocks[c].m)}</td><td class="l">${esc(ind(c))}</td><td>${D.close[c]??'—'}</td><td class="l">${a?esc(a.k):'—'}</td><td>${a?a.sh:'—'}</td><td class="l">${b?esc(b.k)+' '+b.sh+'股':'—'}</td><td>${a?a.im+'%':b?b.im+'%':'—'}</td><td>${m(a,c)}</td><td>${m(b,c)}</td><td>${s.std||s.small?Math.round(PC.volEq(s)):'—'}</td><td>${a?a.oi:'—'}</td><td class="l">${D.att[c]?esc(D.att[c].slice(-1)[0]):''}</td><td class="l">${D.disp[c]?esc(D.disp[c]):''}</td><td class="l">${D.stop[c]?esc(D.stop[c]):''}</td><td class="l">${D.evday[c]?esc(D.evday[c][0]):''}</td></tr>`}).join('')+'</tbody>';
+  $('tmore').style.display=L.length>tlim?'':'none';
+}
+function drawLogic(){
+  $('lg').innerHTML=`
+<div class="box">資料更新：行情 ${esc(D.asof)}｜期貨 ${esc(D.fut_asof)}｜注意公告 ${esc(D.att_asof)}｜產生於 ${esc(D.built)}｜樣本：8/10 新制處置 ${D.events.length} 筆，可配對 ${full().length} 筆（扣掉公告前行情不足 243 天或找不到對手的）。</div>
+<dl>
+<dt>每日漲跌幅</dt><dd>當日漲跌價差 ÷ 前一日參考價（＝收盤 − 漲跌價差）。用交易所公布的漲跌，除權息日不會被誤算成大跌。上市來自證交所每日收盤行情（MI_INDEX），上櫃來自櫃買中心每日行情（處置雷達的資料庫，唯讀）。</dd>
+<dt>時段切法（T＝處置公告日）</dt><dd>平常期＝T−242 到 T−3 共 240 個交易日（約一年）；進處置前 3 天＝T−2、T−1、T；處置期間＝公告的起訖日每一天；出關後 3 天＝處置迄日後 3 個交易日。</dd>
+<dt>相關（以百分比顯示）</dt><dd>兩檔同一天的每日漲跌幅算皮爾森相關係數，0.82 顯示 82%。某一天任一檔沒有行情就跳過。查詢頁的對手相關用今天往前的 T−242~T−3；事件表用該次公告日往前的同一區間。前 3 天、出關 3 天只有 3 個點，單一事件的數字很不穩，要看彙總表裡串起所有事件的版本。</dd>
+<dt>對手怎麼挑</dt><dd>在有股票期貨（期交所股票期貨交易標的，只含普通股）且期貨日均量 ≥ 門檻的股票裡，取平常期相關最高者。期貨量＝近 ${D.fut_days} 個交易日、所有到期月份、一般＋盤後合計的日均口數，小型股期以 20 口折 1 口標準契約（100 股 vs 2000 股）。全市場彙總固定用門檻 100 口、每次事件取第 1 名；可再用「對手平常期相關 ≥」篩掉找不到像樣對手的事件（預設 50%，查詢頁的同類彙總也用 50%）。單一事件的相關、跟漲比在少於 3 天時不顯示。</dd>
+<dt>累積價差</dt><dd>每天的（處置股漲跌幅 − 對手漲跌幅）相加，公告日收盤歸零：公告後往後累加，公告前往回扣。單位 %，四捨五入成整數（+5 表示處置股比對手多漲約 5%）。採相加不採複利，和交易所算「6 日累積漲跌幅」的方式一致。</dd>
+<dt>跟漲比</dt><dd>處置股漲跌幅對對手漲跌幅做迴歸的斜率（共變異數 ÷ 對手變異數）：對手漲 1%，這檔平均跟漲多少 %。</dd>
+<dt>收斂比例</dt><dd>公告日價差＝進處置前 3 天累積出來的價差（以平常期最後一天為 0）。出關後第 3 天再用同一個基準量一次，絕對值比公告日小就算收斂一次。顯示「收斂次數／已走完出關後 3 天的事件數」。</dd>
+<dt>發散／收斂（最上方）</dt><dd>近 6 日累積價差，對照前 240 個交易日裡每段 6 日價差的平均和標準差，算偏離幾倍標準差（z）。|z| &lt; 1＝正常；|z| ≥ 1 時看近 3 日價差變化：與偏離同方向且 ≥ 1%＝發散，反方向且 ≥ 1%＝收斂，不到 1%＝偏離・停滯；|z| ≥ 2 加註「強」。6 日對應注意第一款的 6 日累積漲跌幅視窗。</dd>
+<dt>分組</dt><dd>只用 2026/8/10 新制以後的處置（處置雷達資料庫 regime＝new，排除人工管制撮合類）。初犯＝官方「第一次處置」，再犯＝「第二次處置／再次處置」。上市、上櫃分開。處置第 k 天的彙總用所有事件同一天的資料算。</dd>
+<dt>股票期貨資料表</dt><dd>期交所 openapi：股票期貨交易標的、股票類保證金一覽表（原始/維持保證金率、級距）、調整型契約（一口股數不是 2000 的）、期貨每日交易行情（成交量、未平倉）；歷史量用期交所「期貨每日交易行情下載」。注意/處置來自處置雷達資料庫；停券來自證交所停資停券預告、櫃買暫停融券預告；除權息來自證交所、櫃買除權息預告表。法說會日期：公開資訊觀測站擋雲端連線，暫時沒有。</dd>
+</dl>
+<h3>已知的坑</h3>
+<ul>
+<li>相關性在處置前後會斷：平常期相關高，不代表處置期間還會一起動（看彙總表的處置期相關）。</li>
+<li>倖存者偏差：股期清單和期貨量用今天的，歷史事件當時對手不一定已有股期或量夠。</li>
+<li>處置期間每 2 分鐘撮合一次，收盤價和實際能成交的價格可能差很多；股期的成交量也可能集中在近月。</li>
+<li>樣本小：新制才 4 個多月，分組後很多格只有個位數樣本，請看每格的 n。</li>
+<li>只看收盤價差，沒有算交易成本、借券、保證金追繳。這頁只做統計，不是訊號。</li>
+</ul>`;
+}
+function route(){
+  const h=(location.hash||'#pair').slice(1),v=['pair','market','table','logic'].includes(h)?h:'pair';
+  ['pair','market','table','logic'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(!D)return;
+  if(v==='market')drawMarket();if(v==='table')drawTable();if(v==='logic')drawLogic();
+}
+addEventListener('hashchange',route);route();
+fetch('data.json').then(r=>r.json()).then(j=>{
+  D=PC.prep(j);
+  $('asof').textContent=`行情 ${D.asof}｜期貨 ${D.fut_asof}｜新制處置 ${D.events.length} 筆｜只做統計，判斷交給你`;
+  $('dl').innerHTML=Object.keys(D.stocks).map(c=>`<option value="${esc(c+' '+D.stocks[c].n)}">`).join('');
+  let q0=null;try{q0=localStorage.getItem('pd_q')}catch(e){}
+  $('q').value=q0||'6285';
+  $('go').onclick=run;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+  $('mv').onchange=run;$('si').onchange=run;
+  $('mm').onchange=drawMarket;$('mo').onchange=drawMarket;$('mr').onchange=drawMarket;
+  $('tq').oninput=()=>{tlim=100;drawTable()};$('ta').onchange=()=>{tlim=100;drawTable()};$('tf').onchange=()=>{tlim=100;drawTable()};$('tmore').onclick=()=>{tlim+=100;drawTable()};
+  $('ft').textContent=`資料：證交所、櫃買中心、期交所官方公開資料｜產生於 ${D.built}`;
+  run();route();
+}).catch(e=>{$('asof').textContent='資料載入失敗：'+e});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+ "run": "2026-12-21 21:09",
+ "passed": true,
+ "thresholds": {
+  "c1_recall": 0.95,
+  "c1_precision": 0.85,
+  "dispose_recall": 0.95,
+  "dispose_precision": 0.9
+ },
+ "clauses_tpex": {
+  "c1": {
+   "tp": 720,
+   "fp": 88,
+   "fn": 5,
+   "precision": 0.8911,
+   "recall": 0.9931
+  },
+  "c2": {
+   "tp": 117,
+   "fp": 6,
+   "fn": 6,
+   "precision": 0.9512,
+   "recall": 0.9512
+  },
+  "c3": {
+   "tp": 197,
+   "fp": 6,
+   "fn": 3,
+   "precision": 0.9704,
+   "recall": 0.985
+  },
+  "c4": {
+   "tp": 277,
+   "fp": 9,
+   "fn": 4,
+   "precision": 0.9685,
+   "recall": 0.9858
+  },
+  "c9": {
+   "tp": 50,
+   "fp": 16,
+   "fn": 12,
+   "precision": 0.7576,
+   "recall": 0.8065
+  },
+  "c10": {
+   "tp": 79,
+   "fp": 34,
+   "fn": 0,
+   "precision": 0.6991,
+   "recall": 1.0
+  },
+  "c11": {
+   "tp": 53,
+   "fp": 3,
+   "fn": 0,
+   "precision": 0.9464,
+   "recall": 1.0
+  },
+  "avg60_calib": {
+   "n": 200,
+   "err_incl_today": 0.061,
+   "err_excl_today": 1.675
+  }
+ },
+ "clauses_twse": {
+  "c1": {
+   "tp": 420,
+   "fp": 5,
+   "fn": 20,
+   "precision": 0.9882,
+   "recall": 0.9545
+  },
+  "c2": {
+   "tp": 88,
+   "fp": 2,
+   "fn": 6,
+   "precision": 0.9778,
+   "recall": 0.9362
+  },
+  "c3": {
+   "tp": 139,
+   "fp": 1,
+   "fn": 5,
+   "precision": 0.9929,
+   "recall": 0.9653
+  },
+  "c4": {
+   "tp": 118,
+   "fp": 0,
+   "fn": 13,
+   "precision": 1.0,
+   "recall": 0.9008
+  },
+  "c9": {
+   "tp": 28,
+   "fp": 11,
+   "fn": 2,
+   "precision": 0.7179,
+   "recall": 0.9333
+  },
+  "c10": {
+   "tp": 110,
+   "fp": 50,
+   "fn": 3,
+   "precision": 0.6875,
+   "recall": 0.9735
+  },
+  "c11": {
+   "tp": 83,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.9765,
+   "recall": 1.0
+  },
+  "avg60_calib": {
+   "n": 0,
+   "err_incl_today": NaN,
+   "err_excl_today": NaN
+  }
+ },
+ "dispose": {
+  "TPEx": {
+   "start": "2026-08-10",
+   "end": "2026-12-21",
+   "actual": 162,
+   "predicted": 161,
+   "hit": 161,
+   "recall": 0.9938,
+   "precision": 1.0
+  },
+  "TWSE": {
+   "start": "2026-09-11",
+   "end": "2026-12-21",
+   "actual": 71,
+   "predicted": 75,
+   "hit": 71,
+   "recall": 1.0,
+   "precision": 0.9467
+  }
+ },
+ "dispose_detail": {
+  "TPEx": {
+   "missed": [
+    "4174 2026-11-17"
+   ],
+   "extra": []
+  },
+  "TWSE": {
+   "missed": [],
+   "extra": [
+    "2424 2026-10-15",
+    "2424 2026-10-20",
+    "3593 2026-11-25",
+    "6225 2026-12-01"
+   ]
+  }
+ },
+ "note": "第一～四款用 D 當天實際收盤與量重播（上櫃）；處置用官方注意紀錄重播；上市款別重播 9/1 起（官方注意 8/3 起、官方行情 4/1 起），只回報不擋發布；人工管制撮合（全額交割）不列入。本益比用最新一筆代替歷史值。"
+}

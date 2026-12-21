@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+*.pyc
+dispose/data/dispose.db
+dispose/data/dispose.db.tmp
+dispose/data/finmind/

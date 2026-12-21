@@ -1,0 +1,22 @@
+{
+ "tpex_disposal_now_20261217.json": {
+  "sha256": "866f993a467ce9df373431d28c4ff656d2f372567b7b5376676ea02c78eaab0b",
+  "archived": "2026-12-21 05:35:58 UTC",
+  "source": "../../../project-files/dispose/data/live/tpex_disposal_now_20261217.json"
+ },
+ "q_20261217.json": {
+  "sha256": "92723697ccdc50e9e7d5e9b98bdf90849c1b654ac3ef355fce7366a37e2204c4",
+  "archived": "2026-12-21 05:35:58 UTC",
+  "source": "../../../project-files/dispose/data/tpex_raw/q_20261217.json"
+ },
+ "attention_20261217.csv": {
+  "sha256": "5a0f62ada603a40f1d913343c1ec97e443fb98870d64ce4de1b6ee9afe90a977",
+  "archived": "2026-12-21 05:36:00 UTC",
+  "source": "load.py"
+ },
+ "disposal_20261217.csv": {
+  "sha256": "fabc39cd66273035d9f2de07e643c747162178098db5c3f7a227db2751122b5d",
+  "archived": "2026-12-21 05:36:00 UTC",
+  "source": "load.py"
+ }
+}

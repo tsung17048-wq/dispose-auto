@@ -1,0 +1,17 @@
+{
+ "twse_notetrans_20261219.json": {
+  "sha256": "9bfb161e4ba013c56045e3f730974a54c4bcfd9c578e66bca7a2a30c66c942ff",
+  "archived": "2026-12-21 05:36:02 UTC",
+  "source": "../../../project-files/dispose/data/live/twse_notetrans_20261219.json"
+ },
+ "twse_notice_20261219.json": {
+  "sha256": "f8ed487e48fa06d9f726360810bdb9391d2d63954f92a117b015259645f60870",
+  "archived": "2026-12-21 05:36:02 UTC",
+  "source": "../../../project-files/dispose/data/live/twse_notice_20261219.json"
+ },
+ "twse_sbl_20261219.json": {
+  "sha256": "56f456ad031c3cc5ad6d12e7376e4861f0953937c1c0433e53826f08687e7b6c",
+  "archived": "2026-12-21 05:36:02 UTC",
+  "source": "../../../project-files/dispose/data/live/twse_sbl_20261219.json"
+ }
+}
