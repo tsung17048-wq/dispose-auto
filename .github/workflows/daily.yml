@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '13 12 * * 1-5'   # 台北 20:13（GitHub 排程可能延遲 5~30 分鐘）
   workflow_dispatch:
+    inputs:
+      publish_only:
+        description: '只發布目前資料（不抓新資料）'
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -31,7 +36,8 @@ jobs:
           sudo ln -sfn "$GITHUB_WORKSPACE/dispose_pairs" /mnt/project-files/dispose_pairs
       - name: 抓官方資料並產生兩個 App 的資料
         id: run
-        run: bash ci/run_all.sh
+        run: |
+          if [ "${{ inputs.publish_only }}" = "true" ]; then echo publish=yes >> $GITHUB_OUTPUT; else bash ci/run_all.sh; fi
       - name: 把新資料存回 repo
         if: always()
         run: |
