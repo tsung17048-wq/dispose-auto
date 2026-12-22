@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import load, rule_engine as RE
 
 DIR = os.path.join(load.DATA, 'daytrade')
+EDGE = 0.61   # 上櫃官方占比的分母含零股、盤後等成交，比每日行情表的量略大，我們算的占比平均高約 0.6 個百分點 → 60~61% 標成「剛過門檻」
 KEYS = ('c13_ratio6', 'c13_ratio1', 'c13_min_turnover', 'c13_min_value', 'c13_min_lots')
 
 
@@ -74,7 +75,8 @@ def next_list(x, att, asof, nxt, cal):
     for r in t[t.r1.notna() & (t.r1 > 0.5) & (t.r6 > 0.5)].itertuples():
         ok, miss = reasons(r, r.market, nxt, recent13(a13, r.market, r.stock_id, days5))
         rec = dict(id=r.stock_id, market=r.market, r6=round(r.r6, 4), r1=round(r.r1, 4), dt_lots=int(r.dt / 1000), turn=None if r.turn != r.turn else round(r.turn, 4),
-                   value=None if r.value != r.value else round(r.value / 1e8, 2), miss=miss)
+                   value=None if r.value != r.value else round(r.value / 1e8, 2), miss=miss,
+                   edge=bool(ok and r.market == 'TPEx' and min(r.r6, r.r1) < EDGE))
         if ok: hit.append(rec)
         elif len(miss) == 1: near.append(rec)
     key = lambda r: -r['r1']

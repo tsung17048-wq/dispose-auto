@@ -35,7 +35,7 @@ const C=[{k:'id',t:'代號',cls:'code'},{k:'name',t:'名稱',cls:'name'},
  {k:'min_days',t:'最快處置',f:(v,r)=>r.trig?'今天':`${v} 天`},
  {k:'in10',t:'10日/30日注意',f:(v,r)=>`${v}/${r.in30}`},
  {k:'tags',t:'備註',sort:false,f:(v,r)=>(r.in_jail?'<span class="tag">處置中</span> ':'')+(r.d13?'<span class="tag warn">第十三款</span>':'')}];
-const C13=[{k:'id',t:'代號',cls:'code'},{k:'name',t:'名稱',cls:'name'},{k:'market',t:'市場',f:v=>v==='TWSE'?'上市':'上櫃'},{k:'r1',t:'前一日當沖占比',n:1,f:v=>(v*100).toFixed(2)+'%'},{k:'r6',t:'近6日占比',n:1,f:v=>(v*100).toFixed(2)+'%'},{k:'dt_lots',t:'當沖張數',n:1,f:P.int},{k:'turn',t:'週轉率',n:1,f:v=>v==null?'—':(v*100).toFixed(1)+'%'},{k:'value',t:'成交額(億)',n:1,f:v=>P.num(v,1)},{k:'why',t:'判斷',f:(v,r)=>r.ok?'會公告':'差一點：'+e(r.miss.join('、'))+'沒過',td:(v,r)=>r.ok?'lv2':'dim'}];
+const C13=[{k:'id',t:'代號',cls:'code'},{k:'name',t:'名稱',cls:'name'},{k:'market',t:'市場',f:v=>v==='TWSE'?'上市':'上櫃'},{k:'r1',t:'前一日當沖占比',n:1,f:v=>(v*100).toFixed(2)+'%'},{k:'r6',t:'近6日占比',n:1,f:v=>(v*100).toFixed(2)+'%'},{k:'dt_lots',t:'當沖張數',n:1,f:P.int},{k:'turn',t:'週轉率',n:1,f:v=>v==null?'—':(v*100).toFixed(1)+'%'},{k:'value',t:'成交額(億)',n:1,f:v=>P.num(v,1)},{k:'why',t:'判斷',f:(v,r)=>r.ok?(r.edge?'剛過門檻，可能不成立':'會公告'):'差一點：'+e(r.miss.join('、'))+'沒過',td:(v,r)=>r.ok?'lv2':'dim'}];
 const alerts=()=>D.rows.filter(r=>r.level>0);
 function rows(){const q=$('find').value.trim();
  if(tab==='d13')return[...D.d13.hit.map(r=>({...r,ok:1})),...D.d13.near.map(r=>({...r,ok:0}))].filter(r=>!q||r.id.includes(q)||r.name.includes(q));

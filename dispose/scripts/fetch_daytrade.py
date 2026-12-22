@@ -20,7 +20,7 @@ def is_open(mkt, d):
 
 def fetch(mkt, d):
     """回傳整理後的資料；官方還沒公布回傳 None；連不上（含被 WAF 擋）丟例外。"""
-    for t in range(5):
+    for t in range(3):
         try:
             j = requests.get(URL[mkt](d), headers=UA, timeout=40).json(); break
         except Exception as e:
@@ -45,11 +45,16 @@ def main():
         days = [start + dt.timedelta(days=i) for i in range((today - start).days + 1)]
         days = [d for d in days if is_open(mkt, d)]
         n = 0; pend = []
-        for d in days:
+        miss = 0
+        for d in reversed(days):   # 新的先抓：就算後面被擋，明天的名單也算得出來
             f = os.path.join(OUT, f'{mkt}_{d:%Y%m%d}.json')
             if os.path.exists(f) and d not in days[-3:]: continue
             try: r = fetch(mkt, d)
-            except RuntimeError as e: print(e, flush=True); failed.append((mkt, str(d))); continue
+            except RuntimeError as e: 
+                print(e, flush=True); failed.append((mkt, str(d))); miss += 1
+                if miss >= 2: print(mkt, '連續被擋，這次先停，下次再補', flush=True); break
+                continue
+            miss = 0
             if r is None: pend.append(str(d))
             else:
                 json.dump(r, open(f + '.tmp', 'w'), ensure_ascii=False); os.replace(f + '.tmp', f); n += 1
