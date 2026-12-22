@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22 00:27",
+ "run": "2026-12-22 22:29",
  "passed": true,
  "thresholds": {
   "c1_recall": 0.95,
@@ -9,32 +9,32 @@
  },
  "clauses_tpex": {
   "c1": {
-   "tp": 720,
-   "fp": 88,
+   "tp": 724,
+   "fp": 87,
    "fn": 5,
-   "precision": 0.8911,
+   "precision": 0.8927,
    "recall": 0.9931
   },
   "c2": {
-   "tp": 117,
+   "tp": 120,
    "fp": 6,
    "fn": 6,
-   "precision": 0.9512,
-   "recall": 0.9512
+   "precision": 0.9524,
+   "recall": 0.9524
   },
   "c3": {
-   "tp": 197,
+   "tp": 203,
    "fp": 6,
    "fn": 3,
-   "precision": 0.9704,
-   "recall": 0.985
+   "precision": 0.9713,
+   "recall": 0.9854
   },
   "c4": {
-   "tp": 277,
+   "tp": 280,
    "fp": 9,
    "fn": 4,
-   "precision": 0.9685,
-   "recall": 0.9858
+   "precision": 0.9689,
+   "recall": 0.9859
   },
   "c9": {
    "tp": 50,
@@ -44,73 +44,73 @@
    "recall": 0.8065
   },
   "c10": {
-   "tp": 79,
-   "fp": 34,
+   "tp": 80,
+   "fp": 35,
    "fn": 0,
-   "precision": 0.6991,
+   "precision": 0.6957,
    "recall": 1.0
   },
   "c11": {
-   "tp": 53,
+   "tp": 54,
    "fp": 3,
    "fn": 0,
-   "precision": 0.9464,
+   "precision": 0.9474,
    "recall": 1.0
   },
   "avg60_calib": {
-   "n": 200,
-   "err_incl_today": 0.061,
-   "err_excl_today": 1.675
+   "n": 206,
+   "err_incl_today": 0.06,
+   "err_excl_today": 1.602
   }
  },
  "clauses_twse": {
   "c1": {
-   "tp": 420,
-   "fp": 5,
+   "tp": 421,
+   "fp": 7,
    "fn": 20,
-   "precision": 0.9882,
-   "recall": 0.9545
+   "precision": 0.9836,
+   "recall": 0.9546
   },
   "c2": {
-   "tp": 88,
+   "tp": 89,
    "fp": 2,
    "fn": 6,
-   "precision": 0.9778,
-   "recall": 0.9362
+   "precision": 0.978,
+   "recall": 0.9368
   },
   "c3": {
-   "tp": 139,
+   "tp": 143,
    "fp": 1,
    "fn": 5,
-   "precision": 0.9929,
-   "recall": 0.9653
+   "precision": 0.9931,
+   "recall": 0.9662
   },
   "c4": {
-   "tp": 118,
+   "tp": 123,
    "fp": 0,
-   "fn": 13,
+   "fn": 12,
    "precision": 1.0,
-   "recall": 0.9008
+   "recall": 0.9111
   },
   "c9": {
-   "tp": 28,
+   "tp": 31,
    "fp": 11,
-   "fn": 2,
-   "precision": 0.7179,
-   "recall": 0.9333
+   "fn": 1,
+   "precision": 0.7381,
+   "recall": 0.9688
   },
   "c10": {
-   "tp": 110,
+   "tp": 111,
    "fp": 50,
-   "fn": 3,
-   "precision": 0.6875,
-   "recall": 0.9735
+   "fn": 4,
+   "precision": 0.6894,
+   "recall": 0.9652
   },
   "c11": {
-   "tp": 83,
+   "tp": 84,
    "fp": 2,
    "fn": 0,
-   "precision": 0.9765,
+   "precision": 0.9767,
    "recall": 1.0
   },
   "avg60_calib": {
@@ -122,16 +122,16 @@
  "dispose": {
   "TPEx": {
    "start": "2026-08-10",
-   "end": "2026-12-21",
-   "actual": 162,
-   "predicted": 161,
-   "hit": 161,
-   "recall": 0.9938,
+   "end": "2026-12-22",
+   "actual": 164,
+   "predicted": 163,
+   "hit": 163,
+   "recall": 0.9939,
    "precision": 1.0
   },
   "TWSE": {
    "start": "2026-09-11",
-   "end": "2026-12-21",
+   "end": "2026-12-22",
    "actual": 71,
    "predicted": 75,
    "hit": 71,
