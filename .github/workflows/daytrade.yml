@@ -1,0 +1,52 @@
+name: 當沖占比與盤中預警名單
+# 當沖統計（第十三款）比行情晚公布，每日更新跑完後再補兩次，讓隔天開盤前名單就緒。
+on:
+  schedule:
+    - cron: '43 14 * * 1-5'   # 台北 22:43
+    - cron: '17 23 * * 0-4'   # 台北 07:17（週一到五）
+  workflow_dispatch:
+  push:
+    paths: ['dispose/scripts/fetch_daytrade.py', 'dispose/engine/daytrade.py', '.github/workflows/daytrade.yml']
+permissions:
+  contents: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+env:
+  TZ: Asia/Taipei
+jobs:
+  daytrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          sudo mkdir -p /mnt/project-files
+          sudo ln -sfn "$GITHUB_WORKSPACE/dispose" /mnt/project-files/dispose
+          sudo ln -sfn "$GITHUB_WORKSPACE/dispose_pairs" /mnt/project-files/dispose_pairs
+          pip install -q pandas numpy requests
+      - name: 抓官方當沖統計（第一次會從 8/3 補起）
+        id: fetch
+        continue-on-error: true
+        run: |
+          s=""; [ "$(ls dispose/data/daytrade 2>/dev/null | wc -l)" -lt 150 ] && s=20260803
+          python3 dispose/scripts/fetch_daytrade.py $s --market tpex & a=$!
+          python3 dispose/scripts/fetch_daytrade.py $s --market twse; r=$?
+          wait $a && exit $r
+      - name: 重播第十三款、重算盤中名單
+        run: |
+          python3 watch/test_watch.py
+          python3 dispose/engine/daytrade.py replay
+          python3 dispose/engine/build_app.py 2>&1 | grep -vi warn | tail -4
+      - name: 存回 repo
+        run: |
+          git config user.name "dispose-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dispose
+          git diff --cached --quiet || git commit -q -m "當沖統計與盤中名單 $(date '+%F %H:%M')"
+          git push || (git pull --rebase -q && git push)
+      - name: 沒抓齊就標紅
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

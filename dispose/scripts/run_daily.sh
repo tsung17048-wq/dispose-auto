@@ -13,6 +13,9 @@ tail -3 /tmp/daily_fetch.log
 # 上市行情補抓（FinMind 免費額度不穩，失敗只警告；上市當日行情另有 openapi 快照）
 timeout 1200 python3 $B/scripts/fetch_twse_official.py > /tmp/twse_official.log 2>&1 || { tail -5 /tmp/twse_official.log; fail "fetch_twse_official.py（證交所官方行情/注意）"; }
 tail -2 /tmp/twse_official.log
+# 當沖統計（第十三款）：官方多半晚一點才公布，沒抓到只警告，由 daytrade.yml 晚上與隔天早上補
+timeout 900 python3 $B/scripts/fetch_daytrade.py > /tmp/daytrade.log 2>&1 || echo "WARN: 當沖統計這次沒抓齊（稍後會補）"
+tail -2 /tmp/daytrade.log
 # FinMind 只拿來比對，不入庫（2026-12-21 用戶規則）
 timeout 600 python3 $B/scripts/compare_finmind.py > /tmp/finmind_cmp.log 2>&1 || echo "WARN: FinMind 比對失敗（不擋發布）"
 
@@ -28,6 +31,8 @@ tail -3 /tmp/audit.log
 echo "[3/5] 規則重播（8/10 起每天的官方注意與處置）"
 timeout 900 python3 $B/engine/replay_test.py > /tmp/replay.log 2>&1 || { tail -30 /tmp/replay.log; fail "replay_test.py 沒通過"; }
 tail -5 /tmp/replay.log
+
+timeout 300 python3 $B/engine/daytrade.py replay > /tmp/daytrade_replay.log 2>&1 || echo "WARN: 第十三款重播失敗（不擋發布）"
 
 echo "[4/5] 產生 data.json"
 J=$B/data/app/data.json
