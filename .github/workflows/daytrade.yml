@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }   # 排隊等前一次跑完時，用最新的資料接著做
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |

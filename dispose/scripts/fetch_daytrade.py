@@ -6,6 +6,7 @@
 import os, sys, json, time, datetime as dt, requests
 DATA = os.environ.get('DISPOSE_DATA', '/mnt/project-files/dispose/data')
 OUT = os.path.join(DATA, 'daytrade'); os.makedirs(OUT, exist_ok=True)
+BUDGET = 1500   # 秒；最多抓 25 分鐘，先把抓到的存好
 UA = {'User-Agent': 'Mozilla/5.0'}
 URL = {'twse': lambda d: f'https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?date={d:%Y%m%d}&selectType=All&response=json',
        'tpex': lambda d: f'https://www.tpex.org.tw/www/zh-tw/intraday/stat?date={d:%Y/%m/%d}&type=Daily&response=json'}
@@ -38,7 +39,7 @@ def fetch(mkt, d):
 def main():
     a = sys.argv[1:]; only = None
     if '--market' in a: i = a.index('--market'); only = a[i + 1]; del a[i:i + 2]
-    today = dt.date.today()
+    today = dt.date.today(); t0 = time.time()
     start = dt.datetime.strptime(a[0], '%Y%m%d').date() if a else today - dt.timedelta(days=14)
     failed = []
     for mkt in ([only] if only else ['twse', 'tpex']):
@@ -49,6 +50,7 @@ def main():
         for d in reversed(days):   # 新的先抓：就算後面被擋，明天的名單也算得出來
             f = os.path.join(OUT, f'{mkt}_{d:%Y%m%d}.json')
             if os.path.exists(f) and d not in days[-3:]: continue
+            if time.time() - t0 > BUDGET: print(mkt, '時間到，剩下的舊資料下次再補', flush=True); break
             try: r = fetch(mkt, d)
             except RuntimeError as e: 
                 print(e, flush=True); failed.append((mkt, str(d))); miss += 1
