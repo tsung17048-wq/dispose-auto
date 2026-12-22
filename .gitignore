@@ -4,3 +4,4 @@ __pycache__/
 dispose/data/dispose.db
 dispose/data/dispose.db.tmp
 dispose/data/finmind/
+watch/watch.json

@@ -6,7 +6,7 @@
 import sys, os, json, re, datetime as dt
 import pandas as pd, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-import load, calc, rule_engine as RE
+import load, calc, rule_engine as RE, daytrade as DT
 
 DATA = load.DATA; LIVE = os.path.join(DATA, 'live'); OUT = os.path.join(DATA, 'app')
 os.makedirs(OUT, exist_ok=True)
@@ -271,6 +271,15 @@ risk = [r for r in (plan_for(s) for s in sorted(cand)) if r]
 risk = [r for r in risk if r['trig1'] or r['trig18'] or r['min_days'] <= 3 or r['notice_price'] is not None or r['in_jail'] or abs(r['s5']) >= 0.15]
 risk.sort(key=lambda r: (r['score'], -(r['s5'] or 0)))
 
+# ---------- 第十三款（當沖占比）：看資料日的當沖量，所以今晚就能列出下個交易日的名單 ----------
+D13 = DT.next_list(DT.features(p), att, asof, nxt, cal_hist)
+for r in D13['hit'] + D13['near']:
+    r['name'] = company.get(r['id'], {}).get('name', r['id'])
+_h13 = {r['id'] for r in D13['hit']}
+for r in risk:
+    r['d13_next'] = r['id'] in _h13
+    if r['d13_next']: r['days_if'] = 7
+
 
 # ---------- 新制處置逐日漲跌（每檔一列） ----------
 def event_rows():
@@ -379,7 +388,8 @@ kpi = dict(next_dispose=sum(1 for r in risk if (r['dispose_price'] is not None a
            in_jail=sum(1 for j in jail if pd.Timestamp(j['end']) >= nxt), exit_next=sum(1 for j in jail if j['exit'] == nxt.strftime('%Y-%m-%d')),
            new_today=sum(1 for j in jail if j['announce'] == asof.strftime('%Y-%m-%d')))
 
-out = dict(asof=asof.strftime('%Y-%m-%d'), next_day=nxt.strftime('%Y-%m-%d'), next_days=[d.strftime('%Y-%m-%d') for d in NEXT[:8]],
+rp13 = rload('daytrade_replay.json')
+out = dict(d13=D13, d13_replay=rp13.get('summary') if rp13 else None, asof=asof.strftime('%Y-%m-%d'), next_day=nxt.strftime('%Y-%m-%d'), next_days=[d.strftime('%Y-%m-%d') for d in NEXT[:8]],
            built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
            rule='注意第一款：2026-12-18 起 6 日漲跌幅加總超過 35%、比大盤及同業多 30%（之前上市 32%、上櫃 30%，差 20%，另有價差條款）',
            recon=(json.load(open(os.path.join(DATA, '..', 'reconcile', 'summary.json'))) if os.path.exists(os.path.join(DATA, '..', 'reconcile', 'summary.json')) else None),
@@ -405,3 +415,11 @@ tmp = os.path.join(OUT, 'data.json.tmp')
 json.dump(clean(out), open(tmp, 'w'), ensure_ascii=False)
 os.replace(tmp, os.path.join(OUT, 'data.json'))
 print('asof', out['asof'], 'next', out['next_day'], 'risk', len(risk), 'jail', len(jail), 'events', len(EV), 'kpi', kpi)
+
+# ---------- 盤中預警用（watch/ 讀這個檔）：全部候選股的逐檔位表，不截斷 ----------
+watch = dict(asof=out['asof'], next_day=out['next_day'], built=out['built'], d13=D13, stocks=risk,
+             params=dict(c1=RE.rule('TWSE', nxt)['c1']))
+tmp = os.path.join(OUT, 'watch.json.tmp')
+json.dump(clean(watch), open(tmp, 'w'), ensure_ascii=False, separators=(',', ':'))
+os.replace(tmp, os.path.join(OUT, 'watch.json'))
+print('watch', len(risk), '檔；第十三款', D13['notice_date'], len(D13['hit']), '檔，尚未公布', D13['pending'])
