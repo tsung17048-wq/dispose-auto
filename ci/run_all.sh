@@ -4,6 +4,7 @@
 # - 今天兩個都已成功過（例如 20:13 那次成功，21:43 補跑那次）就直接略過。
 # - 結果寫進 status/last_run.json，網頁會讀它：失敗時頁面頂端顯示紅條，不會默默顯示舊資料。
 set -uo pipefail
+mkdir -p status
 out=${GITHUB_OUTPUT:-/dev/null}
 TODAY=$(date +%F); D=$(date +%Y%m%d); NOW=$(date '+%F %H:%M')
 asof(){ python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('asof',''))" "$1" 2>/dev/null; }

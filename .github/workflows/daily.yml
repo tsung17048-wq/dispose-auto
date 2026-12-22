@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "dispose-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A dispose dispose_pairs status
+          mkdir -p status; git add -A dispose dispose_pairs status
           git diff --cached --quiet || git commit -q -m "每日資料 $(date '+%F %H:%M')"
           git push || (git pull --rebase -q && git push)
       - name: 準備網頁

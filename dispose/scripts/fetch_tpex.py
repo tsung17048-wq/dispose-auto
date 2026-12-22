@@ -29,13 +29,17 @@ for kind in ([] if os.environ.get('SKIP_BULLETIN') else ['disposal','attention']
     with open(os.path.join(OUT,f'tpex_{kind}.csv'),'w',newline='',encoding='utf-8') as fo:
         w=csv.writer(fo); w.writerow(fields); w.writerows(rows)
     print(kind,len(rows),flush=True)
+def _empty(f):
+    try: return not json.load(open(f))['tables'][0].get('data')
+    except Exception: return True
 days=[]; d=START
 while d<=END: days.append(d); d+=dt.timedelta(days=1)
 n=0
 for d in reversed(days):
     if d.weekday()<5:
         f=os.path.join(RAW,f'q_{d:%Y%m%d}.json')
-        if not os.path.exists(f):
+        # 最近 7 天的空檔（例如收盤前就抓、當時還沒資料）要重抓，不能當成已抓過
+        if not os.path.exists(f) or (d>=END-dt.timedelta(days=7) and _empty(f)):
             j=get(f'https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date={d:%Y}%2F{d:%m}%2F{d:%d}&type=EW&response=json')
             if j is not None: json.dump(j,open(f,'w'),ensure_ascii=False)
             time.sleep(2.5); n+=1
