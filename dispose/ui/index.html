@@ -74,6 +74,7 @@ section[hidden]{display:none}
 <section id="risk" hidden><h2>風險股：收多少會進處置</h2><p class="lede" id="riskL"></p>
 <div class="filters" id="rf"></div>
 <div class="scroll"><table class="stack"><thead><tr><th>股票</th><th>注意進度</th><th class="n">收盤</th><th class="n">近5日加總</th><th class="n">進處置價</th><th class="n">注意價</th><th class="n">爆量路徑<br>價／量(張)</th><th>判斷</th></tr></thead><tbody id="riskT"></tbody></table></div>
+<h3>下個交易日會公告第十三款（當沖占比過高）</h3><p class="note" id="d13N" style="margin-top:0"></p><div class="scroll"><table class="stack"><thead><tr><th>股票</th><th>市場</th><th class="n">當日當沖占比</th><th class="n">近 6 日占比</th><th class="n">當沖張數</th><th>判斷</th></tr></thead><tbody id="d13T"></tbody></table></div>
 <p class="note" id="ruleNote"></p></section>
 
 <section id="stock" hidden><h2 id="stockH">個股試算</h2><p class="lede">選一檔，輸入假設的收盤價和成交量，用和風險股表同一套規則算會不會列注意、會不會處置。</p>
@@ -129,6 +130,7 @@ function render(D){
  const tp=new Date(Date.now()+8*3600e3).toISOString(),today=tp.slice(0,10),hr=+tp.slice(11,13);
  if(today>D.next_day||(today===D.next_day&&hr>=22))W.push(`預測的 ${N} 已經收盤，但資料還停在 ${md(D.asof)}，今晚的更新可能失敗了，價位不要直接用`);
  if(W.length)$('stale').innerHTML=`<div class="warn" style="border-color:var(--up)"><b>資料可能過期：</b>${esc(W.join('；'))}。</div>`;
+ const X=D.d13;if(X){const P2=x=>(x*100).toFixed(2)+'%';$('d13N').textContent=`看 ${md(X.data_date)} 的官方當沖統計，${md(X.notice_date)} 盤後公告。單獨列第十三款不算處置次數，但同時成立時處置會變 7 天。`+(X.pending?.length?`${X.pending.map(mkt).join('、')}當沖統計官方還沒公布，名單會在晚上 10:45 後或隔天早上補上。`:'');$('d13T').innerHTML=[...X.hit.map(r=>[r,1]),...X.near.map(r=>[r,0])].map(([r,ok])=>`<tr><td><b>${esc(r.id)} ${esc(r.name)}</b></td><td>${mkt(r.market)}</td><td class="n">${P2(r.r1)}</td><td class="n">${P2(r.r6)}</td><td class="n">${f(r.dt_lots,0)}</td><td>${ok?'<span class="tag hot">會公告</span>':'<span class="mute">差一點：'+esc(r.miss.join('、'))+'沒過</span>'}</td></tr>`).join('')||'<tr><td colspan="6" class="mute">沒有</td></tr>';}
  const K=D.kpi;
  $('axisH').textContent=`${N} 的處置名單`;
  $('axisL').textContent=`每檔股票接下來 6 個交易日：紅色＝處置中，綠藍＝出關日，虛線＝那天收盤到這個價就會公告處置，之後是可能的處置期。點股票名稱看試算。`;

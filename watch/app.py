@@ -101,7 +101,8 @@ def poller():
             # 盤中一直抓；盤外 5 分鐘看一次
             if not S['demo'] and not (t.weekday() < 5 and '08:59' <= hm <= '13:36'): time.sleep(300 if not '08:50' <= hm < '08:59' else 20)
         except Exception as e:
-            S['err'] = f'{type(e).__name__}: {e}'; wait = min(wait * 2, 120); time.sleep(wait)   # 被擋就放慢
+            print(now().strftime('%H:%M:%S'), type(e).__name__, e)
+            S['err'] = '證交所即時行情站連不上或暫時擋住查詢，已放慢'; wait = min(wait * 2, 120); time.sleep(wait)   # 被擋就放慢
 
 
 def state():
