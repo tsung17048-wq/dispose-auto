@@ -9,6 +9,8 @@ on:
     paths: ['dispose/scripts/fetch_daytrade.py', 'dispose/engine/daytrade.py', '.github/workflows/daytrade.yml']
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: daily
   cancel-in-progress: false
@@ -48,6 +50,18 @@ jobs:
           git add -A dispose
           git diff --cached --quiet || git commit -q -m "當沖統計與盤中名單 $(date '+%F %H:%M')"
           git push || (git pull --rebase -q && git push)
+      - name: 更新網頁（處置雷達＋配對儀表板）
+        run: bash ci/build_site.sh
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
       - name: 沒抓齊就標紅
         if: steps.fetch.outcome == 'failure'
         run: exit 1
+  deploy:
+    needs: daytrade
+    if: always() && needs.daytrade.result != 'cancelled' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
