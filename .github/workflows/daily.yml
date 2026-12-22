@@ -2,6 +2,7 @@ name: 每日更新處置資料
 on:
   schedule:
     - cron: '13 12 * * 1-5'   # 台北 20:13（GitHub 排程可能延遲 5~30 分鐘）
+    - cron: '43 13 * * 1-5'   # 台北 21:43 補跑：20:13 那次成功就自動略過，失敗或沒跑就再試一次
   workflow_dispatch:
     inputs:
       publish_only:
@@ -12,6 +13,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 concurrency:
   group: daily
   cancel-in-progress: false
@@ -25,6 +27,7 @@ jobs:
       publish: ${{ steps.run.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - uses: actions/setup-node@v4
@@ -43,18 +46,32 @@ jobs:
         run: |
           git config user.name "dispose-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A dispose dispose_pairs
-          git diff --cached --quiet || git commit -q -m "每日資料 $(date +%F)"
+          git add -A dispose dispose_pairs status
+          git diff --cached --quiet || git commit -q -m "每日資料 $(date '+%F %H:%M')"
           git push || (git pull --rebase -q && git push)
       - name: 準備網頁
-        if: steps.run.outputs.publish == 'yes'
+        if: always() && steps.run.outputs.publish == 'yes'
         run: bash ci/build_site.sh
       - uses: actions/upload-pages-artifact@v3
-        if: steps.run.outputs.publish == 'yes'
+        if: always() && steps.run.outputs.publish == 'yes'
         with: { path: _site }
+      - name: 失敗就開 GitHub issue 通知（會寄信／App 推播）
+        if: failure()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          t="每日更新失敗 $(date +%F)"
+          { echo "執行紀錄：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; echo; echo '```'; cat /tmp/fail_summary.txt 2>/dev/null | tail -60; echo '```'; } > /tmp/body.md
+          n=$(gh issue list -R ${{ github.repository }} --state open --search "$t in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment $n -R ${{ github.repository }} -F /tmp/body.md; else gh issue create -R ${{ github.repository }} -t "$t" -F /tmp/body.md; fi
+      - name: 成功就關掉之前的失敗 issue
+        if: success() && steps.run.outputs.publish == 'yes'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for n in $(gh issue list -R ${{ github.repository }} --state open --search "每日更新失敗 in:title" --json number -q '.[].number'); do
+            gh issue close $n -R ${{ github.repository }} -c "$(date '+%F %H:%M') 已更新成功。"; done
   deploy:
     needs: update
-    if: needs.update.outputs.publish == 'yes'
+    if: always() && needs.update.outputs.publish == 'yes'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:

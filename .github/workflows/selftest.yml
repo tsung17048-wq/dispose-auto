@@ -1,0 +1,24 @@
+name: 改程式自我測試
+# 程式、檢查或網頁一改就用現有資料試跑一遍；沒過就標紅，不用等到晚上才發現。
+on:
+  push:
+    paths: ['dispose/engine/**', 'dispose/scripts/**', 'dispose/ui/**', 'dispose_pairs/scripts/**', 'dispose_pairs/ui/**', 'ci/**', '.github/workflows/**']
+  pull_request:
+  workflow_dispatch:
+env:
+  TZ: Asia/Taipei
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: |
+          sudo mkdir -p /mnt/project-files
+          sudo ln -sfn "$GITHUB_WORKSPACE/dispose" /mnt/project-files/dispose
+          sudo ln -sfn "$GITHUB_WORKSPACE/dispose_pairs" /mnt/project-files/dispose_pairs
+      - run: bash ci/selftest.sh

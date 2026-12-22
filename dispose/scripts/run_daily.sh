@@ -42,22 +42,7 @@ timeout 900 python3 $B/engine/build_app.py > /tmp/build.log 2>&1 || { tail -20 /
 grep -v -i warn /tmp/build.log | tail -3
 
 echo "[5/5] 檢查輸出"
-python3 - <<'PY' || restore "輸出檢查"
-import json, datetime, sys
-d = json.load(open('/mnt/project-files/dispose/data/app/data.json'))
-bad = []
-if not d.get('replay', {}).get('passed'): bad.append('replay 沒通過')
-if len(d.get('risk', [])) < 50: bad.append(f"風險股只有 {len(d.get('risk', []))} 檔（<50）")
-if len(d.get('events', [])) < 150: bad.append(f"新制事件只有 {len(d.get('events', []))} 筆（<150）")
-old = {k: v for k, v in d.get('src_dates', {}).items() if v != d['asof']}
-if old: bad.append(f"資料日期不一致 {old}（asof {d['asof']}）")
-today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date().isoformat()
-if d['asof'] != today: bad.append(f"資料日 {d['asof']} 不是今天 {today}（休市日可忽略）")
-print('asof', d['asof'], 'risk', len(d['risk']), 'events', len(d['events']), 'jail', len(d['jail']))
-if bad:
-    print('FAIL', '；'.join(bad)); sys.exit(1)
-print('OK')
-PY
+python3 $B/scripts/check_output.py || restore "輸出檢查"
 echo "[存證] 今晚的預測"
 timeout 300 python3 $B/engine/ledger.py snapshot || restore "預測存證"
 timeout 300 python3 $B/engine/ledger.py ots_retry || echo "WARN: 時間戳記補打失敗（不擋發布）"
