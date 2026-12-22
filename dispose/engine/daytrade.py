@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import load, rule_engine as RE
 
 DIR = os.path.join(load.DATA, 'daytrade')
-EDGE = 0.61   # 上櫃官方占比的分母含零股、盤後等成交，比每日行情表的量略大，我們算的占比平均高約 0.6 個百分點 → 60~61% 標成「剛過門檻」
+TPEX_ADJ = 0.992   # 上櫃官方占比的分母含零股、盤後等成交，比每日行情表的量略大 → 占比乘 0.992（8/10~12/21 重播校準：多報 52 筆降到約 25 筆、漏報 0）
+EDGE = 0.61        # 上櫃 60~61% 仍可能因分母差異不成立，標成「剛過門檻」
 KEYS = ('c13_ratio6', 'c13_ratio1', 'c13_min_turnover', 'c13_min_value', 'c13_min_lots')
 
 
@@ -42,6 +43,7 @@ def features(p, d=None):
     g = x.groupby('stock_id')
     x['r1'] = x.dt / x.volume
     x['r6'] = g.dt.transform(lambda s: s.rolling(6, min_periods=6).sum()) / g.volume.transform(lambda s: s.rolling(6, min_periods=6).sum())
+    x.loc[x.market == 'TPEx', ['r1', 'r6']] *= TPEX_ADJ
     x['dtmax5'] = g.dt.transform(lambda s: s.shift(1).rolling(5, min_periods=1).max())
     return x
 
