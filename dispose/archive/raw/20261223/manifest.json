@@ -3,5 +3,55 @@
   "sha256": "80baf099c219f96bc3397b45f6ead837912b33e6176dff98885bdfb047e409af",
   "archived": "2026-12-22 14:28:39 UTC",
   "source": "data/live/tpex_margin_mark_20261223.json"
+ },
+ "twse_sbl_20261223.json": {
+  "sha256": "8472f9faf438dbf806f0621b92c9a53e3d955223a013e7ea7e5903df7269b672",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/twse_sbl_20261223.json"
+ },
+ "twse_notice_20261223.json": {
+  "sha256": "f8ed487e48fa06d9f726360810bdb9391d2d63954f92a117b015259645f60870",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/twse_notice_20261223.json"
+ },
+ "tpex_warning_20261223.json": {
+  "sha256": "036d715f27661bdbae83ed7d7fb5f08ab4cdf88e90fda18c814878dadd9cb0cf",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/tpex_warning_20261223.json"
+ },
+ "tpex_disposal_now_20261223.json": {
+  "sha256": "6c553cbab5dc8d5b473be24419418111c68053314190096ca9ff8d6c6e839e08",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/tpex_disposal_now_20261223.json"
+ },
+ "tpex_pe_20261223.json": {
+  "sha256": "19cb1e543b2fca1b37f4efa7024181706266af13112854fc95d770dad046f20b",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/tpex_pe_20261223.json"
+ },
+ "twse_notetrans_20261223.json": {
+  "sha256": "61f6f6f88239114246b3570b226e0a8c5081330ed1ad36dd42c1fc77b5ef3eca",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/twse_notetrans_20261223.json"
+ },
+ "tpex_note_20261223.json": {
+  "sha256": "e958cb54ce41204ffd584936ffb8587ec38e387020a596824ba74de5ddf20771",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/live/tpex_note_20261223.json"
+ },
+ "q_20261223.json": {
+  "sha256": "9c3fd1d45a52e2260034efac1ef539525fc699422d54531159a37a793ea696fd",
+  "archived": "2026-12-23 13:05:21 UTC",
+  "source": "data/tpex_raw/q_20261223.json"
+ },
+ "attention_20261223.csv": {
+  "sha256": "240f5e96b8cfe6bda283bcb823fe3ebc1f0c3c67bb30d5848b69ce26380c31b3",
+  "archived": "2026-12-23 13:05:22 UTC",
+  "source": "load.py"
+ },
+ "disposal_20261223.csv": {
+  "sha256": "e16785c97767fa188bab96915688d29412d32432408b818b89100b85a5081cb7",
+  "archived": "2026-12-23 13:05:22 UTC",
+  "source": "load.py"
  }
 }
