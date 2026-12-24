@@ -1,8 +1,8 @@
 {
  "calendar": {
   "first": "2026-08-10",
-  "last": "2026-12-23",
-  "trading_days": 93,
+  "last": "2026-12-24",
+  "trading_days": 94,
   "weekday_no_trading": [
    "09/25",
    "09/28",
@@ -12,22 +12,22 @@
   ]
  },
  "tpex_quotes": {
-  "days": 93,
+  "days": 94,
   "missing": [],
   "min_rows": 857,
   "low_days": []
  },
  "twse_quotes": {
-  "days": 93,
+  "days": 94,
   "missing": [],
   "partial_days": 0,
   "note": "上市行情：證交所官方 MI_INDEX 全市場日行情（4/1 起，雲端每日抓）；FinMind 只比對不入庫"
  },
  "tpex_attention": {
   "first": "2026-08-10",
-  "days_with_notice": 93,
+  "days_with_notice": 94,
   "trading_days_without_notice": [],
-  "rows": 1651
+  "rows": 1671
  },
  "tpex_disposal": {
   "rows": 166,
@@ -43,9 +43,9 @@
  },
  "twse_attention": {
   "first": "2026-08-10",
-  "days_with_notice": 93,
+  "days_with_notice": 94,
   "trading_days_without_notice": [],
-  "rows": 1484
+  "rows": 1503
  },
  "twse_disposal": {
   "rows": 104,
@@ -64,54 +64,41 @@
   "c1_recovered_by_merge": 0,
   "spot_check": [
    {
-    "id": "4979",
-    "date": "2026-09-07",
+    "id": "4577",
+    "date": "2026-11-24",
     "text_clauses": [
-     6
+     1
     ],
     "parsed": [
-     6
+     1
     ],
     "ok": true
    },
    {
-    "id": "2221",
-    "date": "2026-12-16",
+    "id": "3629",
+    "date": "2026-09-02",
     "text_clauses": [
-     2,
-     10
+     1
     ],
     "parsed": [
-     2,
-     10
+     1
     ],
     "ok": true
    },
    {
-    "id": "7856",
-    "date": "2026-11-04",
+    "id": "6163",
+    "date": "2026-11-06",
     "text_clauses": [
-     11
+     12
     ],
     "parsed": [
-     11
+     12
     ],
     "ok": true
    },
    {
-    "id": "4991",
-    "date": "2026-08-11",
-    "text_clauses": [
-     6
-    ],
-    "parsed": [
-     6
-    ],
-    "ok": true
-   },
-   {
-    "id": "76101",
-    "date": "2026-09-09",
+    "id": "729186",
+    "date": "2026-12-15",
     "text_clauses": [
      1
     ],
@@ -119,51 +106,62 @@
     "ok": false
    },
    {
-    "id": "1569",
-    "date": "2026-10-28",
+    "id": "4909",
+    "date": "2026-12-02",
     "text_clauses": [
-     2
+     5
     ],
     "parsed": [
-     2
+     5
     ],
     "ok": true
    },
    {
-    "id": "2221",
-    "date": "2026-12-10",
+    "id": "3529",
+    "date": "2026-11-05",
     "text_clauses": [
-     2
+     11
     ],
     "parsed": [
-     2
+     11
     ],
     "ok": true
    },
    {
-    "id": "15952",
+    "id": "6187",
+    "date": "2026-08-13",
+    "text_clauses": [
+     6
+    ],
+    "parsed": [
+     6
+    ],
+    "ok": true
+   },
+   {
+    "id": "69571",
+    "date": "2026-12-09",
+    "text_clauses": [
+     1
+    ],
+    "parsed": [],
+    "ok": false
+   },
+   {
+    "id": "1815",
+    "date": "2026-11-24",
+    "text_clauses": [
+     13
+    ],
+    "parsed": [
+     13
+    ],
+    "ok": true
+   },
+   {
+    "id": "4979",
     "date": "2026-12-03",
     "text_clauses": [
-     1
-    ],
-    "parsed": [],
-    "ok": false
-   },
-   {
-    "id": "6148",
-    "date": "2026-11-25",
-    "text_clauses": [
-     10
-    ],
-    "parsed": [
-     10
-    ],
-    "ok": true
-   },
-   {
-    "id": "1569",
-    "date": "2026-10-19",
-    "text_clauses": [
      13
     ],
     "parsed": [
@@ -172,30 +170,30 @@
     "ok": true
    },
    {
-    "id": "6538",
-    "date": "2026-11-20",
-    "text_clauses": [
-     1
-    ],
-    "parsed": [
-     1
-    ],
-    "ok": true
-   },
-   {
-    "id": "702639",
-    "date": "2026-10-16",
+    "id": "700342",
+    "date": "2026-11-02",
     "text_clauses": [
      1
     ],
     "parsed": [],
     "ok": false
+   },
+   {
+    "id": "6517",
+    "date": "2026-10-21",
+    "text_clauses": [
+     10
+    ],
+    "parsed": [
+     10
+    ],
+    "ok": true
    }
   ],
   "spot_ok": 9
  },
  "flags": {
-  "exdiv_days_tpex": 201,
+  "exdiv_days_tpex": 205,
   "exdiv_sample": [
    "1259 2026-09-17",
    "2035 2026-12-23",
@@ -206,7 +204,7 @@
    "2235 2026-09-24",
    "2235 2026-09-30"
   ],
-  "halt_gaps_tpex": 1383,
+  "halt_gaps_tpex": 1407,
   "halt_sample": [
    "1240 2026-08-26→+2日",
    "1240 2026-09-17→+3日",
@@ -277,6 +275,11 @@
    "2026-12-23": {
     "n": 9,
     "min_pct": 35.14,
+    "with_spread_leg": 0
+   },
+   "2026-12-24": {
+    "n": 12,
+    "min_pct": 35.45,
     "with_spread_leg": 0
    }
   },
