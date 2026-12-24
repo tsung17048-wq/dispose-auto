@@ -53,5 +53,10 @@
   "sha256": "8526f09b0c1706a44533162745aba289a8b7f4a6eb80b6619a2d54d5fd3cbd29",
   "archived": "2026-12-24 13:09:48 UTC",
   "source": "data/live/twse_punish_20261218.json"
+ },
+ "twse_punish_20261218.json.r4": {
+  "sha256": "8526f09b0c1706a44533162745aba289a8b7f4a6eb80b6619a2d54d5fd3cbd29",
+  "archived": "2026-12-24 14:31:56 UTC",
+  "source": "data/live/twse_punish_20261218.json"
  }
 }

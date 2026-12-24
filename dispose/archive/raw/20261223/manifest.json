@@ -68,5 +68,10 @@
   "sha256": "f634d000b32e6eb4c5149c3b4a93d1154dd09008359ee688ff0fa2ed7fdbd177",
   "archived": "2026-12-24 13:09:51 UTC",
   "source": "data/live/twse_quotes_20261223.json"
+ },
+ "tpex_disposal_now_20261223.json.r3": {
+  "sha256": "b662688ee6c89e7b4b23c12874f50167e5ec841b3597476915bde2ec17058123",
+  "archived": "2026-12-24 14:32:01 UTC",
+  "source": "data/live/tpex_disposal_now_20261223.json"
  }
 }
