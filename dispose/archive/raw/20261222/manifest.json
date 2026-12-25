@@ -138,5 +138,20 @@
   "sha256": "4a05b12151da060ee5320d46200345bf9593c15036ec3d5bd0c185384d747f53",
   "archived": "2026-12-25 13:00:37 UTC",
   "source": "data/tpex_raw/q_20261222.json"
+ },
+ "twse_notetrans_20261222.json.r7": {
+  "sha256": "b4cf2ce2b2963f80ec6242d8428f990555f75cf5fb41a136f452385b40b8a42a",
+  "archived": "2026-12-25 14:29:19 UTC",
+  "source": "data/live/twse_notetrans_20261222.json"
+ },
+ "twse_sbl_20261222.json.r7": {
+  "sha256": "005e61f89dc83d2c7331fc3212508c44b6a7d1207f0d154d9cf400e870c576ae",
+  "archived": "2026-12-25 14:29:19 UTC",
+  "source": "data/live/twse_sbl_20261222.json"
+ },
+ "q_20261222.json.r7": {
+  "sha256": "4a05b12151da060ee5320d46200345bf9593c15036ec3d5bd0c185384d747f53",
+  "archived": "2026-12-25 14:29:19 UTC",
+  "source": "data/tpex_raw/q_20261222.json"
  }
 }

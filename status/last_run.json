@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-25 20:55",
+ "run_at": "2026-12-25 22:26",
  "radar": "fail",
  "pairs": "fail",
  "note": "處置雷達：FAIL: 輸出檢查（data.json 已還原成上一版） 配對儀表板：FAIL: 輸出檢查（data.json 已還原）",
