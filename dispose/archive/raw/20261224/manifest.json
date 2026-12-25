@@ -43,5 +43,20 @@
   "sha256": "549d90473622ca9fde6de2de56ea03a49de3ea3e567f5034282596d0a2436ce6",
   "archived": "2026-12-24 13:09:52 UTC",
   "source": "load.py"
+ },
+ "twse_quotes_20261224.json": {
+  "sha256": "879a6220d69c2571b80d1de67c0ac41057c285b33f59282055e1b417f8ace337",
+  "archived": "2026-12-25 13:00:38 UTC",
+  "source": "data/live/twse_quotes_20261224.json"
+ },
+ "twse_pe_20261224.json": {
+  "sha256": "844f6dd972e067c6028a5019a6040ca45666810193fa0b467bd1c9fd3b7a566c",
+  "archived": "2026-12-25 13:00:38 UTC",
+  "source": "data/live/twse_pe_20261224.json"
+ },
+ "tpex_warning_20261224.json.r2": {
+  "sha256": "814f74c950bf1b05626c07e141f224a022ccaad472f5c094c56068d29c3f8680",
+  "archived": "2026-12-25 13:00:38 UTC",
+  "source": "data/live/tpex_warning_20261224.json"
  }
 }

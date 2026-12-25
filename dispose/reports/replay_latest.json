@@ -1,5 +1,5 @@
 {
- "run": "2026-12-24 22:33",
+ "run": "2026-12-25 21:01",
  "passed": true,
  "thresholds": {
   "c1_recall": 0.95,
@@ -65,11 +65,11 @@
  },
  "clauses_twse": {
   "c1": {
-   "tp": 423,
-   "fp": 5,
-   "fn": 21,
-   "precision": 0.9883,
-   "recall": 0.9527
+   "tp": 424,
+   "fp": 6,
+   "fn": 20,
+   "precision": 0.986,
+   "recall": 0.955
   },
   "c2": {
    "tp": 92,
