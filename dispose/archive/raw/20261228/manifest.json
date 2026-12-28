@@ -48,5 +48,10 @@
   "sha256": "6662681b29d9f9bf655d03e6fd999d4c557438930d8a04c5f985df2a26e5187e",
   "archived": "2026-12-28 13:11:21 UTC",
   "source": "load.py"
+ },
+ "q_20261228.json": {
+  "sha256": "e3a9c148bbb59cf107b433a0677cab49009340230b18e140b079de15cdddd5a8",
+  "archived": "2026-12-28 14:35:15 UTC",
+  "source": "data/tpex_raw/q_20261228.json"
  }
 }

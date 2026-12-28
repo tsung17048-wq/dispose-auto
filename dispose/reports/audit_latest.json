@@ -1,18 +1,19 @@
 {
  "calendar": {
   "first": "2026-08-10",
-  "last": "2026-12-24",
-  "trading_days": 94,
+  "last": "2026-12-28",
+  "trading_days": 95,
   "weekday_no_trading": [
    "09/25",
    "09/28",
    "10/09",
    "10/23",
-   "10/26"
+   "10/26",
+   "12/25"
   ]
  },
  "tpex_quotes": {
-  "days": 94,
+  "days": 95,
   "missing": [],
   "min_rows": 857,
   "low_days": []
@@ -25,9 +26,9 @@
  },
  "tpex_attention": {
   "first": "2026-08-10",
-  "days_with_notice": 94,
+  "days_with_notice": 95,
   "trading_days_without_notice": [],
-  "rows": 1671
+  "rows": 1684
  },
  "tpex_disposal": {
   "rows": 168,
@@ -39,10 +40,7 @@
    "2026-11": 32,
    "2026-12": 31
   },
-  "announce_on_non_trading": [
-   "4198 2026-12-28",
-   "5212 2026-12-28"
-  ]
+  "announce_on_non_trading": []
  },
  "twse_attention": {
   "first": "2026-08-10",
@@ -67,72 +65,45 @@
   "c1_recovered_by_merge": 0,
   "spot_check": [
    {
-    "id": "4577",
-    "date": "2026-11-24",
+    "id": "4991",
+    "date": "2026-10-07",
     "text_clauses": [
-     1
+     6
     ],
     "parsed": [
-     1
+     6
     ],
     "ok": true
    },
    {
-    "id": "3629",
-    "date": "2026-09-02",
+    "id": "5314",
+    "date": "2026-08-24",
     "text_clauses": [
-     1
-    ],
-    "parsed": [
-     1
-    ],
-    "ok": true
-   },
-   {
-    "id": "6163",
-    "date": "2026-11-06",
-    "text_clauses": [
-     12
-    ],
-    "parsed": [
-     12
-    ],
-    "ok": true
-   },
-   {
-    "id": "729186",
-    "date": "2026-12-15",
-    "text_clauses": [
-     1
-    ],
-    "parsed": [],
-    "ok": false
-   },
-   {
-    "id": "4909",
-    "date": "2026-12-02",
-    "text_clauses": [
+     1,
      5
     ],
     "parsed": [
+     1,
      5
     ],
     "ok": true
    },
    {
-    "id": "3529",
-    "date": "2026-11-05",
+    "id": "5314",
+    "date": "2026-08-25",
     "text_clauses": [
-     11
+     1,
+     5
     ],
     "parsed": [
-     11
+     1,
+     5
     ],
     "ok": true
    },
    {
     "id": "6187",
-    "date": "2026-08-13",
+    "date": "2026-08-17",
     "text_clauses": [
      6
     ],
@@ -142,61 +113,112 @@
     "ok": true
    },
    {
-    "id": "69571",
+    "id": "8234",
+    "date": "2026-12-21",
+    "text_clauses": [
+     3,
+     4
+    ],
+    "parsed": [
+     3,
+     4
+    ],
+    "ok": true
+   },
+   {
+    "id": "4533",
+    "date": "2026-12-16",
+    "text_clauses": [
+     13
+    ],
+    "parsed": [
+     13
+    ],
+    "ok": true
+   },
+   {
+    "id": "6221",
+    "date": "2026-09-16",
+    "text_clauses": [
+     1,
+     3
+    ],
+    "parsed": [
+     1,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "id": "3558",
+    "date": "2026-12-23",
+    "text_clauses": [
+     1,
+     3
+    ],
+    "parsed": [
+     1,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "id": "6148",
+    "date": "2026-11-13",
+    "text_clauses": [
+     1,
+     4
+    ],
+    "parsed": [
+     1,
+     4
+    ],
+    "ok": true
+   },
+   {
+    "id": "704106",
+    "date": "2026-12-24",
+    "text_clauses": [
+     1
+    ],
+    "parsed": [],
+    "ok": false
+   },
+   {
+    "id": "6865",
     "date": "2026-12-09",
     "text_clauses": [
-     1
-    ],
-    "parsed": [],
-    "ok": false
-   },
-   {
-    "id": "1815",
-    "date": "2026-11-24",
-    "text_clauses": [
-     13
+     1,
+     3,
+     4
     ],
     "parsed": [
-     13
+     1,
+     3,
+     4
     ],
     "ok": true
    },
    {
-    "id": "4979",
-    "date": "2026-12-03",
+    "id": "7717",
+    "date": "2026-12-17",
     "text_clauses": [
+     6,
+     10,
      13
     ],
     "parsed": [
+     6,
+     10,
      13
-    ],
-    "ok": true
-   },
-   {
-    "id": "700342",
-    "date": "2026-11-02",
-    "text_clauses": [
-     1
-    ],
-    "parsed": [],
-    "ok": false
-   },
-   {
-    "id": "6517",
-    "date": "2026-10-21",
-    "text_clauses": [
-     10
-    ],
-    "parsed": [
-     10
     ],
     "ok": true
    }
   ],
-  "spot_ok": 9
+  "spot_ok": 11
  },
  "flags": {
-  "exdiv_days_tpex": 205,
+  "exdiv_days_tpex": 206,
   "exdiv_sample": [
    "1259 2026-09-17",
    "2035 2026-12-23",
@@ -207,7 +229,7 @@
    "2235 2026-09-24",
    "2235 2026-09-30"
   ],
-  "halt_gaps_tpex": 1407,
+  "halt_gaps_tpex": 1428,
   "halt_sample": [
    "1240 2026-08-26→+2日",
    "1240 2026-09-17→+3日",
@@ -283,6 +305,11 @@
    "2026-12-24": {
     "n": 12,
     "min_pct": 35.45,
+    "with_spread_leg": 0
+   },
+   "2026-12-28": {
+    "n": 6,
+    "min_pct": 39.73,
     "with_spread_leg": 0
    }
   },

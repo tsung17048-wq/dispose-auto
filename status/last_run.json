@@ -1,10 +1,10 @@
 {
- "run_at": "2026-12-28 21:03",
- "radar": "fail",
+ "run_at": "2026-12-28 22:30",
+ "radar": "ok",
  "pairs": "ok",
- "note": "處置雷達：FAIL: 輸出檢查（data.json 已還原成上一版）",
- "radar_asof": "2026-12-24",
+ "note": "",
+ "radar_asof": "2026-12-28",
  "pairs_asof": "2026-12-28",
- "radar_ok_at": "2026-12-23 21:00",
- "pairs_ok_at": "2026-12-28 21:03"
+ "radar_ok_at": "2026-12-28 22:30",
+ "pairs_ok_at": "2026-12-28 22:30"
 }

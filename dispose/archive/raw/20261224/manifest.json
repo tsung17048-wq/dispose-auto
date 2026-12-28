@@ -68,5 +68,10 @@
   "sha256": "814f74c950bf1b05626c07e141f224a022ccaad472f5c094c56068d29c3f8680",
   "archived": "2026-12-28 13:11:19 UTC",
   "source": "data/live/tpex_warning_20261224.json"
+ },
+ "tpex_warning_20261224.json.r5": {
+  "sha256": "814f74c950bf1b05626c07e141f224a022ccaad472f5c094c56068d29c3f8680",
+  "archived": "2026-12-28 14:35:14 UTC",
+  "source": "data/live/tpex_warning_20261224.json"
  }
 }
