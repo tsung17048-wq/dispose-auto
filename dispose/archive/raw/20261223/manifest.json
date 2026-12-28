@@ -83,5 +83,10 @@
   "sha256": "b662688ee6c89e7b4b23c12874f50167e5ec841b3597476915bde2ec17058123",
   "archived": "2026-12-25 14:29:21 UTC",
   "source": "data/live/tpex_disposal_now_20261223.json"
+ },
+ "tpex_disposal_now_20261223.json.r6": {
+  "sha256": "b662688ee6c89e7b4b23c12874f50167e5ec841b3597476915bde2ec17058123",
+  "archived": "2026-12-28 13:11:18 UTC",
+  "source": "data/live/tpex_disposal_now_20261223.json"
  }
 }

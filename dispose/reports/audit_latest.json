@@ -18,7 +18,7 @@
   "low_days": []
  },
  "twse_quotes": {
-  "days": 94,
+  "days": 95,
   "missing": [],
   "partial_days": 0,
   "note": "上市行情：證交所官方 MI_INDEX 全市場日行情（4/1 起，雲端每日抓）；FinMind 只比對不入庫"
@@ -30,22 +30,25 @@
   "rows": 1671
  },
  "tpex_disposal": {
-  "rows": 166,
+  "rows": 168,
   "manual": 0,
   "by_month": {
    "2026-08": 30,
    "2026-09": 32,
    "2026-10": 43,
    "2026-11": 32,
-   "2026-12": 29
+   "2026-12": 31
   },
-  "announce_on_non_trading": []
+  "announce_on_non_trading": [
+   "4198 2026-12-28",
+   "5212 2026-12-28"
+  ]
  },
  "twse_attention": {
   "first": "2026-08-10",
-  "days_with_notice": 94,
+  "days_with_notice": 95,
   "trading_days_without_notice": [],
-  "rows": 1503
+  "rows": 1513
  },
  "twse_disposal": {
   "rows": 104,
