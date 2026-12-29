@@ -1,0 +1,27 @@
+{
+ "tpex_margin_mark_20261230.json": {
+  "sha256": "1f87ae60cdc30c823875f28080b4cb5d0cb4ff7c88fdef3a16abe7d15a0b23cd",
+  "archived": "2026-12-29 19:55:54 UTC",
+  "source": "data/live/tpex_margin_mark_20261230.json"
+ },
+ "twse_notetrans_20261230.json": {
+  "sha256": "410a226934b4e9ae607f74f39e7006898d5aa178bf06ea2bb79a6e79c2fc5a1f",
+  "archived": "2026-12-29 19:55:54 UTC",
+  "source": "data/live/twse_notetrans_20261230.json"
+ },
+ "twse_sbl_20261230.json": {
+  "sha256": "66072a58d3d275c40f7681d025f9296897a5834d93799463fae596031995b53d",
+  "archived": "2026-12-29 19:55:54 UTC",
+  "source": "data/live/twse_sbl_20261230.json"
+ },
+ "twse_notice_20261230.json": {
+  "sha256": "f8ed487e48fa06d9f726360810bdb9391d2d63954f92a117b015259645f60870",
+  "archived": "2026-12-29 19:55:54 UTC",
+  "source": "data/live/twse_notice_20261230.json"
+ },
+ "q_20261230.json": {
+  "sha256": "72c8bd847b385db1d6ec29722d1d88b30bc3f3ee72eb492c747394b160ce4d24",
+  "archived": "2026-12-29 19:55:54 UTC",
+  "source": "data/tpex_raw/q_20261230.json"
+ }
+}

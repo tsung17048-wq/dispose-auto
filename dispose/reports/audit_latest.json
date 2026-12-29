@@ -1,8 +1,8 @@
 {
  "calendar": {
   "first": "2026-08-10",
-  "last": "2026-12-28",
-  "trading_days": 95,
+  "last": "2026-12-29",
+  "trading_days": 96,
   "weekday_no_trading": [
    "09/25",
    "09/28",
@@ -13,40 +13,40 @@
   ]
  },
  "tpex_quotes": {
-  "days": 95,
+  "days": 96,
   "missing": [],
   "min_rows": 857,
   "low_days": []
  },
  "twse_quotes": {
-  "days": 95,
+  "days": 96,
   "missing": [],
   "partial_days": 0,
   "note": "上市行情：證交所官方 MI_INDEX 全市場日行情（4/1 起，雲端每日抓）；FinMind 只比對不入庫"
  },
  "tpex_attention": {
   "first": "2026-08-10",
-  "days_with_notice": 95,
+  "days_with_notice": 96,
   "trading_days_without_notice": [],
-  "rows": 1684
+  "rows": 1699
  },
  "tpex_disposal": {
-  "rows": 168,
+  "rows": 171,
   "manual": 0,
   "by_month": {
    "2026-08": 30,
    "2026-09": 32,
    "2026-10": 43,
    "2026-11": 32,
-   "2026-12": 31
+   "2026-12": 34
   },
   "announce_on_non_trading": []
  },
  "twse_attention": {
   "first": "2026-08-10",
-  "days_with_notice": 95,
+  "days_with_notice": 96,
   "trading_days_without_notice": [],
-  "rows": 1513
+  "rows": 1525
  },
  "twse_disposal": {
   "rows": 104,
@@ -65,8 +65,8 @@
   "c1_recovered_by_merge": 0,
   "spot_check": [
    {
-    "id": "4991",
-    "date": "2026-10-07",
+    "id": "4971",
+    "date": "2026-08-20",
     "text_clauses": [
      6
     ],
@@ -76,108 +76,21 @@
     "ok": true
    },
    {
-    "id": "5314",
-    "date": "2026-08-24",
+    "id": "8099",
+    "date": "2026-11-04",
     "text_clauses": [
      1,
-     5
+     2
     ],
     "parsed": [
      1,
-     5
+     2
     ],
     "ok": true
    },
    {
-    "id": "5314",
-    "date": "2026-08-25",
-    "text_clauses": [
-     1,
-     5
-    ],
-    "parsed": [
-     1,
-     5
-    ],
-    "ok": true
-   },
-   {
-    "id": "6187",
-    "date": "2026-08-17",
-    "text_clauses": [
-     6
-    ],
-    "parsed": [
-     6
-    ],
-    "ok": true
-   },
-   {
-    "id": "8234",
-    "date": "2026-12-21",
-    "text_clauses": [
-     3,
-     4
-    ],
-    "parsed": [
-     3,
-     4
-    ],
-    "ok": true
-   },
-   {
-    "id": "4533",
-    "date": "2026-12-16",
-    "text_clauses": [
-     13
-    ],
-    "parsed": [
-     13
-    ],
-    "ok": true
-   },
-   {
-    "id": "6221",
-    "date": "2026-09-16",
-    "text_clauses": [
-     1,
-     3
-    ],
-    "parsed": [
-     1,
-     3
-    ],
-    "ok": true
-   },
-   {
-    "id": "3558",
-    "date": "2026-12-23",
-    "text_clauses": [
-     1,
-     3
-    ],
-    "parsed": [
-     1,
-     3
-    ],
-    "ok": true
-   },
-   {
-    "id": "6148",
-    "date": "2026-11-13",
-    "text_clauses": [
-     1,
-     4
-    ],
-    "parsed": [
-     1,
-     4
-    ],
-    "ok": true
-   },
-   {
-    "id": "704106",
-    "date": "2026-12-24",
+    "id": "76101",
+    "date": "2026-09-10",
     "text_clauses": [
      1
     ],
@@ -185,40 +98,113 @@
     "ok": false
    },
    {
-    "id": "6865",
-    "date": "2026-12-09",
+    "id": "3081",
+    "date": "2026-12-18",
     "text_clauses": [
-     1,
-     3,
-     4
+     6
     ],
     "parsed": [
-     1,
-     3,
-     4
+     6
     ],
     "ok": true
    },
    {
-    "id": "7717",
-    "date": "2026-12-17",
+    "id": "700811",
+    "date": "2026-08-20",
+    "text_clauses": [
+     1
+    ],
+    "parsed": [],
+    "ok": false
+   },
+   {
+    "id": "3529",
+    "date": "2026-12-04",
+    "text_clauses": [
+     1,
+     11
+    ],
+    "parsed": [
+     1,
+     11
+    ],
+    "ok": true
+   },
+   {
+    "id": "3081",
+    "date": "2026-10-15",
+    "text_clauses": [
+     11
+    ],
+    "parsed": [
+     11
+    ],
+    "ok": true
+   },
+   {
+    "id": "6207",
+    "date": "2026-10-21",
+    "text_clauses": [
+     13
+    ],
+    "parsed": [
+     13
+    ],
+    "ok": true
+   },
+   {
+    "id": "3441",
+    "date": "2026-09-18",
     "text_clauses": [
      6,
-     10,
      13
     ],
     "parsed": [
      6,
-     10,
      13
+    ],
+    "ok": true
+   },
+   {
+    "id": "5465",
+    "date": "2026-09-29",
+    "text_clauses": [
+     1,
+     3
+    ],
+    "parsed": [
+     1,
+     3
+    ],
+    "ok": true
+   },
+   {
+    "id": "2221",
+    "date": "2026-11-10",
+    "text_clauses": [
+     13
+    ],
+    "parsed": [
+     13
+    ],
+    "ok": true
+   },
+   {
+    "id": "3624",
+    "date": "2026-10-02",
+    "text_clauses": [
+     10
+    ],
+    "parsed": [
+     10
     ],
     "ok": true
    }
   ],
-  "spot_ok": 11
+  "spot_ok": 10
  },
  "flags": {
-  "exdiv_days_tpex": 206,
+  "exdiv_days_tpex": 208,
   "exdiv_sample": [
    "1259 2026-09-17",
    "2035 2026-12-23",
@@ -229,7 +215,7 @@
    "2235 2026-09-24",
    "2235 2026-09-30"
   ],
-  "halt_gaps_tpex": 1428,
+  "halt_gaps_tpex": 1447,
   "halt_sample": [
    "1240 2026-08-26→+2日",
    "1240 2026-09-17→+3日",
@@ -310,6 +296,11 @@
    "2026-12-28": {
     "n": 6,
     "min_pct": 39.73,
+    "with_spread_leg": 0
+   },
+   "2026-12-29": {
+    "n": 8,
+    "min_pct": 35.36,
     "with_spread_leg": 0
    }
   },
