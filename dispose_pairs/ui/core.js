@@ -1,7 +1,7 @@
 // 處置配對統計核心：瀏覽器與 node（build.js）共用同一份，數字只有一個來源。
 // R[code][i] = 第 i 個交易日漲跌幅，單位 0.01%（null = 無資料/停牌）。
 var PC = (function () {
-  var NORMAL = 240, PRE = 3, POST = 3, MINN = 60, ZWIN = 6;
+  var NORMAL = 60, PRE = 3, POST = 3, MINN = 20, ZWIN = 6;
   function pairs(a, b, i0, i1) {
     var x = [], y = [];
     for (var i = Math.max(0, i0); i <= i1; i++) {
@@ -31,7 +31,7 @@ var PC = (function () {
   function peers(D, code, iT, opt) {
     opt = opt || {}; var minVol = opt.minVol == null ? 100 : opt.minVol, top = opt.top || 8;
     var a = D.R[code]; if (!a) return [];
-    // rolling：查詢頁用「最近 240 個交易日（含當天）」每天滾動；事件用公告日前的平常期 T−242~T−3
+    // rolling：查詢頁用「最近 60 個交易日（含當天）」每天滾動；事件用公告日前的平常期 T−62~T−3
     var out = [], i0 = opt.rolling ? iT - NORMAL + 1 : iT - PRE - NORMAL + 1, i1 = opt.rolling ? iT : iT - PRE;
     for (var c in D.ssf) {
       if (c === code || !D.R[c]) continue;
