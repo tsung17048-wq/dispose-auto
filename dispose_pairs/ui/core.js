@@ -31,7 +31,8 @@ var PC = (function () {
   function peers(D, code, iT, opt) {
     opt = opt || {}; var minVol = opt.minVol == null ? 100 : opt.minVol, top = opt.top || 8;
     var a = D.R[code]; if (!a) return [];
-    var out = [], i0 = iT - PRE - NORMAL + 1, i1 = iT - PRE;
+    // rolling：查詢頁用「最近 240 個交易日（含當天）」每天滾動；事件用公告日前的平常期 T−242~T−3
+    var out = [], i0 = opt.rolling ? iT - NORMAL + 1 : iT - PRE - NORMAL + 1, i1 = opt.rolling ? iT : iT - PRE;
     for (var c in D.ssf) {
       if (c === code || !D.R[c]) continue;
       if (volEq(D.ssf[c]) < minVol) continue;
