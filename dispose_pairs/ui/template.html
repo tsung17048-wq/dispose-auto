@@ -78,7 +78,7 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mut)}
 <label style="color:#cfe3dc">股票代號或名稱<input id="q" list="dl" placeholder="例如 6285" style="width:200px"></label>
 <label style="color:#cfe3dc">統計期間<select id="np" style="width:120px"><option value="30" selected>30 日</option><option value="60">60 日</option><option value="120">120 日</option><option value="240">240 日</option></select></label>
 <label style="color:#cfe3dc">期貨日均量 ≥（標準口）<input id="mv" type="number" value="100" min="0" step="50" style="width:110px"></label>
-<label class="ck" style="color:#fff"><input id="si" type="checkbox"> 只看同產業</label>
+<label class="ck" style="color:#fff"><input id="si" type="checkbox" checked> 只看同題材</label>
 <button id="go">查詢</button>
 </div>
 <div id="hname" style="font-size:18px;color:#cfe3dc">—</div>
@@ -152,6 +152,7 @@ let D,cur=null,peer=null,FULL=null;
 function full(){if(FULL)return FULL;FULL=[];for(const ev of D.events){const iT=D.idx[ev.ann];if(iT==null||iT<PC.N()+PC.PRE||!D.R[ev.code])continue;const p=PC.peers(D,ev.code,iT,{top:1})[0];if(!p)continue;const o=PC.eventStats(D,ev,p.code);if(o){o.pr0=p.r;FULL.push(o)}}return FULL}
 function grp(m,o,minR){const L=full().filter(x=>(m==='全部'||x.mkt===m)&&(o==='全部'||x.off===o)&&x.pr0>=minR);return{g:PC.pool(D,L),L}}
 const nm=c=>D.stocks[c]?D.stocks[c].n:c;
+const thCell=(c,x)=>{const sh=PC.shareTheme(D,x,c),all=PC.themes(D,x),tip=esc((all.join('、')||'無資料')+'｜證交所產業：'+ind(x));const mid=t=>t.split('·')[1];return sh.length?`<td class="l" title="${tip}">${esc(sh.map(mid).join('、'))}</td>`:`<td class="l" title="${tip}" style="color:#7d8b87">${esc(all.length?mid(all[0])+'（不同題材）':ind(x))}</td>`};
 const ind=c=>D.stocks[c]?IND[D.stocks[c].ind]||D.stocks[c].ind:'';
 const cls=l=>l==='發散'?'div':l==='收斂'?'conv':l==='正常'?'norm':'stall';
 const lastI=()=>D.dates.length-1;
@@ -162,7 +163,7 @@ function run(){
   const c=find($('q').value);
   if(!c){$('hname').textContent='找不到這檔股票（只收上市櫃普通股，且需有 20 天以上行情）';return}
   cur=c;try{localStorage.setItem('pd_q',c)}catch(e){}
-  const opt={minVol:+$('mv').value||0,sameInd:$('si').checked,top:8,rolling:true};
+  const opt={minVol:+$('mv').value||0,sameTheme:$('si').checked,top:8,rolling:true};
   const ps=PC.peers(D,c,lastI(),opt);
   ps.forEach(p=>p.st=PC.state(D,c,p.code));
   peer=ps[0]?ps[0].code:null;
@@ -180,8 +181,8 @@ function drawHero(c,ps){
 }
 function ssfTxt(c){const s=D.ssf[c];if(!s)return'—';return[s.std&&`${s.std.k} ${s.std.sh}股`,s.small&&`小${s.small.k} ${s.small.sh}股`].filter(Boolean).join('、')}
 function drawPeers(c,ps){
-  $('tp').innerHTML=`<thead><tr><th class="l">對手</th><th class="l">產業</th><th>相關</th><th>跟漲比</th><th class="l">現在</th><th>偏離</th><th>近6日價差</th><th class="l">股期</th><th>期貨日均量</th><th>未平倉</th></tr></thead><tbody>`+
-  ps.map(p=>{const s=D.ssf[p.code],v=PC.volEq(s),oi=(s.std?s.std.oi:0)+(s.small?s.small.oi/20:0);return`<tr data-c="${esc(p.code)}" class="${p.code===peer?'sel':''}"><td class="l">${esc(p.code)} ${esc(nm(p.code))}</td><td class="l">${esc(ind(p.code))}${ind(p.code)===ind(c)?' ●':''}</td><td>${pct(p.r)}${nn(p.n)}</td><td>${f2(p.b)}</td><td class="l"><span class="tag ${cls(p.st.label)}">${p.st.label}</span></td><td>${p.st.z.toFixed(1)}σ</td><td>${sg(p.st.cur)}</td><td class="l">${esc(ssfTxt(p.code))}</td><td>${Math.round(v)}</td><td>${Math.round(oi)}</td></tr>`}).join('')+'</tbody>';
+  $('tp').innerHTML=`<thead><tr><th class="l">對手</th><th class="l">同題材（櫃買產業價值鏈）</th><th>相關</th><th>跟漲比</th><th class="l">現在</th><th>偏離</th><th>近6日價差</th><th class="l">股期</th><th>期貨日均量</th><th>未平倉</th></tr></thead><tbody>`+
+  ps.map(p=>{const s=D.ssf[p.code],v=PC.volEq(s),oi=(s.std?s.std.oi:0)+(s.small?s.small.oi/20:0);return`<tr data-c="${esc(p.code)}" class="${p.code===peer?'sel':''}"><td class="l">${esc(p.code)} ${esc(nm(p.code))}</td>${thCell(c,p.code)}<td>${pct(p.r)}${nn(p.n)}</td><td>${f2(p.b)}</td><td class="l"><span class="tag ${cls(p.st.label)}">${p.st.label}</span></td><td>${p.st.z.toFixed(1)}σ</td><td>${sg(p.st.cur)}</td><td class="l">${esc(ssfTxt(p.code))}</td><td>${Math.round(v)}</td><td>${Math.round(oi)}</td></tr>`}).join('')+'</tbody>';
   $('tp').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{peer=tr.dataset.c;drawHero(c,ps);drawPeers(c,ps);drawEvents()});
 }
 function drawInfo(c){
@@ -190,6 +191,7 @@ function drawInfo(c){
   if(D.att[c])a.push(`近兩週注意日：${esc(D.att[c].join('、'))}`);
   if(D.stop[c])a.push(`停券：${esc(D.stop[c])}`);
   if(D.evday[c])a.push(`除權息：${esc(D.evday[c].join('、'))}`);
+  if(PC.themes(D,c).length)a.push(`題材：${esc(PC.themes(D,c).join('、'))}`);
   if(D.ssf[c])a.push(`本身股期：${esc(ssfTxt(c))}`);
   const n=D.events.filter(e=>e.code===c).length;
   a.push(`新制處置 ${n} 次`);
@@ -249,7 +251,7 @@ function drawLogic(){
 <dt>每日漲跌幅</dt><dd>當日漲跌價差 ÷ 前一日參考價（＝收盤 − 漲跌價差）。用交易所公布的漲跌，除權息日不會被誤算成大跌。上市來自證交所每日收盤行情（MI_INDEX），上櫃來自櫃買中心每日行情（處置雷達的資料庫，唯讀）。</dd>
 <dt>時段切法（T＝處置公告日）</dt><dd>平常期＝T−${PC.N()+2} 到 T−3 共 ${PC.N()} 個交易日（頁面上方可切換 30／60／120／240 日，預設 30）；進處置前 3 天＝T−2、T−1、T；處置期間＝公告的起訖日每一天；出關後 3 天＝處置迄日後 3 個交易日。</dd>
 <dt>相關（以百分比顯示）</dt><dd>兩檔同一天的每日漲跌幅算皮爾森相關係數，0.82 顯示 82%。某一天任一檔沒有行情就跳過。查詢頁的對手相關用最近 ${PC.N()} 個交易日（含最新一天），每天滾動重算；事件表與全市場彙總用該次公告日往前的平常期 T−${PC.N()+2}~T−3（避開進處置前 3 天的急漲）。前 3 天、出關 3 天只有 3 個點，單一事件的數字很不穩，要看彙總表裡串起所有事件的版本。</dd>
-<dt>對手怎麼挑</dt><dd>在有股票期貨（期交所股票期貨交易標的，只含普通股）且期貨日均量 ≥ 門檻的股票裡，取相關最高者（查詢頁用最近 ${PC.N()} 日滾動相關，歷史事件用公告前平常期相關）。期貨量＝近 ${D.fut_days} 個交易日、所有到期月份、一般＋盤後合計的日均口數，小型股期以 20 口折 1 口標準契約（100 股 vs 2000 股）。全市場彙總固定用門檻 100 口、每次事件取第 1 名；可再用「對手平常期相關 ≥」篩掉找不到像樣對手的事件（預設 50%，查詢頁的同類彙總也用 50%）。單一事件的相關、跟漲比在少於 3 天時不顯示。</dd>
+<dt>對手怎麼挑</dt><dd>題材＝櫃買中心「產業價值鏈資訊平台」（官方，上市上櫃都有）的產業鏈・類別，一檔可屬多個，例如 通信網路・網路設備；勾「只看同題材」時只留至少共有一個類別的對手（資料日 ${esc(D.ic_asof||"—")}，每 30 天重抓）。在有股票期貨（期交所股票期貨交易標的，只含普通股）且期貨日均量 ≥ 門檻的股票裡，取相關最高者（查詢頁用最近 ${PC.N()} 日滾動相關，歷史事件用公告前平常期相關）。期貨量＝近 ${D.fut_days} 個交易日、所有到期月份、一般＋盤後合計的日均口數，小型股期以 20 口折 1 口標準契約（100 股 vs 2000 股）。全市場彙總固定用門檻 100 口、每次事件取第 1 名；可再用「對手平常期相關 ≥」篩掉找不到像樣對手的事件（預設 50%，查詢頁的同類彙總也用 50%）。單一事件的相關、跟漲比在少於 3 天時不顯示。</dd>
 <dt>累積價差</dt><dd>每天的（處置股漲跌幅 − 對手漲跌幅）相加，公告日收盤歸零：公告後往後累加，公告前往回扣。單位 %，四捨五入成整數（+5 表示處置股比對手多漲約 5%）。採相加不採複利，和交易所算「6 日累積漲跌幅」的方式一致。</dd>
 <dt>跟漲比</dt><dd>處置股漲跌幅對對手漲跌幅做迴歸的斜率（共變異數 ÷ 對手變異數）：對手漲 1%，這檔平均跟漲多少 %。</dd>
 <dt>收斂比例</dt><dd>公告日價差＝進處置前 3 天累積出來的價差（以平常期最後一天為 0）。出關後第 3 天再用同一個基準量一次，絕對值比公告日小就算收斂一次。顯示「收斂次數／已走完出關後 3 天的事件數」。</dd>

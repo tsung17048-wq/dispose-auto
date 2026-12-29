@@ -22,6 +22,12 @@ const slim = rows.map(o => ({ code: o.code, peer: o.peer, ann: o.ann, mkt: o.mkt
 fs.writeFileSync(B + '/data/evrows.json', JSON.stringify({ pooled: groups, evrows: slim }));
 const out = Object.assign({}, D);
 delete out.idx;
+// 題材＝櫃買中心產業價值鏈（官方）的「產業鏈·類別」，一檔可多個（2026-12-29 用戶要同題材）
+try {
+  const ic = JSON.parse(fs.readFileSync(B + '/data/ic_chain.json', 'utf8'));
+  out.ic = {}; out.ic_asof = ic.asof;
+  for (const c in D.stocks) if (ic.map[c]) out.ic[c] = [...new Set(ic.map[c].map(t => t[0] + '·' + t[1]))];
+} catch (e) { console.error('ic_chain.json 讀不到，題材欄留空', e.message); }
 fs.writeFileSync(B + '/data/data.json', JSON.stringify(out));
 const tpl = fs.readFileSync(B + '/ui/template.html', 'utf8');
 fs.writeFileSync(B + '/ui/index.html', tpl.replace('/*CORE*/', () => fs.readFileSync(B + '/ui/core.js', 'utf8')));

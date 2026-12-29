@@ -2,6 +2,8 @@
 // R[code][i] = 第 i 個交易日漲跌幅，單位 0.01%（null = 無資料/停牌）。
 var PC = (function () {
   var NORMAL = 30, PRE = 3, POST = 3, MINN = 20, ZWIN = 6;   // NORMAL＝統計期間（交易日），頁面可切換 30/60/120/240
+  function themes(D, c) { return (D.ic && D.ic[c]) || []; }
+  function shareTheme(D, a, b) { var B = themes(D, b); return themes(D, a).filter(function (t) { return B.indexOf(t) >= 0; }); }
   function setN(n) { NORMAL = n; MINN = Math.max(20, Math.round(n / 4)); }
   function N() { return NORMAL; }
   function pairs(a, b, i0, i1) {
@@ -39,6 +41,7 @@ var PC = (function () {
       if (c === code || !D.R[c]) continue;
       if (volEq(D.ssf[c]) < minVol) continue;
       if (opt.sameInd && D.stocks[c] && D.stocks[code] && D.stocks[c].ind !== D.stocks[code].ind) continue;
+      if (opt.sameTheme && !shareTheme(D, c, code).length) continue;
       var s = seg(a, D.R[c], i0, i1);
       if (s.n >= MINN && s.r != null) out.push({ code: c, r: s.r, b: s.b, n: s.n });
     }
@@ -119,6 +122,6 @@ var PC = (function () {
     return g;
   }
   function prep(D) { D.idx = {}; D.dates.forEach(function (d, i) { D.idx[d] = i; }); return D; }
-  return { setN: setN, N: N, peers: peers, eventStats: eventStats, state: state, pool: pool, prep: prep, volEq: volEq, NORMAL: NORMAL, PRE: PRE, POST: POST, ZWIN: ZWIN };
+  return { themes: themes, shareTheme: shareTheme, setN: setN, N: N, peers: peers, eventStats: eventStats, state: state, pool: pool, prep: prep, volEq: volEq, NORMAL: NORMAL, PRE: PRE, POST: POST, ZWIN: ZWIN };
 })();
 if (typeof module !== 'undefined') module.exports = PC;
