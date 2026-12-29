@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-style="G"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>處置雷達</title>
+<meta name="claude:search" content="台股處置股工具：處置中與出關名單、8/10 新制處置期間到出關後 3 天的每日漲跌統計，以及處置配對儀表板（股期對手相關性、發散或收斂、事件分段統計、股票期貨資料表）。分頁式深色數據儀表板。">
 <meta name="description" content="台股處置股工具，上市與上櫃。每天盤後更新，列出下個交易日可能進處置的股票和門檻價、處置中與出關日、新制處置逐日漲跌與上漲機率，並可輸入假設收盤價試算。">
 <meta name="theme-color" content="#151922">
 <style>
@@ -122,7 +123,7 @@ td.zP{background:var(--jail-bg)}td.zX{background:var(--out-bg)}
 <body>
 <header><div class="w"><div class="top" id="top"></div><nav role="tablist" id="tabs"></nav></div></header>
 <main class="w"><div id="stale"></div>
-<section id="today"></section><section id="risk" hidden></section><section id="jail" hidden></section><section id="stats" hidden></section><section id="stock" hidden></section>
+<section id="today" hidden></section><section id="risk" hidden></section><section id="jail"></section><section id="pairs" hidden></section><section id="stats" hidden></section><section id="stock" hidden></section>
 <section id="recon" hidden></section><section id="rules" hidden></section><section id="broker" hidden></section>
 </main>
 <script>
@@ -145,15 +146,17 @@ const T=(heads,rows,empty='沒有')=>`<table class="st"><thead><tr>${heads.map(h
 const mq=matchMedia('(max-width:760px)');
 
 /* ---------- 分頁 ---------- */
-const TABS=[['today','今日','今日'],['risk','可能進處置','可能處置'],['jail','處置中／出關','處置中'],['stats','統計','統計'],['stock','個股試算','試算']];
-const MORE=[['recon','對帳'],['rules','規則測試'],['broker','隔日衝分點']];
+// 2026-12-29：「可能進處置」預測、個股試算、對帳、規則測試停用（名單和預測改看注意王）；併入配對儀表板。
+const TABS=[['jail','處置中／出關','處置中'],['stats','處置統計','統計'],['pairs','配對儀表板','配對']];
+const MORE=[['broker','隔日衝分點']];
 const ALL=[...TABS,...MORE].map(t=>t[0]);
-const visited=[];let goingBack=false,cur='today',status='載入中…',fail=false;
+const visited=[];let goingBack=false,cur='jail',status='載入中…',fail=false;
 function chrome(){const ph=mq.matches,inMore=MORE.find(m=>m[0]===cur);
  const more=`<div class="morebox"><button type="button" class="${ph?'btn':''}" id="moreB" aria-haspopup="true" aria-expanded="false" ${!ph&&inMore?'aria-selected="true"':''}>${inMore?inMore[1]:'更多'} ▾</button><div class="menu" id="menu" hidden>${MORE.map(([k,t])=>`<button type="button" data-tab="${k}">${t}</button>`).join('')}</div></div>`;
  $('top').innerHTML=`${visited.length>1?`<button type="button" class="back" id="back" aria-label="上一頁">←${ph?'':' 上一頁'}</button>`:''}<h1>處置雷達</h1><span class="status ${fail?'fail':''}"><i></i><span>${status}</span></span>${ph?more:''}`;
  $('tabs').innerHTML=TABS.map(([k,t,s])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===cur}">${ph?s:t}</button>`).join('')+(ph?'':more);}
-function show(id){if(id==='axis')id='today';if(!ALL.includes(id))id='today';
+function show(id){if(!ALL.includes(id))id='jail';
+ if(id==='pairs'&&!$('pairs').dataset.on){$('pairs').dataset.on=1;$('pairs').innerHTML='<iframe src="pairs.html" title="處置配對儀表板" style="display:block;width:100%;height:calc(100vh - 130px);min-height:640px;border:0;background:#fff"></iframe>';}
  if(goingBack)goingBack=false;else if(visited.length>1&&visited[visited.length-2]===id)visited.pop();else if(visited[visited.length-1]!==id)visited.push(id);
  cur=id;for(const k of ALL)$(k).hidden=k!==id;chrome();}
 function go(id){if(location.hash.slice(1)===id)show(id);else location.hash=id;}
@@ -176,7 +179,7 @@ function render(D){
  const upd=isNaN(bt)?esc(D.built):new Date(bt+8*3600e3).toISOString().slice(5,16).replace('-','/').replace('T',' ');
  const W=[];for(const[k,v]of Object.entries(D.src_dates||{}))if(!v||v<D.asof)W.push(`${SN[k]||k} 停在 ${v||'沒有資料'}`);
  const tp=new Date(Date.now()+8*3600e3).toISOString(),today=tp.slice(0,10),hr=+tp.slice(11,13);
- if(today>D.next_day||(today===D.next_day&&hr>=22))W.push(`預測的 ${N} 已經收盤，但資料還停在 ${A0}，這次的更新可能失敗了，價位不要直接用`);
+ if(today>D.next_day||(today===D.next_day&&hr>=22))W.push(`${N} 已經收盤，但資料還停在 ${A0}，這次的更新可能失敗了`);
  status=`${A0} 收盤 · ${upd} 更新`;fail=!!W.length;chrome();
  if(W.length)$('stale').innerHTML=`<div class="stale"><b class="maybe">資料可能過期：</b>${esc(W.join('；'))}。</div>`;
  fetch('../status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{if(s.radar==='fail'){fail=true;status=`更新失敗 · 仍是 ${A0} 收盤`;chrome();}}).catch(()=>{});

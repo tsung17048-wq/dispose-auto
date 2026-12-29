@@ -25,5 +25,9 @@ delete out.idx;
 fs.writeFileSync(B + '/data/data.json', JSON.stringify(out));
 const tpl = fs.readFileSync(B + '/ui/template.html', 'utf8');
 fs.writeFileSync(B + '/ui/index.html', tpl.replace('/*CORE*/', () => fs.readFileSync(B + '/ui/core.js', 'utf8')));
+// 併進處置雷達用的版本（2026-12-29）：放在雷達 App 裡當 pairs.html，資料檔叫 pairs.json
+const page = fs.readFileSync(B + '/ui/index.html', 'utf8');
+if (!page.includes("fetch('data.json')")) throw new Error('embed: 找不到 fetch(data.json)');
+fs.writeFileSync(B + '/ui/embed.html', page.replace("fetch('data.json')", "fetch('pairs.json')"));
 const g = groups['全部|全部|0'];
 console.log('OK events', rows.length, 'asof', D.asof, 'conv', g.conv + '/' + g.nconv, 'size', (fs.statSync(B + '/data/data.json').size / 1e6).toFixed(2) + 'MB');

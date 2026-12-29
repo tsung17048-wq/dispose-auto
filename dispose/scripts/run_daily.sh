@@ -20,19 +20,13 @@ tail -2 /tmp/daytrade.log
 timeout 600 python3 $B/scripts/compare_finmind.py > /tmp/finmind_cmp.log 2>&1 || echo "WARN: FinMind 比對失敗（不擋發布）"
 
 timeout 300 python3 $B/engine/ledger.py archive || fail "原始檔存檔"
-echo "[對帳] 用今天的官方公告對帳昨晚的預測"
-timeout 600 python3 $B/engine/ledger.py reconcile || echo "WARN: 對帳失敗（不擋發布）"
-timeout 120 python3 $B/engine/ledger.py summary || echo "WARN: 對帳摘要失敗"
+# 2026-12-29 起預測停用：不再對帳昨晚的預測（ledger.py reconcile/summary）
 
 echo "[2/5] 原始資料稽核"
 timeout 600 python3 $B/engine/audit.py > /tmp/audit.log 2>&1 || { tail -20 /tmp/audit.log; fail "audit.py"; }
 tail -3 /tmp/audit.log
 
-echo "[3/5] 規則重播（8/10 起每天的官方注意與處置）"
-timeout 900 python3 $B/engine/replay_test.py > /tmp/replay.log 2>&1 || { tail -30 /tmp/replay.log; fail "replay_test.py 沒通過"; }
-tail -5 /tmp/replay.log
-
-timeout 300 python3 $B/engine/daytrade.py replay > /tmp/daytrade_replay.log 2>&1 || echo "WARN: 第十三款重播失敗（不擋發布）"
+# 2026-12-29 起預測停用：規則重播（replay_test.py）、第十三款重播不再跑
 
 echo "[4/5] 產生 data.json"
 J=$B/data/app/data.json
@@ -43,8 +37,6 @@ grep -v -i warn /tmp/build.log | tail -3
 
 echo "[5/5] 檢查輸出"
 python3 $B/scripts/check_output.py || restore "輸出檢查"
-echo "[存證] 今晚的預測"
-timeout 300 python3 $B/engine/ledger.py snapshot || restore "預測存證"
-timeout 300 python3 $B/engine/ledger.py ots_retry || echo "WARN: 時間戳記補打失敗（不擋發布）"
+# 2026-12-29 起預測停用：不再存證今晚的預測（ledger.py snapshot/ots_retry）
 timeout 600 python3 $B/engine/ledger.py db || echo "WARN: SQLite 重建檢查沒過"
 echo "ALL OK"

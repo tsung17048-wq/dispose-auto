@@ -295,7 +295,7 @@ function drawHero(c,ps){
   if(!p){$('hlab').textContent='沒有符合條件的對手';$('hlab').className='big norm';$('hkv').innerHTML='';$('meter').innerHTML='';return}
   const s=p.st;
   $('hlab').textContent=s.label+(s.strong&&s.label!=='正常'?'（強）':'');$('hlab').className='big '+cls(s.label);
-  $('hkv').innerHTML=`<div><b>${(s.z>0?'+':'')+s.z.toFixed(1)}σ</b>偏離</div><div><b>${s.cur>0?'+':''}${Math.round(s.cur)}%</b>近 6 日價差</div><div><b>${s.d3>0?'+':''}${Math.round(s.d3)}%</b>近 3 日變化</div><div><b>${pct(p.r)}</b>平常期相關</div>`;
+  $('hkv').innerHTML=`<div><b>${(s.z>0?'+':'')+s.z.toFixed(1)}σ</b>偏離</div><div><b>${s.cur>0?'+':''}${Math.round(s.cur)}%</b>近 6 日價差</div><div><b>${s.d3>0?'+':''}${Math.round(s.d3)}%</b>近 3 日變化</div><div><b>${pct(p.r)}</b>近 240 日相關</div>`;
   const x=v=>Math.max(2,Math.min(98,50+v/4*48));
   $('meter').innerHTML=[-3,-2,-1,0,1,2,3].map(v=>`<i style="left:${x(v)}%"></i><span style="left:${x(v)}%">${v}</span>`).join('')+`<s style="left:${x(s.z)}%"></s>`;
 }

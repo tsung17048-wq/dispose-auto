@@ -1,9 +1,10 @@
 name: 當沖占比與盤中預警名單
 # 當沖統計（第十三款）比行情晚公布，每日更新跑完後再補兩次，讓隔天開盤前名單就緒。
 on:
-  schedule:
-    - cron: '43 14 * * 1-5'   # 台北 22:43
-    - cron: '17 23 * * 0-4'   # 台北 07:17（週一到五）
+  # 2026-12-29 預測停用：盤中預警的第十三款名單不再每晚補抓（當沖統計仍由每日更新抓）。要恢復就把下面兩行取消註解。
+  # schedule:
+  #   - cron: '43 14 * * 1-5'   # 台北 22:43
+  #   - cron: '17 23 * * 0-4'   # 台北 07:17（週一到五）
   workflow_dispatch:
   push:
     paths: ['dispose/scripts/fetch_daytrade.py', 'dispose/engine/daytrade.py', '.github/workflows/daytrade.yml']

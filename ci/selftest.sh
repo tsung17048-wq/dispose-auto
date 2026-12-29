@@ -5,11 +5,11 @@ set -euo pipefail
 export NO_DATE_CHECK=1
 python3 -m pip install -q pandas numpy requests >/dev/null
 echo "[1] 重建 SQLite";        python3 dispose/engine/ledger.py db
-echo "[2] 規則重播";           python3 dispose/engine/replay_test.py | tail -3
+# 2026-12-29 起預測停用，不再跑規則重播
 echo "[3] 產生雷達 data.json"; python3 dispose/engine/build_app.py 2>&1 | grep -vi warn | tail -3
 echo "[4] 雷達輸出檢查";       python3 dispose/scripts/check_output.py
 echo "[5] 配對統計";           node dispose_pairs/scripts/build.js
 echo "[6] 配對輸出檢查";       python3 dispose_pairs/scripts/check_output.py
 echo "[7] 組網頁";             bash ci/build_site.sh
-for f in _site/radar/index.html _site/radar/data.json _site/pairs/index.html _site/pairs/data.json; do [ -s $f ] || { echo "FAIL 缺 $f"; exit 1; }; done
+for f in _site/radar/index.html _site/radar/data.json _site/radar/pairs.html _site/radar/pairs.json _site/pairs/index.html _site/pairs/data.json; do [ -s $f ] || { echo "FAIL 缺 $f"; exit 1; }; done
 echo "SELFTEST OK"

@@ -267,6 +267,10 @@ def plan_for(sid):
 
 
 cand = set(att[att.date >= cal_hist[-30]].stock_id) | set(today[today.s5.abs() >= 0.15].index) | jail_ids
+# 2026-12-29 用戶決定：「可能進處置」預測與試算停用（名單和預測改看注意王）。只保留處置紀錄與每日漲跌統計。
+# 要恢復就把 PREDICT 改回 True。
+PREDICT = False
+if not PREDICT: cand = set()
 risk = [r for r in (plan_for(s) for s in sorted(cand)) if r]
 risk = [r for r in risk if r['trig1'] or r['trig18'] or r['min_days'] <= 3 or r['notice_price'] is not None or r['in_jail'] or abs(r['s5']) >= 0.15]
 risk.sort(key=lambda r: (r['score'], -(r['s5'] or 0)))
@@ -389,7 +393,7 @@ kpi = dict(next_dispose=sum(1 for r in risk if (r['dispose_price'] is not None a
            new_today=sum(1 for j in jail if j['announce'] == asof.strftime('%Y-%m-%d')))
 
 rp13 = rload('daytrade_replay.json')
-out = dict(d13=D13, d13_replay=rp13.get('summary') if rp13 else None, asof=asof.strftime('%Y-%m-%d'), next_day=nxt.strftime('%Y-%m-%d'), next_days=[d.strftime('%Y-%m-%d') for d in NEXT[:8]],
+out = dict(predict=PREDICT, d13=D13, d13_replay=rp13.get('summary') if rp13 else None, asof=asof.strftime('%Y-%m-%d'), next_day=nxt.strftime('%Y-%m-%d'), next_days=[d.strftime('%Y-%m-%d') for d in NEXT[:8]],
            built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
            rule='注意第一款：2026-12-18 起 6 日漲跌幅加總超過 35%、比大盤及同業多 30%（之前上市 32%、上櫃 30%，差 20%，另有價差條款）',
            recon=(json.load(open(os.path.join(DATA, '..', 'reconcile', 'summary.json'))) if os.path.exists(os.path.join(DATA, '..', 'reconcile', 'summary.json')) else None),
@@ -417,7 +421,7 @@ os.replace(tmp, os.path.join(OUT, 'data.json'))
 print('asof', out['asof'], 'next', out['next_day'], 'risk', len(risk), 'jail', len(jail), 'events', len(EV), 'kpi', kpi)
 
 # ---------- 盤中預警用（watch/ 讀這個檔）：全部候選股的逐檔位表，不截斷 ----------
-watch = dict(asof=out['asof'], next_day=out['next_day'], built=out['built'], d13=D13, stocks=risk,
+watch = dict(asof=out['asof'], next_day=out['next_day'], built=out['built'], d13=D13, stocks=risk, retired=not PREDICT,
              params=dict(c1=RE.rule('TWSE', nxt)['c1']))
 tmp = os.path.join(OUT, 'watch.json.tmp')
 json.dump(clean(watch), open(tmp, 'w'), ensure_ascii=False, separators=(',', ':'))
