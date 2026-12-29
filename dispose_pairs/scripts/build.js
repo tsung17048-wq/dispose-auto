@@ -6,7 +6,7 @@ const D = PC.prep(JSON.parse(fs.readFileSync(B + '/data/raw.json', 'utf8')));
 const rows = [];
 for (const ev of D.events) {
   const iT = D.idx[ev.ann];
-  if (iT == null || iT < PC.NORMAL + PC.PRE || !D.R[ev.code]) continue;
+  if (iT == null || iT < PC.N() + PC.PRE || !D.R[ev.code]) continue;
   const p = PC.peers(D, ev.code, iT, { top: 1 })[0];
   if (!p) continue;
   const o = PC.eventStats(D, ev, p.code);

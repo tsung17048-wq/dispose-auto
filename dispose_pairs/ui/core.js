@@ -1,7 +1,9 @@
 // 處置配對統計核心：瀏覽器與 node（build.js）共用同一份，數字只有一個來源。
 // R[code][i] = 第 i 個交易日漲跌幅，單位 0.01%（null = 無資料/停牌）。
 var PC = (function () {
-  var NORMAL = 60, PRE = 3, POST = 3, MINN = 20, ZWIN = 6;
+  var NORMAL = 30, PRE = 3, POST = 3, MINN = 20, ZWIN = 6;   // NORMAL＝統計期間（交易日），頁面可切換 30/60/120/240
+  function setN(n) { NORMAL = n; MINN = Math.max(20, Math.round(n / 4)); }
+  function N() { return NORMAL; }
   function pairs(a, b, i0, i1) {
     var x = [], y = [];
     for (var i = Math.max(0, i0); i <= i1; i++) {
@@ -27,11 +29,11 @@ var PC = (function () {
     return s;
   }
   function volEq(ssf) { if (!ssf) return 0; return (ssf.std ? ssf.std.v : 0) + (ssf.small ? ssf.small.v / 20 : 0); }
-  // 找對手：處置公告日（或今天）前的平常期 [iT-62, iT-3] 每日漲跌幅相關性最高、且有股期且期貨量夠
+  // 找對手：處置公告日（或今天）前的平常期 [iT-NORMAL-2, iT-3] 每日漲跌幅相關性最高、且有股期且期貨量夠
   function peers(D, code, iT, opt) {
     opt = opt || {}; var minVol = opt.minVol == null ? 100 : opt.minVol, top = opt.top || 8;
     var a = D.R[code]; if (!a) return [];
-    // rolling：查詢頁用「最近 60 個交易日（含當天）」每天滾動；事件用公告日前的平常期 T−62~T−3
+    // rolling：查詢頁用「最近 NORMAL 個交易日（含當天）」每天滾動；事件用公告日前的平常期 T−(NORMAL+2)~T−3
     var out = [], i0 = opt.rolling ? iT - NORMAL + 1 : iT - PRE - NORMAL + 1, i1 = opt.rolling ? iT : iT - PRE;
     for (var c in D.ssf) {
       if (c === code || !D.R[c]) continue;
@@ -117,6 +119,6 @@ var PC = (function () {
     return g;
   }
   function prep(D) { D.idx = {}; D.dates.forEach(function (d, i) { D.idx[d] = i; }); return D; }
-  return { peers: peers, eventStats: eventStats, state: state, pool: pool, prep: prep, volEq: volEq, NORMAL: NORMAL, PRE: PRE, POST: POST, ZWIN: ZWIN };
+  return { setN: setN, N: N, peers: peers, eventStats: eventStats, state: state, pool: pool, prep: prep, volEq: volEq, NORMAL: NORMAL, PRE: PRE, POST: POST, ZWIN: ZWIN };
 })();
 if (typeof module !== 'undefined') module.exports = PC;
