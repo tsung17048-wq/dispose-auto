@@ -42,6 +42,7 @@ var PC = (function () {
       if (volEq(D.ssf[c]) < minVol) continue;
       if (opt.sameInd && D.stocks[c] && D.stocks[code] && D.stocks[c].ind !== D.stocks[code].ind) continue;
       if (opt.sameTheme && !shareTheme(D, c, code).length) continue;
+      if (opt.onlyTheme && themes(D, c).indexOf(opt.onlyTheme) < 0) continue;
       var s = seg(a, D.R[c], i0, i1);
       if (s.n >= MINN && s.r != null) out.push({ code: c, r: s.r, b: s.b, n: s.n });
     }
