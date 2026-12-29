@@ -96,6 +96,8 @@ footer{margin:40px 0 30px;font-size:13px;color:var(--mut)}
 <h2>相關性最高的股期對手</h2>
 <p class="note">相關＝最近 <span class="nN">30</span> 個交易日（含最新一天）每日漲跌幅相關係數，每天滾動重算，以百分比顯示。點一列切換下方的歷史事件。</p>
 <div class="scroll"><table class="pk" id="tp"></table></div>
+<h2 id="rh">股價比值走勢</h2>
+<div id="rc"></div>
 <h2 id="evh">過去新制處置事件</h2>
 <p class="note" id="evn"></p>
 <div class="scroll"><table id="te"></table></div>
@@ -208,7 +210,28 @@ function evTable(rows,withPeer){
   return`<thead><tr><th class="l">公告日</th>${withPeer?'<th class="l">處置股</th><th class="l">對手</th>':''}<th class="l">犯次</th><th>平常期相關</th><th>前3天相關</th><th>前3天起點</th>${dh}<th>處置期相關</th><th>跟漲比</th><th>出關+3</th><th class="l">收斂</th></tr></thead><tbody>`+
   rows.map(o=>{const days=o.days.map(d=>d.s);return`<tr><td class="l">${esc(o.ann)}</td>${withPeer?`<td class="l">${esc(o.code)} ${esc(nm(o.code))}</td><td class="l">${esc(o.peer)} ${esc(nm(o.peer))}</td>`:''}<td class="l">${esc(o.off)}</td><td>${pct(o.normal.r)}</td><td>${pct(o.pre.n>=3?o.pre.r:null)}</td><td>${sg(o.preS)}</td>${[...Array(nd)].map((_,k)=>`<td>${days[k]==null?'':sg(days[k])}</td>`).join('')}<td>${o.disp.n>=3?pct(o.disp.r):'—'}${nn(o.disp.n)}</td><td>${o.disp.n>=3?f2(o.disp.b):'—'}</td><td>${o.done?sg(o.postS):'未到'}</td><td class="l">${o.done?(o.conv?'<span class="tag conv">收斂</span>':'<span class="tag">未收斂</span>'):''}</td></tr>`}).join('')+'</tbody>';
 }
-function drawEvents(){
+function px(c,i0,i1){const a=D.R[c],P=new Array(i1+1);let p=D.close[c];if(p==null)return null;for(let i=i1;i>=i0;i--){P[i]=p;const r=a[i];if(r!=null)p=p/(1+r/10000)}return P}
+function drawRatio(){
+  const c=cur,q=peer,el=$('rc');if(!c||!q){el.innerHTML='';return}
+  const i1=lastI(),W=Math.max(PC.N(),60),i0=Math.max(0,i1-W+1),A=px(c,i0,i1),B=px(q,i0,i1);
+  if(!A||!B){el.innerHTML='<p class="note">缺收盤價，無法畫比值。</p>';return}
+  const X=[],Y=[];for(let i=i0;i<=i1;i++)if(A[i]&&B[i]){X.push(i);Y.push(A[i]/B[i])}
+  if(Y.length<5){el.innerHTML='';return}
+  const avg=Y.reduce((x,y)=>x+y,0)/Y.length,now=Y[Y.length-1],dev=now/avg-1;
+  const w=900,h=300,L=10,Rm=58,T=12,Bm=58,lo=Math.min(...Y,avg),hi=Math.max(...Y,avg),pad=(hi-lo)*0.08||0.01;
+  const xs=i=>L+(i-i0)/(i1-i0||1)*(w-L-Rm),ys=v=>T+(hi+pad-v)/(hi-lo+2*pad)*(h-T-Bm);
+  let g='';for(let k=0;k<=4;k++){const v=lo-pad+(hi-lo+2*pad)*k/4;g+=`<line x1="${L}" x2="${w-Rm}" y1="${ys(v)}" y2="${ys(v)}" stroke="#26302d" stroke-dasharray="2 4"/><text x="${w-Rm+6}" y="${ys(v)+4}" fill="#8fa19b" font-size="12">${v.toFixed(2)}</text>`}
+  const bars=(code,y,col)=>D.events.filter(e=>e.code===code).map(e=>{const a=D.idx[e.start],b=D.idx[e.end]??i1;if(a==null||b<i0||a>i1)return'';const x0=xs(Math.max(a,i0)),x1=xs(Math.min(b,i1))+((w-L-Rm)/(i1-i0||1));return`<rect x="${x0}" y="${y}" width="${Math.max(3,x1-x0)}" height="8" fill="${col}" rx="2"><title>${esc(code+' 處置 '+e.start+'~'+e.end)}</title></rect>`}).join('');
+  const path=X.map((i,k)=>(k?'L':'M')+xs(i).toFixed(1)+','+ys(Y[k]).toFixed(1)).join('');
+  let tx='';for(let k=0;k<5;k++){const i=Math.round(i0+(i1-i0)*k/4);tx+=`<text x="${xs(i)}" y="${h-8}" fill="#8fa19b" font-size="12" text-anchor="${k===0?'start':k===4?'end':'middle'}">${esc(D.dates[i].slice(5).replace('-','/'))}</text>`}
+  const ya=ys(avg);
+  el.innerHTML=`<div style="display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 8px;color:#cfe3dc;font-size:13px"><div><b style="font-size:22px;color:#fff">${avg.toFixed(2)}</b> 平均比值</div><div><b style="font-size:22px;color:#fff">${now.toFixed(2)}</b> 當前比值</div><div><b style="font-size:22px" class="${dev>=0?'up':'dn'}">${dev>=0?'+':''}${Math.round(dev*100)}%</b> 偏差率</div></div>
+<div style="display:flex;gap:16px;font-size:13px;color:#cfe3dc;margin-bottom:4px"><span><i style="display:inline-block;width:12px;height:8px;background:#a77bdb;border-radius:2px"></i> ${esc(c+' '+nm(c))} 處置期</span><span><i style="display:inline-block;width:12px;height:8px;background:#3bb8c9;border-radius:2px"></i> ${esc(q+' '+nm(q))} 處置期</span><span>— 比值＝${esc(nm(c))}÷${esc(nm(q))}</span></div>
+<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:340px">${g}<line x1="${L}" x2="${w-Rm}" y1="${ya}" y2="${ya}" stroke="#f0a43a" stroke-dasharray="5 4"/><text x="${w-Rm+6}" y="${ya-6}" fill="#f0a43a" font-size="12">平均</text>
+<path d="${path}" fill="none" stroke="#e8efec" stroke-width="2"/><circle cx="${xs(X[X.length-1])}" cy="${ys(now)}" r="4" fill="#e8efec"/>${bars(c,h-Bm+10,'#a77bdb')}${bars(q,h-Bm+22,'#3bb8c9')}${tx}</svg>
+<p class="note">比值用官方收盤價，再依每日官方漲跌幅往回推（除權息已還原）。期間＝最近 ${W} 個交易日（統計期間和 60 取大者）；平均比值＝這段期間的平均；偏差率＝當前比值÷平均比值−1。只是統計描述，不是進出場訊號。</p>`;
+}
+function drawEvents(){drawRatio();
   const evs=D.events.filter(e=>e.code===cur);
   $('evh').textContent=`過去新制處置事件：${cur} ${nm(cur)} vs ${peer||'—'} ${peer?nm(peer):''}`;
   if(!peer||!evs.length){$('te').innerHTML='';$('evn').textContent=evs.length?'沒有對手':'8/10 新制以來這檔沒有處置紀錄，可看下方同類事件彙總。';return}
