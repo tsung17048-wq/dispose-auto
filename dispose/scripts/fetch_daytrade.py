@@ -39,7 +39,7 @@ def fetch(mkt, d):
 def main():
     a = sys.argv[1:]; only = None
     if '--market' in a: i = a.index('--market'); only = a[i + 1]; del a[i:i + 2]
-    today = dt.date.today(); t0 = time.time()
+    today = (dt.date.fromisoformat(os.environ['DATA_DATE']) if os.environ.get('DATA_DATE') else dt.date.today()); t0 = time.time()
     start = dt.datetime.strptime(a[0], '%Y%m%d').date() if a else today - dt.timedelta(days=14)
     failed = []
     for mkt in ([only] if only else ['twse', 'tpex']):
