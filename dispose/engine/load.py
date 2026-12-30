@@ -216,6 +216,19 @@ def official_twse_punish():
             except Exception: continue
     return pd.DataFrame(rows), checked
 
+def official_tpex_disposal_checked():
+    """櫃買官網處置公告（scripts/fetch_tpex.py 抓的 disposal_YYYYMM.json）的資料日：
+    當天沒有新處置時，官網會放一列「本日無處置資料」，那天也算已有官方資料。沒有這一列、也沒有公告的日子不算。"""
+    checked = None
+    for f in sorted(glob.glob(os.path.join(DATA, 'tpex_raw', 'disposal_2*.json'))):
+        try: t = json.load(open(f))['tables'][0]; ix = {k: i for i, k in enumerate(t['fields'])}
+        except Exception: continue
+        for r in t.get('data') or []:
+            if not (str(r[ix['證券代號']]).strip() or '本日無處置資料' in str(r[ix['處置內容']])): continue
+            d = roc(r[ix['公布日期']])
+            if pd.notna(d) and (checked is None or d > checked): checked = d
+    return checked
+
 def live_twse_quotes():
     rows = []
     for d, j in _live('twse_quotes'):
