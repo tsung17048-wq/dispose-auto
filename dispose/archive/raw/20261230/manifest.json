@@ -23,5 +23,50 @@
   "sha256": "72c8bd847b385db1d6ec29722d1d88b30bc3f3ee72eb492c747394b160ce4d24",
   "archived": "2026-12-29 19:55:54 UTC",
   "source": "data/tpex_raw/q_20261230.json"
+ },
+ "tpex_warning_20261230.json": {
+  "sha256": "141a64571c4e70c99e956eb4cea45036645119494559211368b1fc36e7dd524e",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/tpex_warning_20261230.json"
+ },
+ "tpex_disposal_now_20261230.json": {
+  "sha256": "819cd52f4324d2d244428129b0420a25648b860e7bf132884f987f27dd05cc20",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/tpex_disposal_now_20261230.json"
+ },
+ "tpex_pe_20261230.json": {
+  "sha256": "f1875924214e2556c3355739260d3626bc8e123aa47e37fcbe031c1dbf9dbfd7",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/tpex_pe_20261230.json"
+ },
+ "twse_notetrans_20261230.json.r2": {
+  "sha256": "8a443fae7fb72b7686350fb8798a9864a3a670660c2a6f079906419918be3430",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/twse_notetrans_20261230.json"
+ },
+ "twse_sbl_20261230.json.r2": {
+  "sha256": "3c02e7dcb868862c091ef36e913847555c89adc791524910d8a2ff1956d67498",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/twse_sbl_20261230.json"
+ },
+ "tpex_note_20261230.json": {
+  "sha256": "504bd2e03351ea71c39e7d6c33d35b8f2cf0245e49e4696aab8bef8704c2f027",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/tpex_note_20261230.json"
+ },
+ "q_20261230.json.r2": {
+  "sha256": "a06c3a718a8877df843b642cd46121e6f63a8588f9083edf34aec281d5d01450",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/tpex_raw/q_20261230.json"
+ },
+ "attention_20261230.csv": {
+  "sha256": "6214c25fbde8c1f65579fdf70018e454b4862bde2a1d20b38102f14536b62591",
+  "archived": "2026-12-30 12:42:36 UTC",
+  "source": "load.py"
+ },
+ "disposal_20261230.csv": {
+  "sha256": "5cbcf276f77f1bc45cbfad1ad954ad24d8f04aec634881c5bea386ed910f19f9",
+  "archived": "2026-12-30 12:42:36 UTC",
+  "source": "load.py"
  }
 }

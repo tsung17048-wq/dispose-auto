@@ -68,5 +68,10 @@
   "sha256": "df3d1decd9e42c2087c2ed5dea499e22c685efa454ddca6830cee5df9f6439ed",
   "archived": "2026-12-29 19:55:53 UTC",
   "source": "data/live/twse_quotes_20261228.json"
+ },
+ "twse_punish_20261228.json.r2": {
+  "sha256": "88a51cde185b136085d96311137866ff4b2cbcf91b7ef2415ff4d1785bd96e8b",
+  "archived": "2026-12-30 12:42:34 UTC",
+  "source": "data/live/twse_punish_20261228.json"
  }
 }

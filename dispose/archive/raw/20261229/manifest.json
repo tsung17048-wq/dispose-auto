@@ -33,5 +33,15 @@
   "sha256": "3b66f3dc36cfe0f5ed26f285d22c0a8cc1aa0a9956e5b00e67f5f3eb3a532b2f",
   "archived": "2026-12-29 19:55:54 UTC",
   "source": "load.py"
+ },
+ "twse_quotes_20261229.json": {
+  "sha256": "9ba4f8cbdc9efe28a30920293a10d024d88318937d36048951d3f1d328664dc5",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/twse_quotes_20261229.json"
+ },
+ "twse_pe_20261229.json": {
+  "sha256": "5c7fbe92c9b976a2112f32e3188deac3aa15c51027b08d204e56e2396dbff291",
+  "archived": "2026-12-30 12:42:35 UTC",
+  "source": "data/live/twse_pe_20261229.json"
  }
 }
