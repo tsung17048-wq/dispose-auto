@@ -1,7 +1,7 @@
 import requests, json, time, os, sys, datetime as dt, csv
 UA={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 OUT=sys.argv[1]; RAW=os.path.join(OUT,'tpex_raw'); os.makedirs(RAW,exist_ok=True)
-START=dt.date(2024,11,1); END=dt.date.today() if '--incremental' in sys.argv else dt.date(2026,12,18)
+START=dt.date(2024,11,1); END=(dt.date.fromisoformat(os.environ['DATA_DATE']) if os.environ.get('DATA_DATE') else dt.date.today()) if '--incremental' in sys.argv else dt.date(2026,12,18)
 def get(url):
     for i in range(4):
         try:

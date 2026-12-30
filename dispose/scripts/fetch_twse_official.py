@@ -3,9 +3,11 @@
 import os, sys, json, time, datetime as dt, requests
 OUT = '/mnt/project-files/dispose/data/twse_raw'; os.makedirs(OUT, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0'}
-start = dt.datetime.strptime(sys.argv[1], '%Y%m%d').date() if len(sys.argv) > 1 else dt.date.today() - dt.timedelta(days=10)
+# 資料日：平常是今天；排程拖到半夜或隔天才跑時，由 ci/run_all.sh 指定成最近一個交易日
+TODAY = (dt.date.fromisoformat(os.environ['DATA_DATE']) if os.environ.get('DATA_DATE') else dt.date.today())
+start = dt.datetime.strptime(sys.argv[1], '%Y%m%d').date() if len(sys.argv) > 1 else TODAY - dt.timedelta(days=10)
 d = start; n = 0; miss = 0
-while d <= dt.date.today():
+while d <= TODAY:
     k = d.strftime('%Y%m%d'); f = f'{OUT}/mi_{k}.json'
     if d.weekday() < 5 and not os.path.exists(f):
         for t in range(5):
@@ -28,7 +30,7 @@ NF = '/mnt/project-files/dispose/data/twse_official/notice_official.csv'
 NJ = '/mnt/project-files/dispose/data/twse_official/notice_days'; os.makedirs(NJ, exist_ok=True)
 rows = set(map(tuple, list(csv.reader(open(NF)))[1:])) if os.path.exists(NF) else set()
 have = {r[2] for r in rows}
-today = dt.date.today(); bad = []
+today = TODAY; bad = []
 days = [today - dt.timedelta(days=k) for k in range(0, 11)]
 days = [d for d in days if d.weekday() < 5 and os.path.exists(f'{OUT}/mi_{d:%Y%m%d}.json')][:7]   # 有官方行情＝有開盤
 for d in sorted(days):
@@ -59,15 +61,24 @@ PJ = '/mnt/project-files/dispose/data/twse_official/punish_days'; os.makedirs(PJ
 pbad = []
 for d in sorted(days):
     k = d.strftime('%Y%m%d'); pf = f'{PJ}/p_{k}.json'
-    if os.path.exists(pf) or d != today: continue   # 只抓今天（舊的日子已有；多抓容易被 WAF 擋）
+    if d != today: continue   # 只抓資料日（多抓容易被 WAF 擋）
+    # 官網是用「處置期間」篩選：當天公告的處置隔一個交易日才開始，只查當天會漏掉 → 迄日往後延 14 天
+    late = k < dt.date.today().strftime('%Y%m%d'); e = (d + dt.timedelta(days=14)).strftime('%Y%m%d')
     j = None
     for t in range(3):
         try:
-            j = requests.get(f'https://www.twse.com.tw/rwd/zh/announcement/punish?startDate={k}&endDate={k}&response=json', headers=UA, timeout=60).json(); break
-        except Exception as e:
-            print('punish retry', k, e, flush=True); time.sleep(20 * (t + 1))
+            j = requests.get(f'https://www.twse.com.tw/rwd/zh/announcement/punish?startDate={k}&endDate={e}&response=json', headers=UA, timeout=60).json(); break
+        except Exception as ex:
+            print('punish retry', k, ex, flush=True); time.sleep(20 * (t + 1))
     if not j or j.get('stat') != 'OK': pbad.append(k); continue
-    json.dump(dict(date=k, title=j.get('title', ''), fields=j.get('fields', []), data=j.get('data', [])), open(pf, 'w'), ensure_ascii=False)
+    title = j.get('title', '')
+    if not late and '資訊更新日期' not in title:   # 當晚：再查單日，取官網「資訊更新日期」確認今天的公告已更新
+        time.sleep(4)
+        try: title = requests.get(f'https://www.twse.com.tw/rwd/zh/announcement/punish?startDate={k}&endDate={k}&response=json', headers=UA, timeout=60).json().get('title', '')
+        except Exception as ex: print('punish title', k, ex, flush=True)
+    ix = j.get('fields', []).index('公布日期') if j.get('data') else 0
+    data = [r for r in j.get('data', []) if str(r[ix]).strip() <= f'{d.year - 1911}/{d:%m/%d}']   # 不收資料日之後的公告
+    json.dump(dict(date=k, complete=late, title=title, fields=j.get('fields', []), data=data), open(pf, 'w'), ensure_ascii=False)
     time.sleep(4)
 print('twse punish days ok; failed', pbad, flush=True)
 if today.strftime('%Y%m%d') in pbad and os.path.exists(f'{OUT}/mi_{today:%Y%m%d}.json'):

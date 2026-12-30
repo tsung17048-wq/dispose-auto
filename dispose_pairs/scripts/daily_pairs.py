@@ -63,12 +63,13 @@ if not hist:  # 第一次：用期交所「期貨每日交易行情下載」的�
 # openapi 的每日行情晚上常還停在前一交易日 → 缺的日期改用期交所官網「期貨每日交易行情下載」補
 last_h = max(k[0] for k in hist) if hist else '2026-11-18'
 d1 = dt.date.fromisoformat(last_h) + dt.timedelta(days=1)
-if d1 <= dt.date.today():
+TODAY = (dt.date.fromisoformat(os.environ['DATA_DATE']) if os.environ.get('DATA_DATE') else dt.date.today())   # 排程拖到隔天才跑時由 ci/run_all.sh 指定
+if d1 <= TODAY:
     try:
         r = S.post('https://www.taifex.com.tw/cht/3/futDataDown', timeout=120, data=dict(down_type='1', commodity_id='all',
-                   queryStartDate=f'{d1:%Y/%m/%d}', queryEndDate=f'{dt.date.today():%Y/%m/%d}'))
+                   queryStartDate=f'{d1:%Y/%m/%d}', queryEndDate=f'{TODAY:%Y/%m/%d}'))
         if r.ok and len(r.content) > 1000:
-            open(f'{D}/taifex/fut_{d1:%Y%m%d}_{dt.date.today():%Y%m%d}.csv', 'wb').write(r.content); add_csv(r.content)
+            open(f'{D}/taifex/fut_{d1:%Y%m%d}_{TODAY:%Y%m%d}.csv', 'wb').write(r.content); add_csv(r.content)
     except Exception as e: print('futDataDown', e)
 for r in rep:
     if r['Contract'] not in ssf_contracts: continue
@@ -90,7 +91,7 @@ ndays = max(1, len(last20))
 # ---------- 2. 上市每日行情（MI_INDEX）----------
 have = sorted(os.path.basename(f)[:8] for f in glob.glob(f'{D}/twse_daily/*.json'))
 d0 = dt.date.fromisoformat(START) if not have else dt.datetime.strptime(have[-1], '%Y%m%d').date() + dt.timedelta(days=1)
-today = dt.date.today()
+today = TODAY
 while d0 <= today and not os.environ.get('SKIP_TWSE'):
     if d0.weekday() < 5:
         f = f'{D}/twse_daily/{d0:%Y%m%d}.json'

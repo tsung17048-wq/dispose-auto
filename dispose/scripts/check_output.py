@@ -12,8 +12,8 @@ if d.get('predict', True):
 if len(d.get('events', [])) < 150: bad.append(f"新制事件只有 {len(d.get('events', []))} 筆（<150）")
 old = {k: v for k, v in d.get('src_dates', {}).items() if v != d['asof']}
 if old: bad.append(f"資料日期不一致 {old}（asof {d['asof']}）")
-today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date().isoformat()
-if not os.environ.get('NO_DATE_CHECK') and d['asof'] != today: bad.append(f"資料日 {d['asof']} 不是今天 {today}")
+today = os.environ.get('DATA_DATE') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date().isoformat()
+if not os.environ.get('NO_DATE_CHECK') and d['asof'] != today: bad.append(f"資料日 {d['asof']} 不是 {today}")
 print('asof', d['asof'], 'risk', len(d['risk']), 'events', len(d['events']), 'jail', len(d['jail']))
 if bad: print('FAIL', '；'.join(bad)); sys.exit(1)
 print('OK')

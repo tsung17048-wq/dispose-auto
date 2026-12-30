@@ -385,7 +385,7 @@ for m in ('TWSE', 'TPEx'):
     _dd = disp[disp.market == m].announce.max()
     # 今天沒有新處置、但官網已更新到今天（上市看「資訊更新日期」、上櫃看「本日無處置資料」）→ 也算今天的資料
     _ck = load.official_twse_punish()[1] if m == 'TWSE' else load.official_tpex_disposal_checked()
-    if _ck is not None and _ck > _dd: _dd = _ck
+    if _ck is not None: _dd = max(_dd, min(_ck, asof))
     src_dates[f'{m}_disposal'] = str(_dd.date())
 
 kpi = dict(next_dispose=sum(1 for r in risk if (r['dispose_price'] is not None and r['dispose_price'] <= r['limit_up']) or (r['always'] and (r['trig1'] or r['trig18']))),

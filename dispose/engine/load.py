@@ -205,7 +205,9 @@ def official_twse_punish():
         except Exception: continue
         m = re.search(r'資訊更新日期：\s*(\d+/\d+/\d+)', j.get('title', ''))
         if m:
-            t = roc(m.group(1)); checked = t if checked is None or t > checked else checked
+            t = min(roc(m.group(1)), pd.Timestamp(j['date'])) if j.get('date') else roc(m.group(1))
+            checked = t if checked is None or t > checked else checked
+        elif j.get('complete') and (checked is None or pd.Timestamp(j['date']) > checked): checked = pd.Timestamp(j['date'])   # 隔天才補抓：那天的公告已完整
         fl = j.get('fields', []); ix = {k: i for i, k in enumerate(fl)}
         for r in j.get('data', []):
             try:

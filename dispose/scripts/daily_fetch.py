@@ -43,7 +43,7 @@ for k, u in eps.items():
         d = x.get('Date') or ''
         if len(d) == 7: d = str(int(d[:3]) + 1911) + d[3:]
     except Exception: pass
-    if not d or len(d) != 8: d = dt.date.today().strftime('%Y%m%d')
+    if not d or len(d) != 8: d = (dt.date.fromisoformat(os.environ['DATA_DATE']) if os.environ.get('DATA_DATE') else dt.date.today()).strftime('%Y%m%d')
     json.dump(j, open(f'{LIVE}/{k}_{d}.json', 'w'), ensure_ascii=False)
     json.dump(j, open(f'{LIVE}/{k}_latest.json', 'w'), ensure_ascii=False)
     print(k, d, len(j), flush=True)
