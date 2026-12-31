@@ -1,0 +1,200 @@
+/* ==========================================================
+   tsung 面板設計庫 panel.css  v1（2026-12-21）
+   看盤軟體風：表格為主、緊湊、等寬數字、顏色只表示意思
+   用法：<link rel="stylesheet" href="panel.css"> 或整段貼進 <style>
+   ========================================================== */
+
+/* ---------- 版型（data-style）：同一套元件，換一組變數就換風格 ----------
+   A 券商淺色（預設）  B 看盤深色  C 終端機  D 財經報表  E 試算表  F 夜藍工作台
+   用法：<html data-style="B">；也可以放在任一區塊上，只換那一塊。        */
+:root,[data-style]{
+  --fs:12px; --fs-s:11px; --row:22px; --pad:6px; --gap:8px; --radius:2px;
+  --font:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+  --font-num:"Consolas","Roboto Mono","Menlo",monospace;
+  --font-title:var(--font);
+  --vline:transparent;            /* 直線格線；試算表版才有 */
+  --head-fg:var(--muted); --head-w:500; --head-rule:1px solid var(--line);
+  --box-line:1px solid var(--line);
+  --bg:#f4f5f7; --panel:#ffffff; --head:#eceef1; --line:#d9dce1; --line2:#eceef1;
+  --text:#1d2129; --muted:#6b7280; --faint:#9aa1ab; --hover:#f0f4fa; --sel:#dde8f8;
+  --up:#d6202c; --up-bg:rgba(214,32,44,.10); --up-bg2:rgba(214,32,44,.22);
+  --dn:#138a36; --dn-bg:rgba(19,138,54,.10); --dn-bg2:rgba(19,138,54,.22);
+  --warn:#c77700; --warn-bg:rgba(230,150,0,.14); --flat:var(--text); --link:#1f5fbf; --on-solid:#fff;
+}
+/* B 看盤深色：XQ 盤中那種，黑底、亮紅綠 */
+[data-style="B"]{
+  --bg:#0c0e12; --panel:#13161b; --head:#1a1e24; --line:#2a2f37; --line2:#1d2128;
+  --text:#d5d9df; --muted:#8a919c; --faint:#5d646e; --hover:#1b2029; --sel:#22304a;
+  --up:#ff4d4f; --up-bg:rgba(255,77,79,.12); --up-bg2:rgba(255,77,79,.26);
+  --dn:#2fc25b; --dn-bg:rgba(47,194,91,.12); --dn-bg2:rgba(47,194,91,.26);
+  --warn:#f0a020; --warn-bg:rgba(240,160,32,.16); --link:#6aa6ff;
+}
+/* C 終端機：全黑、琥珀字、全等寬，資訊最密 */
+[data-style="C"]{
+  --fs:12px; --fs-s:11px; --row:19px; --pad:5px; --gap:4px; --radius:0;
+  --font:"Consolas","Roboto Mono","Menlo","Microsoft JhengHei",monospace; --font-title:var(--font);
+  --bg:#000; --panel:#000; --head:#1c1a12; --line:#3a3423; --line2:#15130d;
+  --text:#ffb84d; --muted:#b08a4a; --faint:#6e5a36; --hover:#1a1608; --sel:#2b2410;
+  --head-fg:#000; --head-w:700;
+  --up:#ff4040; --up-bg:rgba(255,64,64,.16); --up-bg2:rgba(255,64,64,.34);
+  --dn:#33d17a; --dn-bg:rgba(51,209,122,.14); --dn-bg2:rgba(51,209,122,.30);
+  --warn:#fff35c; --warn-bg:rgba(255,243,92,.14); --link:#6cf; --on-solid:#000;
+}
+[data-style="C"] table.t thead th{background:var(--text)}
+[data-style="C"] .box-h{background:#2a2412;color:var(--text);text-transform:uppercase}
+/* D 財經報表：米白紙、襯線標題、只有橫線，像報紙行情版 */
+[data-style="D"]{
+  --fs:12.5px; --row:23px; --radius:0;
+  --font-title:"Noto Serif TC","PMingLiU","Songti TC",Georgia,serif;
+  --bg:#f3efe6; --panel:#fbf8f1; --head:#fbf8f1; --line:#1f1f1f; --line2:#e2dccd;
+  --text:#1a1a1a; --muted:#5f5a4f; --faint:#9a9384; --hover:#f1ead9; --sel:#e9dfc6;
+  --head-fg:#1a1a1a; --head-w:700; --head-rule:2px solid #1a1a1a; --box-line:0;
+  --up:#b3121b; --up-bg:rgba(179,18,27,.09); --up-bg2:rgba(179,18,27,.20);
+  --dn:#1b6e35; --dn-bg:rgba(27,110,53,.09); --dn-bg2:rgba(27,110,53,.20);
+  --warn:#a35c00; --warn-bg:rgba(163,92,0,.12); --link:#1a1a1a;
+}
+[data-style="D"] .box{border-top:3px solid #1a1a1a}
+[data-style="D"] .box-h{background:transparent;border-bottom:1px solid #1a1a1a;font-family:var(--font-title);font-size:15px;height:30px}
+[data-style="D"] .p-top .t{font-family:var(--font-title);font-size:17px}
+/* E 試算表：白底全格線、藍灰表頭，像 Excel */
+[data-style="E"]{
+  --fs:12px; --row:21px; --radius:0; --vline:#d4d4d4;
+  --font:"Calibri","Segoe UI","Microsoft JhengHei",sans-serif; --font-num:"Calibri","Segoe UI",sans-serif;
+  --bg:#e9ecef; --panel:#fff; --head:#e3e8ef; --line:#c4c9d0; --line2:#d4d4d4;
+  --text:#111; --muted:#444; --faint:#8a8a8a; --hover:#eef4ff; --sel:#cfe0ff;
+  --head-fg:#222; --head-w:600;
+}
+[data-style="E"] table.t thead th{border-right:1px solid var(--line)}
+/* F 夜藍工作台：深藍灰、對比柔和、字稍大，適合長時間看 */
+[data-style="F"]{
+  --fs:13px; --fs-s:11.5px; --row:26px; --pad:8px; --gap:10px; --radius:3px;
+  --bg:#111827; --panel:#172033; --head:#1d2840; --line:#2c3a55; --line2:#1f2a40;
+  --text:#dfe6f2; --muted:#93a1ba; --faint:#5f6d86; --hover:#1f2b45; --sel:#26375a;
+  --up:#f2626b; --up-bg:rgba(242,98,107,.13); --up-bg2:rgba(242,98,107,.28);
+  --dn:#3ec486; --dn-bg:rgba(62,196,134,.13); --dn-bg2:rgba(62,196,134,.28);
+  --warn:#e8b04a; --warn-bg:rgba(232,176,74,.15); --link:#7fb0ff;
+}
+
+/* ---------- 基礎 ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:var(--fs)/1.45 var(--font);}
+.num,td.n,th.n{font-variant-numeric:tabular-nums;font-family:var(--font-num);letter-spacing:-.2px}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+
+[data-style]{color:var(--text);font-family:var(--font);font-size:var(--fs)}
+
+/* ---------- 頁面骨架 ---------- */
+.p-top{display:flex;align-items:center;gap:12px;height:30px;padding:0 10px;
+  background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.p-top .t{font-weight:600;font-size:13px;font-family:var(--font-title)}
+.p-top .meta{color:var(--muted);font-size:var(--fs-s)}
+.p-top .sp{flex:1}
+.p-wrap{padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap);min-width:960px}
+.p-row{display:flex;gap:var(--gap);align-items:flex-start}
+.p-row>.grow{flex:1;min-width:0}
+
+/* 區塊：只有細框，沒有陰影和大圓角 */
+.box{background:var(--panel);border:var(--box-line);border-radius:var(--radius)}
+.box-h{display:flex;align-items:center;gap:8px;height:26px;padding:0 var(--pad);
+  border-bottom:1px solid var(--line);background:var(--head);font-weight:600;font-size:var(--fs)}
+.box-h .meta{font-weight:400;color:var(--muted);font-size:var(--fs-s)}
+.box-h .sp{flex:1}
+.box-b{padding:var(--pad)}
+.scroll{overflow:auto}
+
+/* ---------- 分頁（平的底線，不做膠囊按鈕） ---------- */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--panel);padding:0 6px}
+.tabs button{all:unset;cursor:pointer;padding:0 10px;height:28px;line-height:28px;color:var(--muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);border-bottom-color:var(--text);font-weight:600}
+.tabs .cnt{color:var(--faint);margin-left:3px;font-size:var(--fs-s)}
+
+/* ---------- 篩選列 ---------- */
+.bar{display:flex;align-items:center;gap:10px;padding:4px var(--pad);font-size:var(--fs-s);color:var(--muted)}
+.bar label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.bar input[type=text],.bar select{font:inherit;color:var(--text);background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);height:22px;padding:0 6px}
+.bar input[type=text]{width:120px}
+.btn{all:unset;cursor:pointer;height:22px;line-height:22px;padding:0 8px;border:1px solid var(--line);
+  border-radius:var(--radius);color:var(--text);background:var(--panel);font-size:var(--fs-s)}
+.btn:hover{background:var(--hover)}
+
+/* ---------- 表格（主角） ---------- */
+table.t{border-collapse:collapse;width:100%;white-space:nowrap}
+table.t th,table.t td{height:var(--row);padding:0 var(--pad);border-bottom:1px solid var(--line2);border-right:1px solid var(--vline);text-align:left}
+table.t thead th{position:sticky;top:0;z-index:1;background:var(--head);color:var(--head-fg);
+  font-weight:var(--head-w);font-size:var(--fs-s);border-bottom:var(--head-rule);cursor:default;user-select:none}
+table.t th.n,table.t td.n{text-align:right}
+table.t th.c,table.t td.c{text-align:center}
+table.t tbody tr:hover td{background:var(--hover)}
+table.t tbody tr.sel td{background:var(--sel)}
+table.t th[data-sort]{cursor:pointer}
+table.t th[data-sort]:hover{color:var(--text)}
+table.t th.asc::after{content:" ▲";font-size:8px} table.t th.desc::after{content:" ▼";font-size:8px}
+table.t td.code{font-family:var(--font-num);color:var(--muted)}
+table.t td.name{font-weight:500}
+table.t tr.grp td{background:var(--head);color:var(--muted);font-size:var(--fs-s);height:20px}
+table.t td.dim{color:var(--faint)}
+table.t td.bl{border-left:1px solid var(--line)}   /* 欄位分組的分隔線 */
+
+/* ---------- 漲跌顏色（台灣：紅漲綠跌）---------- */
+.up{color:var(--up)} .dn{color:var(--dn)} .flat{color:var(--flat)}
+.bg-up{background:var(--up-bg)} .bg-up2{background:var(--up-bg2)}
+.bg-dn{background:var(--dn-bg)} .bg-dn2{background:var(--dn-bg2)}
+.bg-warn{background:var(--warn-bg)}
+td.lim-up{background:var(--up);color:var(--on-solid)}     /* 漲停 */
+td.lim-dn{background:var(--dn);color:var(--on-solid)}     /* 跌停 */
+
+/* ---------- 標記：文字小標，不用彩色膠囊 ---------- */
+.tag{display:inline-block;padding:0 4px;line-height:15px;font-size:10.5px;border:1px solid var(--line);
+  border-radius:var(--radius);color:var(--muted)}
+.tag.up{border-color:var(--up);color:var(--up)}
+.tag.dn{border-color:var(--dn);color:var(--dn)}
+.tag.warn{border-color:var(--warn);color:var(--warn)}
+.tag.solid-up{background:var(--up);border-color:var(--up);color:var(--on-solid)}
+.tag.solid-warn{background:var(--warn);border-color:var(--warn);color:var(--on-solid)}
+
+/* ---------- 一行摘要（取代大數字 KPI 卡）---------- */
+.stat{display:flex;gap:18px;padding:4px var(--pad);font-size:var(--fs-s);color:var(--muted);flex-wrap:wrap}
+.stat b{color:var(--text);font-weight:600;font-family:var(--font-num);margin-left:4px;font-size:var(--fs)}
+
+/* ---------- 資料條（表格內的迷你長條） ---------- */
+.bar-cell{position:relative}
+.bar-cell i{position:absolute;top:5px;bottom:5px;left:0;background:var(--line);opacity:.8}
+.bar-cell span{position:relative}
+
+/* ---------- 日曆／熱度格 ---------- */
+.cal{display:grid;grid-template-columns:repeat(5,minmax(52px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cal .h{background:var(--head);color:var(--muted);font-size:var(--fs-s);text-align:center;height:20px;line-height:20px}
+.cal .d{background:var(--panel);min-height:40px;padding:2px 4px;cursor:pointer;font-size:var(--fs-s)}
+.cal .d:hover{outline:1px solid var(--text);outline-offset:-1px}
+.cal .d .dt{color:var(--faint);font-size:10px}
+.cal .d .v{font-family:var(--font-num);font-size:var(--fs);text-align:right}
+.cal .d.x{background:var(--bg)}
+
+/* ---------- 細節面板（點格子／點列） ---------- */
+.detail{width:300px;flex:none}
+.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:var(--fs)}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-family:var(--font-num)}
+.pop{position:fixed;z-index:20;background:var(--panel);border:1px solid var(--text);padding:6px 8px;
+  font-size:var(--fs);min-width:160px;display:none}
+.pop.on{display:block}
+
+/* ---------- 註腳 ---------- */
+.foot{color:var(--faint);font-size:var(--fs-s);padding:2px var(--pad)}
+.empty{color:var(--faint);text-align:center;padding:20px}
+
+/* ---------- 手機：表格可橫捲，不縮字 ---------- */
+@media (max-width:700px){
+  .p-wrap{min-width:0}
+  .p-row{flex-direction:column}
+  .detail{width:100%}
+}
+@media print{ .p-top{position:static} .tabs,.bar{display:none} }
+
+/* 日曆格的熱度色要蓋過預設底色 */
+.cal .d.bg-up{background:var(--up-bg)} .cal .d.bg-up2{background:var(--up-bg2)}
+.cal .d.bg-dn{background:var(--dn-bg)} .cal .d.bg-dn2{background:var(--dn-bg2)}
