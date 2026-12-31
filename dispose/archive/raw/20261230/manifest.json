@@ -68,5 +68,30 @@
   "sha256": "5cbcf276f77f1bc45cbfad1ad954ad24d8f04aec634881c5bea386ed910f19f9",
   "archived": "2026-12-30 12:42:36 UTC",
   "source": "load.py"
+ },
+ "twse_quotes_20261230.json": {
+  "sha256": "94c085c41972cfd073dc39737fbc6e9b5a475f836c7492f68d545291a8282de5",
+  "archived": "2026-12-31 19:49:20 UTC",
+  "source": "data/live/twse_quotes_20261230.json"
+ },
+ "twse_pe_20261230.json": {
+  "sha256": "571b113266d9d8607a0b8c316b80f29ade36878917f461c61586000c6607845a",
+  "archived": "2026-12-31 19:49:20 UTC",
+  "source": "data/live/twse_pe_20261230.json"
+ },
+ "twse_notetrans_20261230.json.r3": {
+  "sha256": "8a443fae7fb72b7686350fb8798a9864a3a670660c2a6f079906419918be3430",
+  "archived": "2026-12-31 19:49:20 UTC",
+  "source": "data/live/twse_notetrans_20261230.json"
+ },
+ "twse_sbl_20261230.json.r3": {
+  "sha256": "3c02e7dcb868862c091ef36e913847555c89adc791524910d8a2ff1956d67498",
+  "archived": "2026-12-31 19:49:20 UTC",
+  "source": "data/live/twse_sbl_20261230.json"
+ },
+ "q_20261230.json.r3": {
+  "sha256": "a06c3a718a8877df843b642cd46121e6f63a8588f9083edf34aec281d5d01450",
+  "archived": "2026-12-31 19:49:20 UTC",
+  "source": "data/tpex_raw/q_20261230.json"
  }
 }

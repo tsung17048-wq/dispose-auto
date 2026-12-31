@@ -1,0 +1,52 @@
+{
+ "tpex_note_20261231.json": {
+  "sha256": "97d0726ea8704cedb4887c23134245664a73d4c3bf27c82534822849f456cc83",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/tpex_note_20261231.json"
+ },
+ "tpex_disposal_now_20261231.json": {
+  "sha256": "496ad7357ab4398e1b193567de1a35c241ae84990c38c3f3eccabba98b019f5b",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/tpex_disposal_now_20261231.json"
+ },
+ "twse_sbl_20261231.json": {
+  "sha256": "9146c145ff938ba3f91734f213ab98a4238484c48403c8c62d4fdd7336d8e483",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/twse_sbl_20261231.json"
+ },
+ "tpex_warning_20261231.json": {
+  "sha256": "1f5c03013532ea689e3ced0da7fcf04ebb266bf35ad2e748c52b9904c2801f32",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/tpex_warning_20261231.json"
+ },
+ "tpex_pe_20261231.json": {
+  "sha256": "e89c59db08a8206ff58e0e75f3d821a9ffe8a0477397b16643b6395cb292f408",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/tpex_pe_20261231.json"
+ },
+ "twse_notetrans_20261231.json": {
+  "sha256": "7c0523e6d5aa3926d74024b3d85f3a467176f3bdfec5025653df316a3af241d1",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/twse_notetrans_20261231.json"
+ },
+ "twse_notice_20261231.json": {
+  "sha256": "f8ed487e48fa06d9f726360810bdb9391d2d63954f92a117b015259645f60870",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/live/twse_notice_20261231.json"
+ },
+ "q_20261231.json": {
+  "sha256": "9fbafbb71f5762d3079032c7b035a94a84cdf72b472de1774ce50eb31fab74ab",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "data/tpex_raw/q_20261231.json"
+ },
+ "attention_20261231.csv": {
+  "sha256": "125296cd12310c9e0d7c7f807379386c997a6fc7184666e0662a424e5e9fdde7",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "load.py"
+ },
+ "disposal_20261231.csv": {
+  "sha256": "049ed88213483cf3ba8c9651af959d2c85e0b2ae631ff976cadf483a01f3db99",
+  "archived": "2026-12-31 19:49:21 UTC",
+  "source": "load.py"
+ }
+}
